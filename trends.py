@@ -305,8 +305,11 @@ def role_changes(h: pd.DataFrame, proj: pd.DataFrame, day: str) -> pd.DataFrame:
     """Tonight's line / PP unit against each player's last game, plus who is back in the lineup
     and who from the team's last game is not dressed. Ice time follows role more than anything
     else, so these are the changes worth knowing about."""
-    past = h[h.player.isin(proj.player) & (h.date < pd.Timestamp(day))].sort_values("date")
+    before_day = h[h.date < pd.Timestamp(day)]
+    past = before_day[before_day.player.isin(proj.player)].sort_values("date")
     last = past.groupby("player").tail(1).set_index("player")
+    # each team's game dates, once (the per-player lookups below were the slow part)
+    tdates = {t: np.sort(g.date.unique()) for t, g in before_day[before_day.team.isin(proj.team.unique())].groupby("team")}
     rows = []
     for r in proj.itertuples():
         grp = "D" if r.grp == "D" else "F"
@@ -315,14 +318,15 @@ def role_changes(h: pd.DataFrame, proj: pd.DataFrame, day: str) -> pd.DataFrame:
             rows.append({"player": r.player, "change": "First game", "tonight": now, "before": "—", "rank": 1})
             continue
         lg = last.loc[r.player]
-        team_last = past[past.team == r.team].date.max()
+        dates = tdates.get(r.team, np.array([], dtype="datetime64[ns]"))
+        team_last = dates[-1] if len(dates) else lg.date
         if lg.team != r.team:
             rows.append({"player": r.player, "change": f"First game for {r.team}", "tonight": now,
                          "before": f"{_role(grp, lg.line, lg.pp_unit)} ({lg.team})", "rank": 1})
             continue
         before = _role(grp, lg.line, lg.pp_unit)
         if lg.date < team_last:
-            missed = past[(past.team == r.team) & (past.date > lg.date)].game_id.nunique()
+            missed = int((dates > np.datetime64(lg.date)).sum())
             rows.append({"player": r.player, "change": f"Back in the lineup (missed {missed})", "tonight": now,
                          "before": before, "rank": 2})
             continue

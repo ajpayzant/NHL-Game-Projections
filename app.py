@@ -43,7 +43,11 @@ HIST_COLS = ["game_id", "date", "season", "game_type", "team", "opp", "is_home",
 
 # ---------------------------------------------------------------- data
 
-@st.cache_resource
+# Memory: Streamlit Cloud gives the app ~1 GB. Big tables are cache_resource (one shared copy,
+# never copied per call; callers only read them) with max_entries=1, so a newer file from the
+# refresh replaces the old copy instead of piling up next to it (3+ refreshes a day). Every other
+# cache has a cap.
+@st.cache_resource(max_entries=1)
 def _state(mtime: float) -> dict | None:
     return live.load_state()
 
@@ -53,7 +57,7 @@ def state() -> dict | None:
     return _state(p.stat().st_mtime) if p.exists() else None
 
 
-@st.cache_data
+@st.cache_resource(max_entries=1)
 def history(mtime: float) -> pd.DataFrame:
     h = pd.read_parquet(C.LAKE / "player_games.parquet", columns=HIST_COLS)
     for c in ("team", "opp", "name", "pos"):
@@ -66,7 +70,7 @@ def hist() -> pd.DataFrame:
     return history((C.LAKE / "player_games.parquet").stat().st_mtime)
 
 
-@st.cache_data(ttl=900, show_spinner="Reading Daily Faceoff lines and starters...")
+@st.cache_data(ttl=900, show_spinner="Reading Daily Faceoff lines and starters...", max_entries=16)
 def _dfo_deployments(day: str, built_at: str, slot: int) -> dict:
     return live.deployments(state(), day, use_dfo=True, log=True, overrides=False)
 
@@ -109,7 +113,7 @@ def projections(day: str) -> pd.DataFrame:
     return p.join(season_avgs(tuple(p.player.tolist()), day), on="player")
 
 
-@st.cache_data
+@st.cache_data(max_entries=16)
 def season_avgs(players: tuple, day: str) -> pd.DataFrame:
     """This season's (or, before 5 games, last season's) per-game averages, and last-10 TOI."""
     h = hist()
@@ -246,7 +250,7 @@ def show(t: pd.DataFrame, height="auto"):
 
 # ---------------------------------------------------------------- goalies
 
-@st.cache_resource
+@st.cache_resource(max_entries=1)
 def _saves_state(mtime: float) -> dict | None:
     return saves_live.load_state()
 
@@ -256,7 +260,7 @@ def saves_state() -> dict | None:
     return _saves_state(p.stat().st_mtime) if p.exists() else None
 
 
-@st.cache_data(show_spinner="Simulating goalie saves...")
+@st.cache_data(show_spinner="Simulating goalie saves...", max_entries=400)
 def _team_goalies(built_at: str, game_id: int, team: str, key: str) -> list[dict]:
     """Saves projections for one team-game. `key` is the deployment that decides who starts
     (goalie, Daily Faceoff status, source), so a new report or override re-simulates."""
@@ -773,7 +777,7 @@ PROB = {"sog": "p_sog_{}", "points": "p_pts_{}", "goals": "p_g_{}", "assists": "
 GOALIE_GAMES = C.DATA / "saves" / "goalie_games_app.parquet"   # the cloud copy (published by the refresh)
 
 
-@st.cache_data
+@st.cache_resource(max_entries=1)
 def _goalie_games(path: str, mtime: float) -> pd.DataFrame:
     g = pd.read_parquet(path)
     g["date"] = pd.to_datetime(g.date)
@@ -1152,6 +1156,14 @@ def breakdown(r, p, i, s):
 
 # ---------------------------------------------------------------- How it works
 
+@st.cache_resource(max_entries=1)
+def _calibration(path: str, mtime: float) -> pd.DataFrame:
+    """The backtest columns the calibration chart needs (the full file is ~200 MB in memory)."""
+    cols = ["game_type", "gp_16", "points", "goals", "assists", "sog", "p_pts_1", "p_g_1", "p_a_1", "p_sog_2", "p_sog_3", "p_sog_4"]
+    b = pd.read_parquet(path, columns=cols)
+    return b[(b.game_type == 2) & (b.gp_16 > 0)].reset_index(drop=True)
+
+
 def page_model():
     doc = C.ROOT / "HOW_IT_WORKS.md"
     st.markdown(doc.read_text(encoding="utf-8") if doc.exists() else "")
@@ -1159,8 +1171,7 @@ def page_model():
     if not bt.exists():
         return
     st.subheader("Calibration check (walk-forward, regular season)")
-    b = pd.read_parquet(bt)
-    b = b[(b.game_type == 2) & (b.gp_16 > 0)]
+    b = _calibration(str(bt), bt.stat().st_mtime)
     opts = {"1+ point": ("p_pts_1", b.points >= 1), "1+ goal": ("p_g_1", b.goals >= 1),
             "1+ assist": ("p_a_1", b.assists >= 1), "2+ SOG": ("p_sog_2", b.sog >= 2),
             "3+ SOG": ("p_sog_3", b.sog >= 3), "4+ SOG": ("p_sog_4", b.sog >= 4)}
@@ -1190,7 +1201,7 @@ EDGE_TYPES = {"Moneyline": "Moneyline", "Puck line": "Puck line", "Total": "Tota
 ODDS_COOLDOWN_MIN = 2   # the Refresh odds button: stops double clicks and public-app spam
 
 
-@st.cache_data(ttl=600, show_spinner=False)
+@st.cache_data(ttl=600, show_spinner=False, max_entries=2)
 def _odds(mtime: float) -> pd.DataFrame | None:
     return odds.load()
 
@@ -1447,7 +1458,7 @@ EDGE_MIN = {"All bets": None, "Edge 0%+": 0.0, "Edge 2%+": 0.02, "Edge 5%+": 0.0
 BUCKET_LO = {lab: lo for lo, _, lab in tracking.BUCKETS}
 
 
-@st.cache_data(ttl=600, show_spinner=False)
+@st.cache_data(ttl=600, show_spinner=False, max_entries=4)
 def _results(path: str, mtime: float) -> pd.DataFrame:
     return pd.read_parquet(path)
 
@@ -1541,7 +1552,7 @@ def page_results():
 TEAM_GAMES = C.LAKE / "team_games.parquet"
 
 
-@st.cache_data
+@st.cache_resource(max_entries=1)
 def _team_games(path: str, mtime: float) -> pd.DataFrame:
     t = pd.read_parquet(path)
     return t.assign(date=pd.to_datetime(t.date), team=t.team.astype(str), opp=t.opp.astype(str),
@@ -1552,8 +1563,13 @@ def team_games() -> pd.DataFrame:
     return _team_games(str(TEAM_GAMES), TEAM_GAMES.stat().st_mtime) if TEAM_GAMES.exists() else pd.DataFrame()
 
 
+@st.cache_resource(max_entries=1)
+def _careers(mtime: float) -> pd.DataFrame:
+    return pd.read_parquet(trends.CAREERS)
+
+
 def careers() -> pd.DataFrame | None:
-    return pd.read_parquet(trends.CAREERS) if trends.CAREERS.exists() else None
+    return _careers(trends.CAREERS.stat().st_mtime) if trends.CAREERS.exists() else None
 
 
 @st.cache_data(show_spinner="Finding streaks, slumps and milestones...", max_entries=8)
@@ -1563,6 +1579,7 @@ def _trends(day: str, built_at: str, deps_key: str, hist_mtime: float) -> dict:
                              if g["role"] == "Starter"], columns=["goalie", "team"])
     gg = goalie_games()
     return {"form": trends.form(h, p, day), "streaks": trends.streaks(h, p, day), "matchups": trends.matchups(h, p, day),
+            "roles": trends.role_changes(h, p, day), "out": trends.out_of_lineup(h, p, day), "finishing": trends.finishing(h, p, day),
             "milestones": trends.milestones(careers(), h, p, starters, day, s["coefs"]),
             "goalies": trends.goalie_form(gg, starters.goalie, day) if len(gg) and len(starters) else pd.DataFrame(),
             "starters": starters}
@@ -1641,13 +1658,13 @@ def page_trends():
 
     tabs = st.tabs(["Role changes", "Hot & cold", "Streaks", "Finishing", "Matchups", "Milestones", "Hit rates", "Teams"])
     with tabs[0]:
-        trends_roles(keep(p), deps, teams, nm, day)
+        trends_roles(T["roles"], T["out"], deps, teams)
     with tabs[1]:
         trends_form(fm, T["goalies"], T["starters"], teams, nm, opp)
     with tabs[2]:
         trends_streaks(sk)
     with tabs[3]:
-        trends_finishing(keep(p), day)
+        trends_finishing(keep(T["finishing"]))
     with tabs[4]:
         trends_matchups(mu, games, teams, day)
     with tabs[5]:
@@ -1849,8 +1866,7 @@ def trends_hits(p: pd.DataFrame, s: dict, day: str):
 ROLE_TOI_MOVE = 1.5   # minutes of projected TOI against the last 10 that make a line move worth showing
 
 
-def trends_roles(p: pd.DataFrame, deps: dict, teams: set, nm: pd.Series, day: str):
-    rc = trends.role_changes(hist(), p, day)
+def trends_roles(rc: pd.DataFrame, out: pd.DataFrame, deps: dict, teams: set):
     big = st.toggle("Big moves only", value=True, key="tr_rbig",
                     help=f"First games for a team, players back after missing 2+ games, moves onto or off PP1, and line moves "
                          f"the model expects to change his ice time by {ROLE_TOI_MOVE:g}+ minutes against his last 10 games")
@@ -1874,7 +1890,6 @@ def trends_roles(p: pd.DataFrame, deps: dict, teams: set, nm: pd.Series, day: st
                 **{c: st.column_config.NumberColumn(format="%.1f", width="small") for c in ("Proj TOI", "Last-10 TOI")},
                 "TOI change": st.column_config.NumberColumn(format="%+.1f", width="small"),
                 **{c: st.column_config.NumberColumn(format="%.2f", width="small") for c in ("Proj PTS", "Proj SOG")}})
-    out = trends.out_of_lineup(hist(), p, day)
     out = out[out.team.isin(teams)]
     st.markdown("#### Played last game, not in tonight's lineup")
     if out.empty:
@@ -1895,8 +1910,7 @@ def trends_roles(p: pd.DataFrame, deps: dict, teams: set, nm: pd.Series, day: st
                   if stale else ""))
 
 
-def trends_finishing(p: pd.DataFrame, day: str):
-    fz = trends.finishing(hist(), p, day)
+def trends_finishing(fz: pd.DataFrame):
     if fz.empty:
         st.info("Not enough games yet.")
         return
@@ -1923,7 +1937,7 @@ def trends_finishing(p: pd.DataFrame, day: str):
                "shots and chances rather than recent goals: P(goal) is tonight's projection, not the streak.")
 
 
-@st.cache_data
+@st.cache_data(max_entries=1)
 def _rest_history(mtime: float) -> pd.DataFrame:
     return trends.rest_history(team_games())
 

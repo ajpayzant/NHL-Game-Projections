@@ -13,6 +13,7 @@ import argparse
 import gzip
 import json
 import time
+from datetime import date, timedelta
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 
@@ -43,11 +44,25 @@ def get_json(url: str, params: dict | None = None, tries: int = 4) -> dict:
 
 
 def season_games(year: int) -> list[dict]:
-    """Every game of a season from the stats API, one call."""
+    """Every regular-season / playoff game of a season, from the api-web weekly schedule.
+
+    The stats API's /game endpoint started rejecting every request ("Invalid filter", 400) in
+    Dec 2026, so the season is walked one schedule week at a time instead. Weeks run from
+    September to mid-October of the next year (covers the 2020 bubble playoffs and the
+    January 2021 start); games are kept by season id, so neighbouring seasons never leak in.
+    Each dict has id, gameType and gameState (OFF / FINAL once complete)."""
     sid = C.season_id(year)
-    types = " or ".join(f"gameType={t}" for t in C.GAME_TYPES)
-    d = get_json(f"{C.NHL_STATS}/game", {"cayenneExp": f"season={sid} and ({types})"})
-    return d["data"]
+    start, stop = date(year, 9, 1), min(date(year + 1, 10, 15), date.today() + timedelta(days=1))
+    days = [start + timedelta(weeks=i) for i in range((stop - start).days // 7 + 1)]
+    with ThreadPoolExecutor(8) as pool:
+        weeks = list(pool.map(lambda d: get_json(f"{C.NHL_WEB}/schedule/{d.isoformat()}"), days))
+    games: dict[int, dict] = {}
+    for w in weeks:
+        for day in w.get("gameWeek", []):
+            for g in day.get("games", []):
+                if g.get("season") == sid and g.get("gameType") in C.GAME_TYPES:
+                    games[g["id"]] = g
+    return [games[k] for k in sorted(games)]
 
 
 def raw_path(year: int, gid: int, kind: str) -> Path:
@@ -75,7 +90,7 @@ def _fetch_one(year: int, gid: int, kind: str) -> str:
 
 
 def fetch_season(year: int, verbose: bool = True) -> dict:
-    games = [g for g in season_games(year) if g["gameStateId"] in (6, 7)]  # 6/7 = final/official
+    games = [g for g in season_games(year) if g["gameState"] in FINAL_STATES]
     jobs = [(year, g["id"], k) for g in games for k in ENDPOINTS]
     counts: dict[str, int] = {}
     with ThreadPoolExecutor(C.FETCH_WORKERS) as pool:

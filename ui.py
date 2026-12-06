@@ -47,7 +47,7 @@ h3 {font-size: 1.05rem !important; font-weight: 650 !important;}
 .cards.games {grid-auto-rows: 1fr;}
 .cards.games .card {display:flex; flex-direction:column;}
 .card table.gl {table-layout:fixed; margin-top:auto; padding-top:6px;}
-.card table.gl col.w {width:auto;} .card table.gl col.n {width:12%;} .card table.gl col.ml {width:15%;}
+.card table.gl col.w {width:auto;} .card table.gl col.n {width:13%;} .card table.gl col.ml {width:15%;}
 .card table.gl td {white-space:nowrap; overflow:hidden; text-overflow:ellipsis; padding:3px 0 3px 4px;}
 .card table.gl td:first-child {padding-left:0;}
 .card table.gl tr.h td {font-size:.74rem; overflow:visible; text-overflow:clip; border-bottom:1px solid #efeee9;}

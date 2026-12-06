@@ -529,10 +529,15 @@ def game_cards(p: pd.DataFrame, games: pd.DataFrame, deps: dict) -> str:
             tq = q[q.team == team]
             gk = nm.get(deps.get(team, {}).get("goalie"), "?")
             ml = american(r.p_home if team == g.home else 1 - r.p_home) if r is not None else "—"
-            rows += (f"<tr><td title='{html_escape(str(gk))}'><b>{team}</b> <span class=note>{html_escape(str(gk))}</span></td>"
+            rows += (f"<tr><td title='{html_escape(str(gk))}'><b>{team}</b> <span class=note>{html_escape(short_name(gk))}</span></td>"
                      f"<td class=r>{tq.g_hat.sum():.2f}</td><td class=r>{tq.sog_hat.sum():.1f}</td>"
                      f"<td class=r>{tq.hits_hat.sum() if 'hits_hat' in tq else float('nan'):.0f}</td><td class=r><b>{ml}</b></td></tr>")
-        tot = (f"Total {r.total:g}: o {american(r.p_over)} / u {american(1 - r.p_over)}" if r is not None else "")
+        tot = ""
+        if r is not None:   # fair total, and the puck line: the favourite (by expected goals) -1.5, the other +1.5
+            fav, dog = (g.home, g.away) if r.lh >= r.la else (g.away, g.home)
+            p_fav = r.p_home_m15 if r.lh >= r.la else r.p_away_m15
+            tot = (f"Total {r.total:g}: o {american(r.p_over)} / u {american(1 - r.p_over)}<br>"
+                   f"Puck line: {fav} -1.5 {american(p_fav)} / {dog} +1.5 {american(1 - p_fav)}")
         tm = ui.et(g.start_utc, "%I:%M %p ET").lstrip("0")
         out.append(f'<div class="card"><div class="t"><span>{g.away} @ {g.home}</span><span class=note>{tm}</span></div>'
                    f'<div class="s">{tot}</div><table class="gl"><colgroup><col class=w><col class=n><col class=n><col class=n>'
@@ -540,6 +545,15 @@ def game_cards(p: pd.DataFrame, games: pd.DataFrame, deps: dict) -> str:
                    f'<td class="r m">Hits</td><td class="r m">ML</td></tr>{rows}</table></div>')
     out.append("</div>")
     return "".join(out)
+
+
+def short_name(x) -> str:
+    """'Yaroslav Askarov' -> 'Y.Askarov' (hyphenated first names keep both initials: 'U-P.Luukkonen')."""
+    parts = str(x).split()
+    if len(parts) < 2:
+        return str(x)
+    first = "-".join(w[:1] for w in parts[0].split("-"))
+    return f"{first}.{' '.join(parts[1:])}"
 
 
 def html_escape(x: str) -> str:

@@ -37,16 +37,17 @@ if not EMBEDDED:
 # Reference palette (dataviz skill, palette.md): slots 1-3 validate all-pairs in light and dark.
 BLUE, ORANGE, AQUA = "#257de0", "#f47230", "#00b894"
 INK, INK2, GRID, AXIS, MUTE = "#191919", "#666666", "#e7e7e7", "#c2c2c2", "#c9ced6"
+RULE, RULE2 = "#8a8984", "#9a9993"   # reference lines on charts: visible in light and dark mode
 
 CSS = """
 <style>
-:root { --ink:#191919; --ink2:#666; --line:rgba(11,11,11,.10); --card:#fff; --blue:#257de0; }
+:root { --blue:#257de0; }   /* --ink, --ink2, --line, --card come from ui.py (light / dark) */
 .block-container { padding-top: 1.4rem; padding-bottom: 3rem; max-width: 1500px; }
 h1 { font-size: 1.8rem !important; font-weight: 700 !important; letter-spacing: -.01em; margin-bottom: 0 !important; padding-bottom: .2rem !important; }
 .sub { color: var(--ink2); font-size: .92rem; margin: 0 0 1rem 0; }
 .kpis { display:grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap:.6rem; margin:.3rem 0 1rem 0; }
-.ctitle { font-size:.95rem; font-weight:600; color:#1d1d1b; line-height:1.3; margin:.5rem 0 .35rem; }
-.ctitle span { display:block; font-size:.78rem; font-weight:400; color:#5f5e5a; }
+.ctitle { font-size:.95rem; font-weight:600; color:var(--ink); line-height:1.3; margin:.5rem 0 .35rem; }
+.ctitle span { display:block; font-size:.78rem; font-weight:400; color:var(--ink2); }
 .kpi { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:.65rem .9rem; }
 .kpi[title] { cursor:help; }
 .kpi .l .q { opacity:.55; font-size:.7rem; }
@@ -58,7 +59,7 @@ h1 { font-size: 1.8rem !important; font-weight: 700 !important; letter-spacing: 
 .ghead .t { font-weight:650; font-size:1.02rem; color:var(--ink); }
 .ghead .m { color:var(--ink2); font-size:.8rem; }
 .side { display:flex; gap:.75rem; align-items:center; padding:.35rem 0; }
-.side img { width:50px; height:50px; border-radius:50%; background:#eef1f5; object-fit:cover; border:1px solid var(--line); flex:0 0 auto; }
+.side img { width:50px; height:50px; border-radius:50%; background:var(--surf); object-fit:cover; border:1px solid var(--line); flex:0 0 auto; }
 .side .who { flex: 1 1 auto; min-width:0; }
 .side .nm { font-weight:600; color:var(--ink); font-size:.96rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
 .side .meta { color:var(--ink2); font-size:.77rem; }
@@ -70,15 +71,15 @@ h1 { font-size: 1.8rem !important; font-weight: 700 !important; letter-spacing: 
 .b-like { background:#eaf3fd; color:#1b64be; border-color:#c6dcf7; }
 .b-unc { background:#fff4dc; color:#8a5a00; border-color:#f6dca0; }
 .b-ovr { background:#efeafd; color:#4b33b5; border-color:#d5ccf6; }
-.b-mod { background:#f1f1f1; color:#555; border-color:#e0e0e0; }
+.b-mod { background:var(--grey-bg); color:var(--ink2); border-color:var(--line); }
 .b-adj { background:#fdece4; color:#a8461a; border-color:#f6cfbd; }
-.bar { position:relative; height:8px; background:#eef1f5; border-radius:4px; margin:.3rem 0 .1rem 0; }
-.bar .rng { position:absolute; top:0; height:8px; background:#b6d5f8; border-radius:4px; }
+.bar { position:relative; height:8px; background:var(--surf); border-radius:4px; margin:.3rem 0 .1rem 0; }
+.bar .rng { position:absolute; top:0; height:8px; background:var(--tint); border-radius:4px; }
 .bar .mu { position:absolute; top:-3px; width:3px; height:14px; background:var(--blue); border-radius:2px; }
-.pbar { height:4px; background:#eef1f5; border-radius:2px; margin-top:.25rem; overflow:hidden; max-width:220px; }
+.pbar { height:4px; background:var(--surf); border-radius:2px; margin-top:.25rem; overflow:hidden; max-width:220px; }
 .pbar > div { height:4px; background:var(--blue); }
 .hero { display:flex; gap:1.1rem; align-items:center; background:var(--card); border:1px solid var(--line); border-radius:16px; padding:1rem 1.2rem; margin:.3rem 0 1rem 0; }
-.hero img { width:92px; height:92px; border-radius:50%; background:#eef1f5; border:1px solid var(--line); object-fit:cover; }
+.hero img { width:92px; height:92px; border-radius:50%; background:var(--surf); border:1px solid var(--line); object-fit:cover; }
 .hero .nm { font-size:1.5rem; font-weight:700; color:var(--ink); line-height:1.15; }
 .hero .meta { color:var(--ink2); font-size:.88rem; margin-top:.15rem; }
 .hero .tonight { margin-left:auto; text-align:right; padding-left:1rem; border-left:1px solid var(--line); }
@@ -86,6 +87,12 @@ h1 { font-size: 1.8rem !important; font-weight: 700 !important; letter-spacing: 
 .note { color:var(--ink2); font-size:.82rem; margin:.2rem 0 .6rem 0; }
 div[data-testid="stMetric"] { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:.5rem .8rem; }
 div[data-testid="stMetricLabel"] p { color:var(--ink2); font-size:.76rem; }
+:root.st-dark .b-conf { background:#14301f; color:#7fd39a; border-color:#24503a; }
+:root.st-dark .b-like { background:#1b2a3d; color:#8fbdf3; border-color:#2a4060; }
+:root.st-dark .b-unc { background:#36290f; color:#f0c46f; border-color:#5a4520; }
+:root.st-dark .b-ovr { background:#2a2347; color:#b9a9f5; border-color:#40366a; }
+:root.st-dark .b-adj { background:#3a2116; color:#f2a27c; border-color:#5c3424; }
+:root.st-dark .bar .rng { background:rgba(90,159,240,.35); }
 </style>
 """
 if EMBEDDED:
@@ -104,10 +111,9 @@ if not EMBEDDED:
 def _alt_theme():
     return alt.theme.ThemeConfig({"config": {
         "font": "system-ui, -apple-system, 'Segoe UI', sans-serif", "view": {"stroke": None},
-        "axis": {"gridColor": GRID, "domainColor": AXIS, "tickColor": AXIS, "labelColor": INK2, "titleColor": INK2,
-                 "labelFontSize": 11, "titleFontSize": 11, "titleFontWeight": 500},
-        "legend": {"labelColor": INK2, "titleColor": INK2, "orient": "top", "labelFontSize": 11},
-        "title": {"color": INK, "fontSize": 13, "fontWeight": 600, "anchor": "start"},
+        "axis": {"labelFontSize": 11, "titleFontSize": 11, "titleFontWeight": 500},   # colours follow light / dark
+        "legend": {"orient": "top", "labelFontSize": 11},
+        "title": {"fontSize": 13, "fontWeight": 600, "anchor": "start"},
         "bar": {"cornerRadiusTopLeft": 4, "cornerRadiusTopRight": 4}, "line": {"strokeWidth": 2}}})
 
 
@@ -797,7 +803,7 @@ def _dist_chart(series: list[tuple[str, np.ndarray, str]], line: float | None = 
     else:
         ch = base.mark_line(interpolate="step-after").encode(tooltip=tip)
     if line is not None:
-        ch = ch + alt.Chart(pd.DataFrame({"x": [line], "t": [f"Line {line:g}"]})).mark_rule(color=INK, strokeWidth=1.2).encode(
+        ch = ch + alt.Chart(pd.DataFrame({"x": [line], "t": [f"Line {line:g}"]})).mark_rule(color=RULE, strokeWidth=1.4).encode(
             x="x:Q", tooltip="t:N")
     return ch.properties(height=height)
 
@@ -867,13 +873,13 @@ def _driver_chart(r: dict):
     lim = max(10.0, float(d.pct.abs().max()) * 1.15)
     sides = [f"{r['team']} defence allows", f"{r['opp']} offence generates"]
     bars = alt.Chart(d).mark_bar(height=9, cornerRadius=3).encode(
-        y=alt.Y("Driver:N", title=None, sort=[x[0] for x in DRIVERS], axis=alt.Axis(labelLimit=200, labelColor=INK, labelFontSize=12)),
+        y=alt.Y("Driver:N", title=None, sort=[x[0] for x in DRIVERS], axis=alt.Axis(labelLimit=200, labelFontSize=12)),
         yOffset=alt.YOffset("Side:N", sort=sides),
         x=alt.X("pct:Q", title="% vs slate average · right = more for the goalie", scale=alt.Scale(domain=[-lim, lim])),
         color=alt.Color("Side:N", scale=alt.Scale(domain=sides, range=[BLUE, ORANGE]), legend=alt.Legend(title=None, orient="top")),
         tooltip=["Driver", "Side", alt.Tooltip("value:Q", format=".3f", title="Value"), alt.Tooltip("avg:Q", format=".3f", title="Slate avg"),
                  alt.Tooltip("pct:Q", format="+.1f", title="% vs avg")])
-    zero = alt.Chart(pd.DataFrame({"x": [0]})).mark_rule(color=AXIS).encode(x="x:Q")
+    zero = alt.Chart(pd.DataFrame({"x": [0]})).mark_rule(color=RULE2).encode(x="x:Q")
     return (bars + zero).properties(height=46 * len(DRIVERS))
 
 
@@ -1289,7 +1295,7 @@ def _goalie_trends(log: pd.DataFrame):
         x=alt.X("date:T", title=None),
         y=alt.Y("roll_sv_pct:Q", title=f"Save %, rolling {w} starts", scale=alt.Scale(zero=False), axis=alt.Axis(format=".3f")),
         tooltip=[alt.Tooltip("date:T"), alt.Tooltip("opp:N", title="Opp"), alt.Tooltip("roll_sv_pct:Q", format=".3f", title="Rolling SV%")])
-    lgr = alt.Chart(pd.DataFrame({"y": [lg_sv], "t": [f"League {lg_sv:.3f}"]})).mark_rule(color=INK2).encode(y="y:Q", tooltip="t:N")
+    lgr = alt.Chart(pd.DataFrame({"y": [lg_sv], "t": [f"League {lg_sv:.3f}"]})).mark_rule(color=RULE).encode(y="y:Q", tooltip="t:N")
     chart((lgr + sv), "Save % trend · gray line = league average", 230)
     c = st.columns(2, gap="large")
     pts = alt.Chart(r).mark_circle(color=ORANGE, opacity=.25, size=24).encode(
@@ -1302,7 +1308,7 @@ def _goalie_trends(log: pd.DataFrame):
         ar = alt.Chart(cum).mark_line(color=BLUE).encode(
             x=alt.X("date:T", title=None), y=alt.Y("cum:Q", title="Goals saved above expected"),
             tooltip=[alt.Tooltip("date:T"), alt.Tooltip("cum:Q", format="+.1f", title="Cumulative GSAx")])
-        z = alt.Chart(pd.DataFrame({"y": [0]})).mark_rule(color=AXIS).encode(y="y:Q")
+        z = alt.Chart(pd.DataFrame({"y": [0]})).mark_rule(color=RULE2).encode(y="y:Q")
         chart((z + ar), "Cumulative GSAx over the span", 220, where=c[1])
     note("Form is context. Research on this model found recent form adds almost nothing beyond the career-weighted talent "
          "estimate, so the projection doesn't chase streaks; use a scenario on the Matchup page if you disagree.")
@@ -1336,7 +1342,7 @@ def _goalie_log(log: pd.DataFrame, starts: pd.DataFrame, tonight):
         color=alt.Color("Result:N", scale=alt.Scale(domain=["Over", "Under"], range=[BLUE, MUTE]), legend=alt.Legend(title=None)),
         tooltip=[alt.Tooltip("game:N", title="Game"), alt.Tooltip("shots_against:Q", title="Shots"), alt.Tooltip("saves:Q", title="Saves"),
                  alt.Tooltip("goals_against:Q", title="GA"), alt.Tooltip("sv_pct:Q", format=".3f", title="SV%")])
-    layers = bars + alt.Chart(pd.DataFrame({"y": [line]})).mark_rule(color=INK, strokeWidth=1.2).encode(y="y:Q")
+    layers = bars + alt.Chart(pd.DataFrame({"y": [line]})).mark_rule(color=RULE, strokeWidth=1.4).encode(y="y:Q")
     if proj is not None:
         layers += alt.Chart(pd.DataFrame({"y": [proj], "t": [f"Tonight {proj:.2f}"]})).mark_rule(color=ORANGE, strokeWidth=2).encode(
             y="y:Q", tooltip="t:N")
@@ -1472,7 +1478,7 @@ def page_teams():
                 color=alt.Color("Series:N", scale=alt.Scale(domain=["For", "Against"], range=[BLUE, ORANGE]), legend=alt.Legend(title=None)),
                 tooltip=[alt.Tooltip("date:T"), "Series", alt.Tooltip("v:Q", format=".2f")])
             lgl = alt.Chart(pd.DataFrame({"y": [float(lg[{"sog": "SF", "cf": "CF", "xgf": "xGF"}[f_]])], "t": ["League average"]})).mark_rule(
-                color=INK2).encode(y="y:Q", tooltip="t:N")
+                color=RULE).encode(y="y:Q", tooltip="t:N")
             chart((lgl + ch), f"{team} {metric.lower()} for and against · gray = league", 260)
             with st.expander("League table · per game, this season"):
                 table(lt.sort_values("SA"), width="stretch", height=420, column_config={
@@ -1516,7 +1522,7 @@ def page_league():
                     x=alt.X("SA/gm:Q", title="Shots against per game", scale=alt.Scale(zero=False)),
                     y=alt.Y("GSAx/60:Q", title="GSAx per 60"),
                     tooltip=["Goalie", "Team", "Starts", alt.Tooltip("SV%:Q", format=".3f"), alt.Tooltip("GSAx:Q", format="+.1f")])
-                z = alt.Chart(pd.DataFrame({"y": [0]})).mark_rule(color=AXIS).encode(y="y:Q")
+                z = alt.Chart(pd.DataFrame({"y": [0]})).mark_rule(color=RULE2).encode(y="y:Q")
                 chart((z + ch), "Workload vs quality · above the line = saving more than expected", 320)
     with tabs[1]:
         since = st.segmented_control("Since", [C.CURRENT_SEASON, C.CURRENT_SEASON - 1, C.CURRENT_SEASON - 2], format_func=season_label,
@@ -1682,7 +1688,7 @@ game. A goalie's save % on any one night is mostly unpredictable, so most of the
                 x=alt.X("Projected:Q", scale=alt.Scale(domain=[lo_, hi_]), title="Projected saves (octile average)"),
                 y=alt.Y("Actual:Q", scale=alt.Scale(domain=[lo_, hi_]), title="Actual saves"),
                 tooltip=[alt.Tooltip("Projected:Q", format=".1f"), alt.Tooltip("Actual:Q", format=".1f"), "n"])
-            diag = alt.Chart(pd.DataFrame({"x": [lo_, hi_]})).mark_line(color=AXIS).encode(x="x:Q", y="x:Q")
+            diag = alt.Chart(pd.DataFrame({"x": [lo_, hi_]})).mark_line(color=RULE2).encode(x="x:Q", y="x:Q")
             chart((diag + ch), "Calibration · gray diagonal = perfect", 300)
             note("Error includes pulled starts (about 6% of starts, ~13 saves short each). Finished starts land above the mean; "
                  "that's the pull risk the mean prices in. 'If he plays 60' on the Matchup page shows the finished-game number.")
@@ -1705,7 +1711,7 @@ game. A goalie's save % on any one night is mostly unpredictable, so most of the
             ch = alt.Chart(cal).mark_line(point=alt.OverlayMarkDef(size=60), color=BLUE).encode(
                 x=alt.X("Predicted:Q", scale=alt.Scale(domain=[0.4, 1]), axis=alt.Axis(format="%")),
                 y=alt.Y("Actual:Q", scale=alt.Scale(domain=[0.4, 1]), axis=alt.Axis(format="%")), tooltip=["bin", "n"])
-            diag = alt.Chart(pd.DataFrame({"x": [0.4, 1]})).mark_line(color=AXIS).encode(x="x:Q", y="x:Q")
+            diag = alt.Chart(pd.DataFrame({"x": [0.4, 1]})).mark_line(color=RULE2).encode(x="x:Q", y="x:Q")
             chart((diag + ch), "Starter calibration · gray diagonal = perfect", 280)
 
 

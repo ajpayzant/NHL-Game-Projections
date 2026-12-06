@@ -425,25 +425,25 @@ def _fmt(p: float) -> str:
 
 
 BOARD_CSS = """<style>
-.gb{font-family:"Source Sans Pro","Segoe UI",sans-serif;max-width:860px;border:1px solid #e5e4df;border-radius:10px;padding:10px 12px 8px;
-    background:#fff;color:#0b0b0b}
+.gb{font-family:"Source Sans Pro","Segoe UI",sans-serif;max-width:860px;border:1px solid var(--line);border-radius:10px;padding:10px 12px 8px;
+    background:var(--card);color:var(--ink)}
 .gb .bar{display:flex;height:6px;border-radius:3px;overflow:hidden;margin:2px 0 4px}
 .gb .bar span{display:block}
-.gb .barlab{display:flex;justify-content:space-between;font-size:11px;color:#52514e;margin-bottom:6px}
+.gb .barlab{display:flex;justify-content:space-between;font-size:11px;color:var(--ink2);margin-bottom:6px}
 .gb table{width:100%;border-collapse:separate;border-spacing:4px 4px}
-.gb th{font-size:11px;font-weight:600;color:#8a8984;text-align:center;padding:0 4px;text-transform:uppercase;letter-spacing:.03em}
+.gb th{font-size:11px;font-weight:600;color:var(--ink2);text-align:center;padding:0 4px;text-transform:uppercase;letter-spacing:.03em}
 .gb th.t{text-align:left}
-.gb td{text-align:center;border-radius:7px;padding:4px 6px;background:#f6f6f4;line-height:1.15}
+.gb td{text-align:center;border-radius:7px;padding:4px 6px;background:var(--cell);line-height:1.15}
 .gb td.t{text-align:left;background:none;padding-left:0;white-space:nowrap}
-.gb td.fav{background:rgba(42,120,214,.10)}
-.gb .o{font-weight:700;font-size:15px}.gb .p{font-size:11px;color:#52514e}
-.gb .tm{font-weight:700;font-size:15px}.gb .xg{font-size:11px;color:#52514e}
+.gb td.fav{background:var(--tint)}
+.gb .o{font-weight:700;font-size:15px}.gb .p{font-size:11px;color:var(--ink2)}
+.gb .tm{font-weight:700;font-size:15px}.gb .xg{font-size:11px;color:var(--ink2)}
 .gb.sm{padding:8px 9px 6px}.gb.sm .o,.gb.sm .tm{font-size:13px}.gb.sm td{padding:3px 4px}
-.gb .ttl{font-size:12px;font-weight:600;color:#52514e;margin-bottom:2px}
+.gb .ttl{font-size:12px;font-weight:600;color:var(--ink2);margin-bottom:2px}
 .gb .ar{display:inline-flex;flex-direction:column;margin-left:5px;vertical-align:middle;gap:2px}
-.gb .ar b{display:block;font-size:8px;line-height:8px;height:8px;font-weight:400;color:#8a8984;cursor:pointer;
+.gb .ar b{display:block;font-size:8px;line-height:8px;height:8px;font-weight:400;color:var(--ink2);cursor:pointer;
     user-select:none;padding:0 2px}
-.gb .ar b:hover{color:#2a78d6}
+.gb .ar b:hover{color:var(--acc)}
 </style>"""
 
 
@@ -710,7 +710,7 @@ def page_game():
             x=alt.X("val:Q", title=f"Projected {stat}"),
             color=alt.Color("Team:N", scale=alt.Scale(domain=[g.away, g.home], range=[ACT, PROJ]), legend=alt.Legend(orient="top", title=None)),
             tooltip=["Player", "Team", "Slot", alt.Tooltip("TOI:Q", format=".1f"), alt.Tooltip("val:Q", title=stat, format=".2f")])
-        text = bar.mark_text(align="left", dx=4, fontSize=11, color="#52514e").encode(text=alt.Text("val:Q", format=".2f"), color=alt.value("#52514e"))
+        text = bar.mark_text(align="left", dx=4, fontSize=11, color=MUTED).encode(text=alt.Text("val:Q", format=".2f"), color=alt.value(MUTED))
         st.altair_chart((bar + text).properties(height=20 * len(ch) + 50), width="stretch")
         st.caption("Top 20 in the game, both teams.")
     with tab_h2h:
@@ -899,12 +899,12 @@ def depth_chart_html(d: dict, proj_t: pd.DataFrame, sk_info: pd.DataFrame, nm: p
                      "<td class='b'></td></tr>"
                      for l in range(1, 5) if l < 4 or any(('D', 4, s) in chart for s in live.D_SPOTS))
     css = """<style>
-    .dc{border-collapse:separate;border-spacing:6px;width:100%;font-family:"Source Sans Pro",sans-serif}
-    .dc th{color:#52514e;font-weight:600;font-size:13px;text-align:left;padding:2px 6px;width:28px}
-    .dc td{background:rgba(42,120,214,.08);border-radius:8px;padding:8px 10px;vertical-align:top;width:32%}
-    .dc td.e{color:#8a8984}.dc td.b{background:none}
-    .dc .n{font-weight:600;font-size:14px}.dc .s{font-size:12px;color:#52514e}
-    .h{font-weight:700;margin:8px 0 0 6px;font-family:"Source Sans Pro",sans-serif}
+    .dc{color:var(--ink);border-collapse:separate;border-spacing:6px;width:100%;font-family:"Source Sans Pro",sans-serif}
+    .dc th{color:var(--ink2);font-weight:600;font-size:13px;text-align:left;padding:2px 6px;width:28px}
+    .dc td{background:var(--tint2);border-radius:8px;padding:8px 10px;vertical-align:top;width:32%}
+    .dc td.e{color:var(--ink2)}.dc td.b{background:none}
+    .dc .n{font-weight:600;font-size:14px}.dc .s{font-size:12px;color:var(--ink2)}
+    .h{color:var(--ink);font-weight:700;margin:8px 0 0 6px;font-family:"Source Sans Pro",sans-serif}
     </style>"""
     return (css + "<div class='h'>Forwards</div><table class='dc'><tr><th></th><th>LW</th><th>C</th><th>RW</th></tr>"
             + rows_f + "</table><div class='h'>Defence</div><table class='dc'><tr><th></th><th>LD</th><th>RD</th><th></th></tr>"
@@ -2506,7 +2506,7 @@ def _hbf_drivers(p: pd.DataFrame, stat: str, s: dict, key: str):
     bars = alt.Chart(d).mark_bar(cornerRadius=3).encode(
         x=x, x2="one:Q", y=y, color=alt.condition("datum.x >= 1", alt.value(PROJ), alt.value(ACT)),
         tooltip=["Driver", alt.Tooltip("x:Q", title="multiplier", format=".3f"), alt.Tooltip("Effect:Q", title="% change", format="+.1f")])
-    txt = alt.Chart(d).mark_text(align="left", dx=4, color=ui.INK2, fontSize=11).encode(
+    txt = alt.Chart(d).mark_text(align="left", dx=4, color=MUTED, fontSize=11).encode(
         x=alt.X("tx:Q", scale=alt.Scale(type="log", domain=[lo, hi], nice=False)), y=y, text="lab:N")
     rule = alt.Chart(pd.DataFrame({"x": [1.0]})).mark_rule(color=MUTED).encode(x="x:Q")
     c2.altair_chart((bars + rule + txt).properties(height=alt.Step(30)), width="stretch")

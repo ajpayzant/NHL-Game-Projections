@@ -529,7 +529,7 @@ def game_cards(p: pd.DataFrame, games: pd.DataFrame, deps: dict) -> str:
             tq = q[q.team == team]
             gk = nm.get(deps.get(team, {}).get("goalie"), "?")
             ml = american(r.p_home if team == g.home else 1 - r.p_home) if r is not None else "—"
-            rows += (f"<tr><td title='{html_escape(str(gk))}'><b>{team}</b> <span class=note>{html_escape(short_name(gk))}</span></td>"
+            rows += (f"<tr><td><b>{team}</b></td><td class='r gk' title='{html_escape(str(gk))}'>{html_escape(short_name(gk))}</td>"
                      f"<td class=r>{tq.g_hat.sum():.2f}</td><td class=r>{tq.sog_hat.sum():.1f}</td>"
                      f"<td class=r>{tq.hits_hat.sum() if 'hits_hat' in tq else float('nan'):.0f}</td><td class=r><b>{ml}</b></td></tr>")
         tot = ""
@@ -540,8 +540,8 @@ def game_cards(p: pd.DataFrame, games: pd.DataFrame, deps: dict) -> str:
                    f"Puck line: {fav} -1.5 {american(p_fav)} / {dog} +1.5 {american(1 - p_fav)}")
         tm = ui.et(g.start_utc, "%I:%M %p ET").lstrip("0")
         out.append(f'<div class="card"><div class="t"><span>{g.away} @ {g.home}</span><span class=note>{tm}</span></div>'
-                   f'<div class="s">{tot}</div><table class="gl"><colgroup><col class=w><col class=n><col class=n><col class=n>'
-                   f'<col class=ml></colgroup><tr class=h><td class=m>Goalie</td><td class="r m">Goals</td><td class="r m">SOG</td>'
+                   f'<div class="s">{tot}</div><table class="gl"><colgroup><col class=tm><col class=w><col class=n><col class=n><col class=n>'
+                   f'<col class=ml></colgroup><tr class=h><td class=m></td><td class="r m">Goalie</td><td class="r m">Goals</td><td class="r m">SOG</td>'
                    f'<td class="r m">Hits</td><td class="r m">ML</td></tr>{rows}</table></div>')
     out.append("</div>")
     return "".join(out)

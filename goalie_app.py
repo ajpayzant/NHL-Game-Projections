@@ -45,6 +45,8 @@ CSS = """
 h1 { font-size: 1.8rem !important; font-weight: 700 !important; letter-spacing: -.01em; margin-bottom: 0 !important; padding-bottom: .2rem !important; }
 .sub { color: var(--ink2); font-size: .92rem; margin: 0 0 1rem 0; }
 .kpis { display:grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap:.6rem; margin:.3rem 0 1rem 0; }
+.ctitle { font-size:.95rem; font-weight:600; color:#1d1d1b; line-height:1.3; margin:.5rem 0 .35rem; }
+.ctitle span { display:block; font-size:.78rem; font-weight:400; color:#5f5e5a; }
 .kpi { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:.65rem .9rem; }
 .kpi[title] { cursor:help; }
 .kpi .l .q { opacity:.55; font-size:.7rem; }
@@ -117,6 +119,15 @@ def _sync() -> str | None:
 if not EMBEDDED:
     _sync()
 
+
+
+def chart(ch, title: str, height: int, where=st):
+    """An Altair chart with its title as text above it: Vega titles never wrap, so long ones were
+    cut off in narrow columns. 'Main · note' renders the note smaller and grey."""
+    main, _, note = title.partition(" · ")
+    where.markdown(f'<div class="ctitle">{_esc(main)}{f"<span>{_esc(note)}</span>" if note else ""}</div>',
+                   unsafe_allow_html=True)
+    where.altair_chart(ch.properties(height=height), width="stretch")
 
 # ================================================================ data (one shared copy each; capped caches)
 
@@ -1279,20 +1290,20 @@ def _goalie_trends(log: pd.DataFrame):
         y=alt.Y("roll_sv_pct:Q", title=f"Save %, rolling {w} starts", scale=alt.Scale(zero=False), axis=alt.Axis(format=".3f")),
         tooltip=[alt.Tooltip("date:T"), alt.Tooltip("opp:N", title="Opp"), alt.Tooltip("roll_sv_pct:Q", format=".3f", title="Rolling SV%")])
     lgr = alt.Chart(pd.DataFrame({"y": [lg_sv], "t": [f"League {lg_sv:.3f}"]})).mark_rule(color=INK2).encode(y="y:Q", tooltip="t:N")
-    st.altair_chart((lgr + sv).properties(height=230, title="Save % trend · gray line = league average"), width="stretch")
+    chart((lgr + sv), "Save % trend · gray line = league average", 230)
     c = st.columns(2, gap="large")
     pts = alt.Chart(r).mark_circle(color=ORANGE, opacity=.25, size=24).encode(
         x=alt.X("date:T", title=None), y=alt.Y("shots_against:Q", title="Shots against"),
         tooltip=[alt.Tooltip("date:T"), "opp", "shots_against"])
     sa = alt.Chart(r).mark_line(color=ORANGE).encode(x="date:T", y="roll_sa:Q")
-    c[0].altair_chart((pts + sa).properties(height=220, title=f"Workload · dots = starts, line = rolling {w}"), width="stretch")
+    chart((pts + sa), f"Workload · dots = starts, line = rolling {w}", 220, where=c[0])
     if "gsax" in r:
         cum = r.assign(cum=r.gsax.cumsum())
         ar = alt.Chart(cum).mark_line(color=BLUE).encode(
             x=alt.X("date:T", title=None), y=alt.Y("cum:Q", title="Goals saved above expected"),
             tooltip=[alt.Tooltip("date:T"), alt.Tooltip("cum:Q", format="+.1f", title="Cumulative GSAx")])
         z = alt.Chart(pd.DataFrame({"y": [0]})).mark_rule(color=AXIS).encode(y="y:Q")
-        c[1].altair_chart((z + ar).properties(height=220, title="Cumulative GSAx over the span"), width="stretch")
+        chart((z + ar), "Cumulative GSAx over the span", 220, where=c[1])
     note("Form is context. Research on this model found recent form adds almost nothing beyond the career-weighted talent "
          "estimate, so the projection doesn't chase streaks; use a scenario on the Matchup page if you disagree.")
 
@@ -1427,7 +1438,7 @@ def page_teams():
                 y=alt.Y("Goalie:N", title=None, sort=doms),
                 color=alt.Color("Goalie:N", scale=alt.Scale(domain=doms, range=[BLUE, ORANGE, AQUA][:len(dom)] + [MUTE] * (len(doms) - len(dom))), legend=None),
                 tooltip=[alt.Tooltip("game:N", title="Game"), alt.Tooltip("name:N", title="Goalie"), "shots_against", "saves", "goals_against", "decision"])
-            st.altair_chart(ch.properties(height=38 * len(doms) + 60, title="Rotation · last 20 starts"), width="stretch")
+            chart(ch, "Rotation · last 20 starts", 38 * len(doms) + 60)
         rost = state()["rosters"].get(team)
         if rost is not None:
             gl = rost[rost.pos == "G"]
@@ -1462,7 +1473,7 @@ def page_teams():
                 tooltip=[alt.Tooltip("date:T"), "Series", alt.Tooltip("v:Q", format=".2f")])
             lgl = alt.Chart(pd.DataFrame({"y": [float(lg[{"sog": "SF", "cf": "CF", "xgf": "xGF"}[f_]])], "t": ["League average"]})).mark_rule(
                 color=INK2).encode(y="y:Q", tooltip="t:N")
-            st.altair_chart((lgl + ch).properties(height=260, title=f"{team} {metric.lower()} for and against · gray = league"), width="stretch")
+            chart((lgl + ch), f"{team} {metric.lower()} for and against · gray = league", 260)
             with st.expander("League table · per game, this season"):
                 table(lt.sort_values("SA"), width="stretch", height=420, column_config={
                     **{c_: NUM(format="%.1f") for c_ in ("SF", "SA", "CF", "CA")}, **{c_: NUM(format="%.2f") for c_ in ("xGF", "xGA", "GF", "GA")}})
@@ -1506,8 +1517,7 @@ def page_league():
                     y=alt.Y("GSAx/60:Q", title="GSAx per 60"),
                     tooltip=["Goalie", "Team", "Starts", alt.Tooltip("SV%:Q", format=".3f"), alt.Tooltip("GSAx:Q", format="+.1f")])
                 z = alt.Chart(pd.DataFrame({"y": [0]})).mark_rule(color=AXIS).encode(y="y:Q")
-                st.altair_chart((z + ch).properties(height=320, title="Workload vs quality · above the line = saving more than expected"),
-                                width="stretch")
+                chart((z + ch), "Workload vs quality · above the line = saving more than expected", 320)
     with tabs[1]:
         since = st.segmented_control("Since", [C.CURRENT_SEASON, C.CURRENT_SEASON - 1, C.CURRENT_SEASON - 2], format_func=season_label,
                                      default=C.CURRENT_SEASON - 1, key="oe_since") or C.CURRENT_SEASON - 1
@@ -1673,7 +1683,7 @@ game. A goalie's save % on any one night is mostly unpredictable, so most of the
                 y=alt.Y("Actual:Q", scale=alt.Scale(domain=[lo_, hi_]), title="Actual saves"),
                 tooltip=[alt.Tooltip("Projected:Q", format=".1f"), alt.Tooltip("Actual:Q", format=".1f"), "n"])
             diag = alt.Chart(pd.DataFrame({"x": [lo_, hi_]})).mark_line(color=AXIS).encode(x="x:Q", y="x:Q")
-            st.altair_chart((diag + ch).properties(height=300, title="Calibration · gray diagonal = perfect"), width="stretch")
+            chart((diag + ch), "Calibration · gray diagonal = perfect", 300)
             note("Error includes pulled starts (about 6% of starts, ~13 saves short each). Finished starts land above the mean; "
                  "that's the pull risk the mean prices in. 'If he plays 60' on the Matchup page shows the finished-game number.")
     with tabs[2]:
@@ -1696,7 +1706,7 @@ game. A goalie's save % on any one night is mostly unpredictable, so most of the
                 x=alt.X("Predicted:Q", scale=alt.Scale(domain=[0.4, 1]), axis=alt.Axis(format="%")),
                 y=alt.Y("Actual:Q", scale=alt.Scale(domain=[0.4, 1]), axis=alt.Axis(format="%")), tooltip=["bin", "n"])
             diag = alt.Chart(pd.DataFrame({"x": [0.4, 1]})).mark_line(color=AXIS).encode(x="x:Q", y="x:Q")
-            st.altair_chart((diag + ch).properties(height=280, title="Starter calibration · gray diagonal = perfect"), width="stretch")
+            chart((diag + ch), "Starter calibration · gray diagonal = perfect", 280)
 
 
 # ================================================================ navigation

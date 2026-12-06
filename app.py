@@ -2773,7 +2773,8 @@ def hbf_accuracy_tab():
         y=alt.Y("actual:Q", title="How often it happened", scale=alt.Scale(domain=[0, 1]), axis=alt.Axis(format="%")),
         color=alt.Color("line:N", title=None, scale=alt.Scale(scheme="blues"), legend=alt.Legend(orient="top")),
         tooltip=["line", alt.Tooltip("predicted:Q", format=".1%"), alt.Tooltip("actual:Q", format=".1%")])
-    c1.altair_chart((diag + pts).properties(height=320, title="Are the over-line chances honest?"), width="stretch")
+    c1.markdown("**Are the over-line chances honest?**")
+    c1.altair_chart((diag + pts).properties(height=320), width="stretch")
     de = pd.DataFrame(R["deciles"])
     de = de[de.stat == k].assign(d=lambda x: x.decile + 1).melt(id_vars=["d"], value_vars=["pred", "actual"], var_name="s") \
         .replace({"pred": "Projected", "actual": "Actual"})
@@ -2781,7 +2782,8 @@ def hbf_accuracy_tab():
         x=alt.X("d:O", title="Projection decile (low → high)"), y=alt.Y("value:Q", title="Average per game"),
         color=alt.Color("s:N", title=None, scale=alt.Scale(domain=["Projected", "Actual"], range=[PROJ, ACT]), legend=alt.Legend(orient="top")),
         tooltip=[alt.Tooltip("d:O", title="decile"), "s", alt.Tooltip("value:Q", format=".2f")])
-    c2.altair_chart(ln.properties(height=320, title="Low vs high projections"), width="stretch")
+    c2.markdown("**Low vs high projections**")
+    c2.altair_chart(ln.properties(height=320), width="stretch")
     ro = pd.DataFrame(R["roles"])
     ro = ro[ro.stat == k][["role", "ratio", "n"]].rename(columns={"role": "Role", "ratio": "Projected ÷ actual", "n": "Player-games"})
     rt = ro.set_index("Role").T.astype(object)

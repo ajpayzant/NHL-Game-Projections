@@ -1545,6 +1545,10 @@ def page_edges():
         st.info("No pregame odds match this date's games yet.")
         return
     df = df.assign(type=df.kind.map(EDGE_TYPES))
+    # Over / Under on two-sided lines; Milestone = an alternate line the book posts only as an over
+    main = df["main"].fillna(True).astype(bool) if "main" in df else pd.Series(True, index=df.index)
+    df["side_kind"] = np.where(df.line.str.startswith("Over"), "Over", np.where(df.line.str.startswith("Under"), "Under", "Game"))
+    df.loc[~main & df.novig.isna() & (df.side_kind == "Over"), "side_kind"] = "Milestone"
     shown = df[df.novig.notna()].sort_values("dec", ascending=False).drop_duplicates(["game_id", "market", "bet"])
     t_up = pd.Timestamp(o.fetched_at.iloc[0]).tz_convert("America/New_York")
     a, b, c, d = st.columns(4)
@@ -1565,7 +1569,7 @@ def page_edges():
                              help="Every line posted for him, whatever its EV")
     kind = c3.multiselect("Bet type", [k for k in EDGE_TYPES.values() if k in set(df.type)], key="edge_type")
     books = c4.multiselect("Sportsbooks", sorted(df.book.unique()), key="edge_books")
-    c5, c6, c7, c8, _ = st.columns([1, 1, 1, 1, 2], vertical_alignment="bottom")
+    c5, c6, c7, c8, c9, _ = st.columns([1, 1, 1, 1, 1.6, 0.4], vertical_alignment="bottom")
     min_ev = c5.number_input("Min EV %", value=0.0, step=1.0, format="%.0f", key="edge_min",
                              disabled=bool(players), help="Ignored while a player is picked")
     sort = c6.selectbox("Sort by", ["EV", "Edge"], key="edge_sort",
@@ -1574,7 +1578,12 @@ def page_edges():
     both = c8.toggle("Both sides", value=True, key="edge_both",
                      help="Only bets the book posts both sides of, so its probability can be read without its margin. "
                           "Off adds one-sided longshots, where the model is least reliable.")
+    side = c9.segmented_control("Side", ["All", "Over", "Under", "Milestone"], default="All", key="edge_side",
+                                help="Over / Under: two-sided lines. Milestone: alternate overs the book posts on "
+                                     "their own (o1.5 assists +350); priced without a book % to compare") or "All"
     q = df[df.game.isin(games_sel)] if games_sel else df
+    q = q[q.side_kind == side] if side != "All" else q
+    both = both and side != "Milestone"
     q = q[q.subject.isin(players)] if players else q
     q = q[q.type.isin(kind)] if kind else q
     q = q[q.book.isin(books)] if books else q
@@ -2341,7 +2350,17 @@ def history_team(a: pd.DataFrame):
 
 HBF_SHOW = {"hits": (0.5, 1.5, 2.5, 3.5, 4.5), "blk": (0.5, 1.5, 2.5, 3.5),
             "fow": (5.5, 7.5, 9.5, 11.5, 13.5)}   # over-lines shown: 1-5 hits, 1-4 blocks, 6/8/10/12/14 faceoffs won
-HBF_CARD = {"hits": (1.5, 2.5, 3.5), "blk": (0.5, 1.5, 2.5), "fow": (7.5, 9.5, 11.5)}
+
+
+def _card_lines(r, stat: str) -> list[float]:
+    """The player's own balanced line (over chance closest to 50%) with one line either side."""
+    lines = list(hbf.LINES[stat])
+    pr = [r.get(f"p_{stat}_{L}", np.nan) for L in lines]
+    if all(pd.isna(x) for x in pr):
+        return lines[:3]
+    i = int(np.nanargmin([abs(x - 0.5) for x in pr]))
+    i = min(max(i, 1), len(lines) - 2)
+    return lines[i - 1:i + 2]
 
 
 def _line_txt(p: float) -> str:
@@ -2353,7 +2372,7 @@ def _leaders(q: pd.DataFrame, stat: str, hat: str, unit: str, foot):
     ui.leader_cards([{"rank": f"#{i + 1} projected", "name": r["name"],
                       "meta": f"{r.team} {'vs' if r.is_home else '@'} {r.opp} · {_slot_lab(r.to_frame().T).iloc[0]}",
                       "value": f"{r[hat]:.2f}", "unit": unit,
-                      "lines": [(f"o{L:g}", _line_txt(r[f'p_{stat}_{L}'])) for L in HBF_CARD[stat]],
+                      "lines": [(f"o{L:g}", _line_txt(r[f'p_{stat}_{L}'])) for L in _card_lines(r, stat)],
                       "foot": foot(r)} for i, (_, r) in enumerate(top.iterrows())])
 
 

@@ -6,10 +6,10 @@
 
 The refresh workflow runs snapshot and grade after live.py. Snapshot keeps the last
 projection of each game before it starts (a later refresh replaces games not yet started).
-Grade pulls, from The Odds API's historical data, the opening (10 AM ET) and closing (10 minutes
-before puck drop) prices of DraftKings, FanDuel, BetMGM, Caesars and Fanatics for every game
+Grade pulls, from OpticOdds' historical odds (or The Odds API's as a fallback), the opening and
+closing prices of DraftKings, FanDuel, BetMGM, Caesars and Fanatics for every game
 line and prop, prices each with the stored projection exactly as the Edges tab does, and
-grades it with the final result. About 120 credits per game.
+grades it with the final result. One OpticOdds call per game.
 
 Only aggregates are kept (bets, wins, profit and log-loss sums by date, opening / closing price,
 market, side and edge bucket): no individual prices, since these files are published with the
@@ -45,8 +45,15 @@ PROP_MARKETS = ["player_points", "player_shots_on_goal", "player_goals", "player
 
 
 def api_key() -> str | None:
-    """The Odds API key: ODDS_API_KEY in the environment (the workflow's repo secret)."""
-    return os.environ.get("ODDS_API_KEY")
+    """OpticOdds key (OPTICODDS_API_KEY secret / env, or opticodds_api_key in secrets.toml); falls
+    back to The Odds API's ODDS_API_KEY."""
+    import odds
+    return odds.api_key() or os.environ.get("ODDS_API_KEY")
+
+
+def _use_optic() -> bool:
+    import odds
+    return odds.api_key() is not None
 
 
 def _rows(ev: dict, fetched_at: str) -> list[dict]:
@@ -242,7 +249,7 @@ def grade(day: str | None = None, verbose: bool = True) -> None:
     key = api_key()
     if not key:
         if verbose:
-            print("tracking: no ODDS_API_KEY, grading skipped")
+            print("tracking: no OPTICODDS_API_KEY / ODDS_API_KEY, grading skipped")
         return
     days = [day] if day else sorted({f.name[5:15] for f in TRACK.glob("snap_*_games.parquet")})
     for d in days:
@@ -255,7 +262,11 @@ def grade(day: str | None = None, verbose: bool = True) -> None:
             gl["p_over"] = gl.p_over.map(lambda s: {float(k): v for k, v in json.loads(s).items()})
         meta = json.loads(f["meta"].read_text())
         alpha = {"alpha": meta["alpha"], "tail": meta.get("tail")}   # older snapshots: no tail maps
-        o = _odds_for(d, games, key)
+        if _use_optic():   # OpticOdds historical: each line's opening and closing price
+            import odds
+            o = odds.historical(d, key)
+        else:
+            o = _odds_for(d, games, key)
         parts = []
         for snap, rows in o.items():
             b = _bets(rows, games, sk, gl, alpha)

@@ -56,6 +56,7 @@ jobs:
       - name: Results tracking (store today's projections; grade finished days vs opening / closing lines)
         env:
           ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
+          OPTICODDS_API_KEY: ${{ secrets.OPTICODDS_API_KEY }}
         run: |
           python tracking.py snapshot
           python tracking.py grade

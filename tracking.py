@@ -252,9 +252,11 @@ def grade(day: str | None = None, verbose: bool = True) -> None:
             print("tracking: no OPTICODDS_API_KEY / ODDS_API_KEY, grading skipped")
         return
     days = [day] if day else sorted({f.name[5:15] for f in TRACK.glob("snap_*_games.parquet")})
+    # days already in the published results (the workflow restores results_live.parquet first)
+    have = set(pd.read_parquet(RESULTS_LIVE, columns=["date"]).date) if RESULTS_LIVE.exists() and not day else set()
     for d in days:
         f = _files(d)
-        if f["done"].exists() or d >= _today() or not f["games"].exists():
+        if f["done"].exists() or d in have or d >= _today() or not f["games"].exists():
             continue
         games, sk = pd.read_parquet(f["games"]), pd.read_parquet(f["skaters"])
         gl = pd.read_parquet(f["goalies"]) if f["goalies"].exists() else pd.DataFrame()

@@ -47,6 +47,8 @@ jobs:
           # hit / block / faceoff tables for every season (live.py only rebuilds the current one)
           if gh release download data -p hbf_lake.tar -D dist; then python publish.py unpack dist/hbf_lake.tar; rm dist/hbf_lake.tar; fi
           # puck-drop line charts (capture workflow), so the bundle and backtests have them
+          # graded season results so far (grading only adds the new days)
+          gh release download data -p results_live.parquet -O data/tracking/results_live.parquet --clobber || true
           gh release download data -p dfo_capture.parquet -O data/dfo/capture_lines.parquet --clobber || true
           gh release download data -p dfo_capture_starters.parquet -O data/dfo/capture_starters.parquet --clobber || true
 

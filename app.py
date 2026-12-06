@@ -518,7 +518,7 @@ def game_cards(p: pd.DataFrame, games: pd.DataFrame, deps: dict) -> str:
     """One compact card per game: time, fair moneyline / total, projected team totals, goalies."""
     gl = game_lines(p, games).set_index("game_id") if len(p) else pd.DataFrame()
     nm = names()
-    out = ['<div class="cards">']
+    out = ['<div class="cards games">']
     for g in games.sort_values("start_utc").itertuples():
         q = p[p.game_id == g.game_id]
         if q.empty:
@@ -529,13 +529,15 @@ def game_cards(p: pd.DataFrame, games: pd.DataFrame, deps: dict) -> str:
             tq = q[q.team == team]
             gk = nm.get(deps.get(team, {}).get("goalie"), "?")
             ml = american(r.p_home if team == g.home else 1 - r.p_home) if r is not None else "—"
-            rows += (f"<tr><td><b>{team}</b> <span class=note>{html_escape(str(gk))}</span></td>"
+            rows += (f"<tr><td title='{html_escape(str(gk))}'><b>{team}</b> <span class=note>{html_escape(str(gk))}</span></td>"
                      f"<td class=r>{tq.g_hat.sum():.2f}</td><td class=r>{tq.sog_hat.sum():.1f}</td>"
                      f"<td class=r>{tq.hits_hat.sum() if 'hits_hat' in tq else float('nan'):.0f}</td><td class=r><b>{ml}</b></td></tr>")
         tot = (f"Total {r.total:g}: o {american(r.p_over)} / u {american(1 - r.p_over)}" if r is not None else "")
-        out.append(f'<div class="card"><div class="t"><span>{g.away} @ {g.home}</span><span class=note>{ui.et(g.start_utc, "%I:%M %p ET")}</span></div>'
-                   f'<div class="s">{tot}</div><table><tr><td class=m></td><td class="r m">Goals</td><td class="r m">SOG</td>'
-                   f'<td class="r m">Hits</td><td class="r m">Fair ML</td></tr>{rows}</table></div>')
+        tm = ui.et(g.start_utc, "%I:%M %p ET").lstrip("0")
+        out.append(f'<div class="card"><div class="t"><span>{g.away} @ {g.home}</span><span class=note>{tm}</span></div>'
+                   f'<div class="s">{tot}</div><table class="gl"><colgroup><col class=w><col class=n><col class=n><col class=n>'
+                   f'<col class=ml></colgroup><tr class=h><td class=m>Goalie</td><td class="r m">Goals</td><td class="r m">SOG</td>'
+                   f'<td class="r m">Hits</td><td class="r m">ML</td></tr>{rows}</table></div>')
     out.append("</div>")
     return "".join(out)
 

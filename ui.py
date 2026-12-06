@@ -44,6 +44,13 @@ h3 {font-size: 1.05rem !important; font-weight: 650 !important;}
 .card td {padding:2px 0; color:#1d1d1b;} .card td.r {text-align:right; font-variant-numeric: tabular-nums;}
 .card td.m {color:#5f5e5a;}
 .note {font-size:.8rem; color:#5f5e5a;}
+.cards.games {grid-auto-rows: 1fr;}
+.cards.games .card {display:flex; flex-direction:column;}
+.card table.gl {table-layout:fixed; margin-top:auto; padding-top:6px;}
+.card table.gl col.w {width:auto;} .card table.gl col.n {width:12%;} .card table.gl col.ml {width:15%;}
+.card table.gl td {white-space:nowrap; overflow:hidden; text-overflow:ellipsis; padding:3px 0 3px 4px;}
+.card table.gl td:first-child {padding-left:0;}
+.card table.gl tr.h td {font-size:.74rem; overflow:visible; text-overflow:clip; border-bottom:1px solid #efeee9;}
 .leaders {display:grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap:12px; margin: 6px 0 16px;}
 .lcard {border:1px solid #e4e3dd; border-radius:12px; background:#fff; padding:14px 14px 12px; text-align:center;}
 .lcard .rk {font-size:.7rem; font-weight:650; color:#2a78d6; letter-spacing:.08em; text-transform:uppercase;}

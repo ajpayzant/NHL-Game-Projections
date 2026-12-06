@@ -1,0 +1,21 @@
+correlation of tonight's ACTUAL matchup strength with pregame predictors
+    faced   h10   h40  slot  meet
+ faced_sa 0.052 0.055 0.089 0.137
+ faced_sf 0.430 0.412 0.348 0.284
+faced_xga 0.197 0.195 0.184 0.168
+faced_xgf 0.453 0.433 0.366 0.305
+
+held-out deviance change using the best PREGAME prediction instead of the oracle:
+ target predictor  change %            by season                                       coefs      n
+    sog       h10     0.006 +0.001 +0.011 +0.007     faced_sa_h10=-1.211 faced_sf_h10=+0.261 141675
+    sog       h40     0.006 +0.004 +0.008 +0.006     faced_sa_h40=-1.145 faced_sf_h40=+0.142 141675
+    sog      slot     0.003 +0.001 +0.008 -0.001   faced_sa_slot=-0.199 faced_sf_slot=+0.467 141675
+ points       h10    -0.015 -0.019 -0.004 -0.023   faced_xga_h10=+2.868 faced_xgf_h10=+1.551 141675
+ points       h40    -0.008 -0.010 +0.000 -0.015   faced_xga_h40=+3.405 faced_xgf_h40=+0.999 141675
+ points      slot    -0.009 -0.012 +0.005 -0.019 faced_xga_slot=+3.677 faced_xgf_slot=+1.317 141675
+  goals       h10     0.006 +0.007 +0.012 -0.000   faced_xga_h10=-0.468 faced_xgf_h10=+0.985 141675
+  goals       h40     0.002 +0.000 +0.007 -0.000   faced_xga_h40=+1.802 faced_xgf_h40=+0.180 141675
+  goals      slot     0.003 +0.005 +0.009 -0.005 faced_xga_slot=+1.406 faced_xgf_slot=+1.159 141675
+assists       h10    -0.023 -0.022 -0.023 -0.024   faced_xga_h10=+5.013 faced_xgf_h10=+1.867 141675
+assists       h40    -0.010 -0.005 -0.009 -0.017   faced_xga_h40=+4.421 faced_xgf_h40=+1.482 141675
+assists      slot    -0.011 -0.019 +0.004 -0.018 faced_xga_slot=+5.115 faced_xgf_slot=+1.403 141675

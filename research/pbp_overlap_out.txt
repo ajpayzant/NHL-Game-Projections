@@ -1,0 +1,76 @@
+4,096 regular-season games 2022-26 (2025-26 to date)
+
+1) median share of a player's 5v5 time spent with his most-used linemates, by line (2022-26):
+          top F mate  2nd F mate  top D mate  2nd D mate
+grp line                                                
+D   1.0         0.41        0.38        0.82        0.10
+    2.0         0.41        0.37        0.79        0.11
+    3.0         0.41        0.38        0.80        0.11
+    4.0         0.52        0.46        0.49        0.29
+F   1.0         0.88        0.81        0.51        0.45
+    2.0         0.87        0.79        0.50        0.44
+    3.0         0.85        0.77        0.49        0.43
+    4.0         0.85        0.76        0.49        0.43 
+
+2) is tonight's line the same as the team's previous game?  identical = all players the same;
+   players_kept = share of the line that carried over
+          identical  players_kept
+grp line                         
+D   1.0        0.49          0.57
+    2.0        0.36          0.46
+    3.0        0.47          0.60
+    4.0        0.46          0.46
+F   1.0        0.42          0.55
+    2.0        0.26          0.39
+    3.0        0.25          0.41
+    4.0        0.34          0.59
+
+   forward lines, team-season share identical (spread across teams):
+         min  median   max
+season                    
+2023    0.19    0.30  0.51
+2024    0.23    0.32  0.49
+2025    0.19    0.31  0.46
+2026    0.12    0.26  0.54 
+
+3) line matching: share of each F line's 5v5 time against each opposing F line / D pair
+   (rows: is_home, own line; columns: opposing F1-F4, D1-D3; random deployment would be ~ his TOI share)
+                 D1     D2     D3     F1     F2     F3     F4
+is_home line                                                 
+False   1.0   0.450  0.356  0.193  0.365  0.288  0.213  0.132
+        2.0   0.391  0.369  0.238  0.318  0.291  0.240  0.149
+        3.0   0.344  0.343  0.310  0.267  0.269  0.269  0.192
+        4.0   0.333  0.332  0.332  0.228  0.223  0.249  0.297
+True    1.0   0.429  0.361  0.208  0.366  0.284  0.210  0.137
+        2.0   0.390  0.364  0.243  0.321  0.290  0.238  0.149
+        3.0   0.363  0.350  0.285  0.269  0.272  0.269  0.189
+        4.0   0.353  0.343  0.300  0.220  0.222  0.255  0.301 
+
+   2024-25: share of the team's 1st line's time against the opponent's 1st line / 1st D pair
+      F1 away  F1 home  D1 away  D1 home  F1 home-away
+team                                                  
+MTL     0.371    0.445    0.534    0.442         0.074
+NSH     0.371    0.412    0.445    0.458         0.041
+DET     0.366    0.409    0.406    0.467         0.043
+STL     0.330    0.405    0.419    0.399         0.075
+CGY     0.336    0.400    0.441    0.432         0.064
+WSH     0.346    0.395    0.435    0.410         0.049
+VGK     0.406    0.391    0.451    0.426        -0.016
+SEA     0.346    0.390    0.432    0.426         0.044
+ANA     0.384    0.330    0.446    0.399        -0.054
+BOS     0.363    0.324    0.438    0.430        -0.039
+BUF     0.308    0.323    0.457    0.419         0.014
+PHI     0.347    0.315    0.420    0.437        -0.033
+LAK     0.383    0.309    0.476    0.425        -0.074 
+
+   is a coach's home matching habit stable year to year? corr of F1-vs-F1 home share: 2023->2024: 0.24 2024->2025: 0.17 
+
+4) does the last game's overlap predict tonight's?  teammate pairs (consecutive games): r = 0.72 (n=987,494);  opponent pairs (previous meeting): r = 0.19 (n=580,562)
+
+5) share of the team's PP time by unit (games with 1+ min of PP):
+               count   25%   50%   75%
+grp pp_unit                           
+D   1         8007.0  0.59  0.68  0.78
+    2         9974.0  0.19  0.29  0.38
+F   1        31147.0  0.58  0.68  0.79
+    2        27589.0  0.22  0.31  0.40

@@ -26,7 +26,7 @@ import ew
 ST = ("ev", "pp", "sh")
 GAP = 20                # a summer counts as this many games (rates)
 SHARE_GAP = 10          # ...and this many for ice-time shares
-HL_SHARE = (4, 16)
+HL_SHARE = (2, 16)      # 2: tested 1.5-6 (research/history_weights_*), 2 best for TOI
 HL_RATE = 80
 HL_GF = 80
 HL_ASSIST_SHARE = 160
@@ -36,11 +36,15 @@ HL_SLOT = 20
 HL_GOALIE = 60
 HL_LEAGUE = 400         # team-games (~1/6 of a season) for the league scoring environment
 
-# shrinkage: minutes (or shots / goals) of league-average prior added to each player's history
-K_SOG = {"ev": 120, "pp": 40, "sh": 40}
-K_SHOOT = 200           # shots
-K_GF = {"ev": 120, "pp": 30}
-K_ASHARE = 20           # on-ice goals
+# shrinkage: minutes (or shots / goals) of league-average prior added to each player's history.
+# Retuned November 2026 (research/history_weights_*, walk-forward 2023-27): heavier shrinkage of
+# the on-ice goal rate and assist share helped assists / points / PPP in every season and made
+# stars fairer (top-5% points 0.989 -> 1.000 of actual); every half-life and the offseason gap
+# were already at their best.
+K_SOG = {"ev": 240, "pp": 80, "sh": 80}
+K_SHOOT = 400           # shots
+K_GF = {"ev": 720, "pp": 180}
+K_ASHARE = 40           # on-ice goals
 K_MATE = 60             # minutes, for linemate quality
 K_GOALIE = 600          # shots faced
 HL_ATTEMPTS, K_ATTEMPTS = 40, {"ev": 120, "pp": 40}   # shot attempts per minute (minutes at the league rate)
@@ -190,12 +194,14 @@ def league_env(pg: pd.DataFrame, num: str, den: str) -> pd.Series:
 
 def _player_states(pg: pd.DataFrame) -> pd.DataFrame:
     out = {}
-    for hl in HL_SHARE:
+    # the short / long columns keep their names (_4 / _16) whatever the half-lives, since the
+    # model and published states read them by name
+    for name, hl in zip(("4", "16"), HL_SHARE):
         e = ew.pregame(pg, "player", ["one", "toi_ev", "pool_ev", "toi_pp", "pp_secs", "toi_sh", "sh_secs"], hl, SHARE_GAP)
         out[f"gp_{hl}"] = e.one
-        out[f"ev_share_{hl}"] = e.toi_ev / e.pool_ev.where(e.pool_ev > 0)
-        out[f"pp_share_{hl}"] = e.toi_pp / e.pp_secs.where(e.pp_secs > 0)
-        out[f"sh_share_{hl}"] = e.toi_sh / e.sh_secs.where(e.sh_secs > 0)
+        out[f"ev_share_{name}"] = e.toi_ev / e.pool_ev.where(e.pool_ev > 0)
+        out[f"pp_share_{name}"] = e.toi_pp / e.pp_secs.where(e.pp_secs > 0)
+        out[f"sh_share_{name}"] = e.toi_sh / e.sh_secs.where(e.sh_secs > 0)
     # Rates are relative to the league: each game's events are compared with what a league-
     # average forward (or defenceman) would have produced in the same minutes at that point in
     # time, so a player's history is not dragged by league-wide drift (shots per minute fell
@@ -436,4 +442,9 @@ def build(pg: pd.DataFrame, tg: pd.DataFrame, shots: pd.DataFrame,
         pg[c] = pg[c].fillna(1.0)
     pg["opp_gsax"] = pg.opp_gsax.fillna(0.0)
     pg[["rest", "opp_rest"]] = pg[["rest", "opp_rest"]].fillna(4)
+    try:  # hits / blocks / faceoffs (hbf.py); the core projections never wait on it
+        import hbf
+        pg = hbf.add_features(pg)
+    except Exception as e:
+        print(f"hits/blocks/faceoff features skipped: {e!r}")
     return pg

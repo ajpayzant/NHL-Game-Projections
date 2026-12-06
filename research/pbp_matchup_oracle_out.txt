@@ -1,0 +1,37 @@
+How different are the opponents a player actually faces from the opponent team's average?
+(log ratio; 0.05 = 5% stronger/weaker than the team's average skater)
+             std     5%    25%    75%    95%
+faced_sa   0.007 -0.011 -0.004  0.003  0.011
+faced_xga  0.008 -0.014 -0.005  0.004  0.013
+faced_ga   0.015 -0.025 -0.009  0.007  0.022
+faced_sf   0.013 -0.023 -0.007  0.006  0.019
+faced_xgf  0.019 -0.034 -0.011  0.008  0.027
+
+by own line (mean faced vs team avg; + on faced_sa = drew opponents who allow MORE shots):
+          faced_sa  faced_xga  faced_ga  faced_sf  faced_xgf
+grp line                                                    
+D   1.0      0.000      0.001     0.003     0.004      0.005
+    2.0      0.000      0.000     0.001     0.001      0.001
+    3.0     -0.001     -0.003    -0.007    -0.007     -0.011
+    4.0     -0.001     -0.003    -0.007    -0.008     -0.012
+F   1.0      0.000      0.002     0.004     0.005      0.007
+    2.0      0.000      0.001     0.002     0.002      0.004
+    3.0      0.000     -0.001    -0.002    -0.003     -0.004
+    4.0     -0.001     -0.004    -0.008    -0.010     -0.015 
+
+Held-out deviance change from adding the term on top of the model (negative = better):
+                       term  target  change %            by season                                                                             coefs      n           95% CI
+            ORACLE matchups     sog    -0.099 -0.105 -0.088 -0.104                                                   faced_sa=+1.732 faced_sf=+1.851 139626 [-0.130, -0.069]
+            ORACLE matchups   goals    -0.083 -0.106 -0.078 -0.064                                                 faced_xga=+3.323 faced_xgf=+1.981 139626 [-0.122, -0.042]
+            ORACLE matchups assists    -0.089 -0.121 -0.088 -0.060                                                 faced_xga=+3.435 faced_xgf=+1.761 139626 [-0.131, -0.050]
+            ORACLE matchups  points    -0.129 -0.171 -0.125 -0.093                                                 faced_xga=+3.390 faced_xgf=+1.847 139626 [-0.182, -0.079]
+            ORACLE matchups  points    -0.120 -0.156 -0.118 -0.087 faced_ga=+0.270 faced_xga=+2.378 faced_sa=+1.145 faced_xgf=+2.084 faced_sf=-0.392 139626 [-0.176, -0.069]
+opp SOG allowed by position     sog     0.005 +0.048 -0.016 -0.016                                                                    opp_pos=+0.222 141675 [-0.007, +0.018]
+
+implied effect on a projection (pooled fit): 5th / 95th percentile player-games
+  sog: x0.951 / x1.042   coefs x1    1.732
+x2    1.851
+dtype: float64
+  points: x0.910 / x1.081   coefs x1    3.390
+x2    1.847
+dtype: float64

@@ -1,0 +1,32 @@
+
+HITS base (relative + context, no rink) dev 1.22283
+  + fav (pregame strength)   dev 1.22292 (+0.007%)  coefs {2023: [-0.018], 2024: [0.044], 2025: [-0.031]}
+  + b2b                      dev 1.22286 (+0.002%)  coefs {2023: [-0.007], 2024: [-0.039], 2025: [-0.023]}
+  + line slot dummies        dev 1.22278 (-0.004%)  coefs {2023: [0.032, 0.028, 0.034, 0.016], 2024: [0.004, 0.0, -0.004, -0.021], 2025: [0.055, 0.054, 0.049, 0.03]}
+  + pp unit                  dev 1.22165 (-0.097%)  coefs {2023: [-0.095, -0.037], 2024: [-0.078, -0.034], 2025: [-0.076, -0.032]}
+  + position                 dev 1.22285 (+0.001%)  coefs {2023: [0.008, 0.004], 2024: [0.019, 0.004], 2025: [0.015, 0.017]}
+  pred/act by position x line: C1:1.021, C2:0.992, C3:0.988, C4:1.028, D1:0.966, D2:0.997, D3:1.010, W1:1.006, W2:0.996, W3:0.992, W4:1.004
+  hits: NB alpha 0.117; over-line calibration (pred vs actual) / log loss vs flat rate
+    o0.5: pred 0.601 act 0.592 | ll 0.5775 vs 0.6760 (skill +14.6%) | bottom decile 0.244/0.239 top decile 0.912/0.919
+    o1.5: pred 0.309 act 0.312 | ll 0.5067 vs 0.6207 (skill +18.4%) | bottom decile 0.038/0.045 top decile 0.730/0.744
+    o2.5: pred 0.150 act 0.156 | ll 0.3409 vs 0.4329 (skill +21.3%) | bottom decile 0.005/0.008 top decile 0.517/0.530
+    o3.5: pred 0.072 act 0.075 | ll 0.2051 vs 0.2670 (skill +23.2%) | bottom decile 0.001/0.001 top decile 0.332/0.335
+    o4.5: pred 0.034 act 0.035 | ll 0.1139 vs 0.1502 (skill +24.1%) | bottom decile 0.000/0.000 top decile 0.197/0.188
+  early season (team games 1-10) pred/act 1.028, dev 1.2367; rookies (<20 prior GP) pred/act 0.942
+  player-season log(act/pred) sd 0.164; corr with next season [np.float64(0.026), np.float64(0.112)]
+
+BLK base (relative + context, no rink) dev 1.09977
+  + fav (pregame strength)   dev 1.09974 (-0.003%)  coefs {2023: [-0.052], 2024: [-0.056], 2025: [-0.04]}
+  + b2b                      dev 1.09976 (-0.001%)  coefs {2023: [0.014], 2024: [0.024], 2025: [0.011]}
+  + line slot dummies        dev 1.09839 (-0.126%)  coefs {2023: [0.068, 0.023, -0.025, -0.022], 2024: [0.061, 0.018, -0.036, -0.044], 2025: [0.086, 0.039, -0.025, -0.022]}
+  + pp unit                  dev 1.09972 (-0.005%)  coefs {2023: [-0.025, -0.012], 2024: [-0.036, -0.02], 2025: [-0.018, -0.022]}
+  + position                 dev 1.09986 (+0.008%)  coefs {2023: [-0.001, 0.003], 2024: [0.01, -0.003], 2025: [-0.013, -0.005]}
+  pred/act by position x line: C1:0.970, C2:0.998, C3:0.993, C4:1.040, D1:0.950, D2:0.989, D3:1.080, W1:0.938, W2:1.015, W3:1.032, W4:1.034
+  blk: NB alpha 0.080; over-line calibration (pred vs actual) / log loss vs flat rate
+    o0.5: pred 0.505 act 0.503 | ll 0.6186 vs 0.6931 (skill +10.8%) | bottom decile 0.256/0.261 top decile 0.835/0.840
+    o1.5: pred 0.206 act 0.208 | ll 0.4267 vs 0.5108 (skill +16.5%) | bottom decile 0.039/0.042 top decile 0.561/0.570
+    o2.5: pred 0.079 act 0.081 | ll 0.2243 vs 0.2807 (skill +20.1%) | bottom decile 0.004/0.006 top decile 0.314/0.317
+    o3.5: pred 0.030 act 0.030 | ll 0.1053 vs 0.1341 (skill +21.5%) | bottom decile 0.000/0.001 top decile 0.152/0.150
+    o4.5: pred 0.011 act 0.010 | ll 0.0445 vs 0.0570 (skill +22.0%) | bottom decile 0.000/0.000 top decile 0.066/0.062
+  early season (team games 1-10) pred/act 0.964, dev 1.1152; rookies (<20 prior GP) pred/act 0.978
+  player-season log(act/pred) sd 0.166; corr with next season [np.float64(0.007), np.float64(0.041)]

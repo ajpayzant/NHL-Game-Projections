@@ -63,7 +63,7 @@ def load() -> dict:
 
 def save(data: dict) -> None:
     cutoff = time.strftime("%Y-%m-%d", time.localtime(time.time() - KEEP_DAYS * 86400))
-    data = {k: v for k, v in data.items() if k.split(":")[0] >= cutoff}
+    data = {k: v for k, v in data.items() if k.split("|")[-1].split(":")[0] >= cutoff}
     if backend() == "file":
         C.OVERRIDES.mkdir(parents=True, exist_ok=True)
         FILE.write_text(json.dumps(data, indent=1))

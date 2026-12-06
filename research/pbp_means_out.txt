@@ -1,0 +1,29 @@
+Held-out change from adding each term to the model (deviance; TOI = mean abs miss). Negative = better.
+For scale: the Nov 2026 accepted changes were -0.03% to -0.20%.
+
+  idea  target          rows  change %            by season                             coefs      n
+script     toi           all     0.005 +0.013 -0.004 +0.004 mismatch=-0.002 tilt_x_mis=-1.316 141675
+script  points           all    -0.005 -0.030 -0.022 +0.036 mismatch=+0.084 tilt_x_mis=-0.238 141675
+script   goals           all    -0.001 -0.020 -0.014 +0.030 mismatch=+0.075 tilt_x_mis=-0.388 141675
+script     sog           all    -0.001 -0.006 +0.009 -0.006 mismatch=+0.021 tilt_x_mis=-0.124 141675
+    en   goals           all     0.004 -0.011 -0.007 +0.029   en_share=-0.005 en_x_mis=+0.244 141675
+    en  points           all    -0.008 -0.025 -0.014 +0.015   en_share=+0.064 en_x_mis=+0.235 141675
+    a2 assists           all    -0.005 -0.012 +0.007 -0.009                     a2frac=-0.206 141675
+    a2  points           all     0.000 -0.003 +0.009 -0.005                     a2frac=-0.121 141675
+   pen     ppp PP units only    -0.061 -0.061 -0.067 -0.055                 pen_lineup=+0.673  74476
+   pen     toi PP units only    -0.070 -0.086 -0.021 -0.101                 pen_lineup=-0.027  74476
+   pen  points           all    -0.004 +0.003 -0.005 -0.010                 pen_lineup=+0.165 141675
+  refs     ppp PP units only    -0.019 +0.001 -0.054 -0.005                        ref=+1.097  74456
+  refs  points           all     0.011 +0.009 +0.015 +0.009                        ref=+0.116 141639
+  refs     toi PP units only    -0.046 -0.065 -0.021 -0.053                        ref=+0.089  74456
+
+team PP seconds (Poisson on seconds/10, offset model team_pp):
+  pen_lineup       by season -0.45% -0.59% -0.53%  coefs x1    0.565
+dtype: float64  r with actual 0.158 -> 0.175  (n 7,872)
+  ref              by season -0.28% -0.46% +0.96%  coefs x1    0.745
+dtype: float64  r with actual 0.158 -> 0.167  (n 7,870)
+  pen_lineup+ref   by season -0.69% -1.00% +0.21%  coefs x1    0.556
+x2    0.728
+dtype: float64  r with actual 0.158 -> 0.183  (n 7,870)
+
+referee pair rate: sd of log rate 0.041 (x1.042 per sd)

@@ -1,0 +1,16 @@
++b2b_next {'top_x_b2b_next': -0.159} {'top_x_b2b_next': -2.8}
++b2b_next+next_opp {'top_x_b2b_next': -0.162, 'top_x_next_opp': -0.154} {'top_x_b2b_next': -2.8, 'top_x_next_opp': -1.4}
++b2b_next+next_opp+home_next {'top_x_b2b_next': -0.16, 'top_x_next_opp': -0.152, 'top_x_home_next': 0.009} {'top_x_b2b_next': -2.7, 'top_x_next_opp': -1.4, 'top_x_home_next': 0.2}
++rest {'top_x_rest': 0.966} {'top_x_rest': 11.0}
++season_share {'season_share_x_early': 0.042} {'season_share_x_early': 0.3}
+all {'top_x_b2b_next': -0.201, 'top_x_next_opp': -0.152, 'top_x_home_next': 0.022, 'top_x_rest': 0.992, 'season_share_x_early': 0.127} {'top_x_b2b_next': -3.4, 'top_x_next_opp': -1.4, 'top_x_home_next': 0.4, 'top_x_rest': 11.2, 'season_share_x_early': 0.9}
+                                 acc                         logloss                                     acc
+season                          2023    2024    2025    2026    2023    2024    2025    2026    mean    mean
+model                                                                                                       
++rest                         0.7149  0.7427  0.7115  0.6965  0.6602  0.6143  0.6715  0.6899  0.6590  0.7164
+all                           0.7111  0.7415  0.7127  0.6965  0.6604  0.6141  0.6716  0.6900  0.6590  0.7155
++b2b_next                     0.7104  0.7392  0.7134  0.6911  0.6656  0.6195  0.6727  0.6952  0.6633  0.7135
+base                          0.7104  0.7385  0.7115  0.6976  0.6662  0.6196  0.6729  0.6949  0.6634  0.7145
++season_share                 0.7123  0.7366  0.7119  0.6965  0.6668  0.6198  0.6729  0.6946  0.6635  0.7143
++b2b_next+next_opp            0.7119  0.7388  0.7115  0.6933  0.6664  0.6192  0.6729  0.6956  0.6635  0.7139
++b2b_next+next_opp+home_next  0.7111  0.7373  0.7119  0.6933  0.6662  0.6195  0.6729  0.6955  0.6636  0.7134

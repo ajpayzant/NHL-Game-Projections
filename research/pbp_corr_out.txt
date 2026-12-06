@@ -1,0 +1,83 @@
+141,675 skater-games, 2,478,946 pairs, 3,936 games
+
+marginal calibration (regular season 2023-25):
+     actual   model
+pt  0.3449  0.3452
+g   0.1507  0.1517
+a   0.2389  0.2381
+s2  0.4400  0.4368
+s3  0.2295  0.2255
+pp  0.0881  0.0879 
+
+LIFT = actual joint hit rate / model's independent product, by deployment (pairs counted once)
+(G/pt is ordered: A scores, B gets a point; computed on both orders)
+                                  pairs  1+ pt / 1+ pt  1+ G / 1+ G  1+ G (A) / 1+ pt (B)  1+ A / 1+ A  2+ SOG / 2+ SOG  3+ SOG / 3+ SOG  1+ PPP / 1+ PPP
+k                                                                                                                                                        
+O: direct matchup (40%+ 5v5 vs)  340197           1.00         0.96                  0.98         1.02             1.02             1.05             1.14
+O: other opponents               934690           0.97         0.95                  0.96         0.98             1.00             1.00             1.12
+T: F + D (50%+ of 5v5 together)   69297           1.23         0.93                  1.23         1.21             1.05             1.11             1.93
+T: other teammates               904629           1.07         0.98                  1.07         1.06             1.02             1.05             1.19
+T: same D pair                    26044           1.30         0.81                  1.32         1.29             1.07             1.13             1.21
+T: same F line                    94255           1.43         1.00                  1.40         1.36             1.02             1.04             2.05
+T: same PP unit only             109834           1.18         1.01                  1.19         1.18             1.03             1.06             2.58 
+
+same F line, by line number:
+   pairs  1+ pt / 1+ pt  1+ G / 1+ G  1+ G (A) / 1+ pt (B)  1+ A / 1+ A  2+ SOG / 2+ SOG  3+ SOG / 3+ SOG  1+ PPP / 1+ PPP
+k                                                                                                                         
+1  24237           1.27         0.93                  1.25         1.22             1.02             1.01             1.93
+2  24225           1.39         1.01                  1.38         1.35             1.03             1.07             1.99
+3  24088           1.59         1.06                  1.58         1.54             0.99             1.00             2.57
+4  21705           2.08         1.25                  2.01         1.93             1.04             1.31             2.80 
+
+teammates by share of 5v5 time together x same PP unit (1+ pt / 1+ pt lift):
+           pairs               lift             
+pp           not same PP unit   not same PP unit
+ov                                              
+<5%     299052.0      31030.0  1.02         1.17
+5-20%   216264.0      29192.0  1.02         1.14
+20-40%  283778.0      33044.0  1.11         1.20
+40-60%  141328.0      23957.0  1.18         1.19
+60-80%   35398.0       7700.0  1.21         1.17
+80%+     64657.0      21268.0  1.62         1.42 
+
+teammates with both 1+ pt: share of those games where they were on the same goal
+                                 both-pt games  same goal   lift  lift w/o shared-goal games
+cat                                                                                         
+T: F + D (50%+ of 5v5 together)        11238.0      0.494  1.225                       0.620
+T: other teammates                    100723.0      0.181  1.068                       0.875
+T: same D pair                          2691.0      0.523  1.298                       0.619
+T: same F line                         21963.0      0.780  1.427                       0.314
+T: same PP unit only                   26027.0      0.447  1.183                       0.654 
+
+out-of-sample (lifts fitted 2023+2024, scored 2025): log loss of the joint event, x1000
+           prop                           group  pairs  2025 lift  fitted lift  LL indep  LL w/ lift  gain %
+  1+ pt / 1+ pt                  T: same F line  31962      1.407        1.437   519.150     505.103   2.706
+  1+ pt / 1+ pt                  T: same D pair   8921      1.334        1.278   330.544     326.098   1.345
+  1+ pt / 1+ pt T: F + D (50%+ of 5v5 together)  23895      1.215        1.230   407.808     404.274   0.867
+  1+ pt / 1+ pt            T: same PP unit only  36648      1.181        1.184   522.909     518.753   0.795
+  1+ pt / 1+ pt O: direct matchup (40%+ 5v5 vs) 116047      1.008        1.002   355.081     355.077   0.001
+    1+ G / 1+ G                  T: same F line  31962      0.978        1.007   160.495     160.504  -0.005
+    1+ G / 1+ G                  T: same D pair   8921      0.818        0.812    29.712      29.605   0.360
+    1+ G / 1+ G T: F + D (50%+ of 5v5 together)  23895      0.955        0.923    86.627      86.617   0.013
+    1+ G / 1+ G            T: same PP unit only  36648      0.986        1.027   166.905     166.940  -0.021
+    1+ G / 1+ G O: direct matchup (40%+ 5v5 vs) 116047      0.985        0.949   101.005     101.018  -0.013
+    1+ A / 1+ A                  T: same F line  31962      1.343        1.369   299.027     295.139   1.300
+    1+ A / 1+ A                  T: same D pair   8921      1.352        1.261   250.521     247.568   1.178
+    1+ A / 1+ A T: F + D (50%+ of 5v5 together)  23895      1.214        1.208   274.778     273.073   0.620
+    1+ A / 1+ A            T: same PP unit only  36648      1.173        1.176   342.340     340.759   0.462
+    1+ A / 1+ A O: direct matchup (40%+ 5v5 vs) 116047      1.020        1.019   227.312     227.295   0.007
+2+ SOG / 2+ SOG                  T: same F line  31962      1.013        1.017   480.133     480.129   0.001
+2+ SOG / 2+ SOG                  T: same D pair   8921      1.068        1.073   359.096     358.835   0.073
+2+ SOG / 2+ SOG T: F + D (50%+ of 5v5 together)  23895      1.031        1.054   445.203     445.153   0.011
+2+ SOG / 2+ SOG            T: same PP unit only  36648      1.045        1.025   572.252     571.874   0.066
+2+ SOG / 2+ SOG O: direct matchup (40%+ 5v5 vs) 116047      1.012        1.028   439.263     439.283  -0.004
+3+ SOG / 3+ SOG                  T: same F line  31962      1.039        1.033   234.151     234.096   0.023
+3+ SOG / 3+ SOG                  T: same D pair   8921      1.157        1.112   109.123     108.847   0.253
+3+ SOG / 3+ SOG T: F + D (50%+ of 5v5 together)  23895      1.123        1.099   195.919     195.502   0.213
+3+ SOG / 3+ SOG            T: same PP unit only  36648      1.081        1.051   303.424     303.108   0.104
+3+ SOG / 3+ SOG O: direct matchup (40%+ 5v5 vs) 116047      1.040        1.049   181.269     181.227   0.023
+1+ PPP / 1+ PPP                  T: same F line  31962      2.086        2.033   116.068     108.740   6.314
+1+ PPP / 1+ PPP                  T: same D pair   8921      1.189        1.213    11.063      11.035   0.255
+1+ PPP / 1+ PPP T: F + D (50%+ of 5v5 together)  23895      2.073        1.867    78.549      73.622   6.272
+1+ PPP / 1+ PPP            T: same PP unit only  36648      2.638        2.546   284.893     255.704  10.246
+1+ PPP / 1+ PPP O: direct matchup (40%+ 5v5 vs) 116047      1.218        1.106    45.467      45.308   0.349

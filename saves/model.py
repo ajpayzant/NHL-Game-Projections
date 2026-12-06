@@ -17,6 +17,7 @@ import numpy as np
 import pandas as pd
 
 from . import goalie_model as GM
+from .features import _plain as F_plain
 from . import shots_model as SM
 from . import simulate as S
 
@@ -55,11 +56,42 @@ class SavesModel:
         self.shots = SM.ShotsModel().fit(M[ok])
         self.save = GM.SavePct().fit(M[ok & (M.sa_faced > 0)], goalies)
         self.pull = GM.PullModel().fit(pulls)
+        recent = goalies[goalies.season >= goalies.season.max() - 3]   # last four seasons
+        self.pull.post_pull_rate = GM.post_pull_rate(recent)
         self.script_slope = self._script_slope(M[ok & (M.sa_faced > 0)])
+        self.calibrate_pulls(M[ok & (M.sa_faced > 0)], goalies)
         # seed the save-rate correction with the training period's last stretch
         g = goalies[goalies.pbp_sa > 0].sort_values("date").tail(4000)
         self.online.goal_ratio = float(g.pbp_ga.sum() / g.xg_on_faced.sum())
         return self
+
+    def calibrate_pulls(self, M: pd.DataFrame, goalies: pd.DataFrame, n_games: int = 600) -> None:
+        """Scale the pull hazard so the simulated pull rate matches the last season's real one.
+        The hazard is keyed on goals allowed; when league scoring rises, coaches don't pull
+        more often (goals before a pull rose instead), so an unscaled hazard over-pulls and
+        takes shots and saves away from the starter. Uses the shots model's out-of-fold mu and
+        the matchup's goal rate scaled to that season's actual goals per shot."""
+        last = M.season.max()
+        m = M[(M.season == last) & (M.game_type == 2)]
+        g = F_plain(goalies)
+        g = g[(g.season == last) & (g.game_type == 2)]
+        if len(m) < 200 or g.empty:
+            return
+        used = g[g.toi > 0].groupby(["game_id", "team"]).goalie.nunique()
+        actual = float((used > 1).mean())
+        m = m.sample(min(n_games, len(m)), random_state=0)
+        mu = self.shots.oof.reindex(m.index).fillna(m.sa_faced.mean()).to_numpy(float)
+        p = self.save.matchup_xg(m)
+        p = p * m.ga_faced.sum() / (p * m.sa_faced).sum()
+        sim = []
+        for i in range(len(m)):
+            x = S.simulate(mu[i], self.shots.alpha, float(np.clip(p[i], 0.03, 0.25)), float(np.clip(p[i], 0.03, 0.25)),
+                           self.pull, n=1000, seed=i, script_slope=self.script_slope if hasattr(self, "script_slope") else 0.0)
+            sim.append(x["pulled"].mean())
+        sim = float(np.mean(sim))
+        if sim > 0:
+            self.pull.scale = float(np.clip(actual / sim, 0.6, 1.2))
+            self.pull.exit_rate *= self.pull.scale
 
     def _script_slope(self, M: pd.DataFrame) -> float:
         """Score effects: a team outshot beyond expectation is usually leading, and the extra

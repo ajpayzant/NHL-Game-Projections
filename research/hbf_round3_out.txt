@@ -1,0 +1,39 @@
+DRAWS TAKEN  (deviance; all skaters / centres; calibration in centres' bottom-top deciles)
+  rate (round 1)               1.01562 / 1.90148  MAE C 2.726  deciles 1.85 1.32 1.07 1.03 1.00 1.00 0.98 0.98 0.98 0.99
+  rate team-normalised         0.98687 / 1.83764  MAE C 2.693  deciles 1.95 1.39 1.11 1.03 1.00 0.98 0.98 0.97 0.97 1.01
+  share GLM                    1.03048 / 1.89404  MAE C 2.707  deciles 1.41 1.08 0.96 0.94 0.95 0.98 0.97 0.99 1.01 1.05
+  share GLM team-normalised    0.99923 / 1.82692  MAE C 2.679  deciles 1.48 1.15 0.99 0.95 0.96 0.97 0.96 0.99 1.01 1.07
+  blend                        1.00620 / 1.88212  MAE C 2.703  deciles 1.66 1.19 1.01 0.98 0.99 0.98 0.98 0.98 1.00 1.02
+  blend team-normalised        0.97711 / 1.81961  MAE C 2.676  deciles 1.71 1.27 1.05 1.00 0.99 0.97 0.97 0.98 0.99 1.04
+  share GLM coefs (held-out 2025): {'ls5': 1.109, 'ls20': -0.175, 'ls80': 0.148, 'ls160': 0.054, 'ltoi': 0.474, 'isC': -0.1, 'const': 0.32}
+  best for centres: blend_n
+
+FO% per-draw log loss (all takers / centres)
+  coin flip                    0.69315 / 0.69315
+  own EW                       0.68849 / 0.68948
+  log5 vs opp team             0.68757 / 0.68856
+  log5 vs opp dressed takers   0.68736 / 0.68831
+  GLM held-out 2023: const -0.027 own 0.975 opp -1.026 home +0.044
+  GLM held-out 2024: const -0.032 own 0.990 opp -1.016 home +0.056
+  GLM held-out 2025: const -0.036 own 0.969 opp -1.009 home +0.064
+  GLM own+opp takers+home      0.68727 / 0.68823
+
+FACEOFF WINS (centres) deviance / MAE
+  draws x own EW%          1.44352  MAE 1.762  r 0.793
+  draws x GLM%             1.43398  MAE 1.757  r 0.796
+  ORACLE draws x GLM%      0.50308  MAE 1.028  r 0.928
+  season-to-date (same rows) 1.82933 vs model 1.41360
+  fo wins (C): NB alpha 0.051; over-line calibration (pred vs actual) / log loss vs flat rate
+    o4.5: pred 0.397 act 0.423 | ll 0.3811 vs 0.6812 (skill +44.1%) | bottom decile 0.000/0.002 top decile 0.941/0.958
+    o6.5: pred 0.250 act 0.272 | ll 0.3561 vs 0.5849 (skill +39.1%) | bottom decile 0.000/0.002 top decile 0.821/0.843
+    o8.5: pred 0.147 act 0.157 | ll 0.2762 vs 0.4348 (skill +36.5%) | bottom decile 0.000/0.001 top decile 0.640/0.652
+    o10.5: pred 0.081 act 0.081 | ll 0.1846 vs 0.2808 (skill +34.2%) | bottom decile 0.000/0.001 top decile 0.444/0.433
+  fo taken (C): NB alpha 0.042; over-line calibration (pred vs actual) / log loss vs flat rate
+    o9.5: pred 0.389 act 0.426 | ll 0.3462 vs 0.6821 (skill +49.2%) | bottom decile 0.000/0.004 top decile 0.962/0.974
+    o12.5: pred 0.260 act 0.289 | ll 0.3301 vs 0.6008 (skill +45.1%) | bottom decile 0.000/0.005 top decile 0.870/0.902
+    o15.5: pred 0.161 act 0.171 | ll 0.2645 vs 0.4571 (skill +42.1%) | bottom decile 0.000/0.003 top decile 0.710/0.732
+    o18.5: pred 0.093 act 0.090 | ll 0.1811 vs 0.3016 (skill +39.9%) | bottom decile 0.000/0.000 top decile 0.515/0.501
+
+  matchup+home shift in FO% vs own: sd 2.43 pts, 5-95% -3.2..+4.7
+  team FO% r 0.434;  team wins r 0.366 MAE 4.188
+  team predicted >50%: actual win-more-draws 0.620 (pred FO% 0.527); <50%: 0.336

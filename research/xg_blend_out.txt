@@ -1,0 +1,95 @@
+== xg_gf50 vs xg_base: held-out deviance change % (negative = better)
+          2023   2024   2025   2026  pooled            95% CI  level act/proj
+stat                                                                         
+goals    0.000  0.000  0.000  0.000   0.000  [+0.000, +0.000]           0.997
+assists -0.001 -0.009 -0.027 -0.087  -0.017  [-0.046, +0.009]           0.996
+points   0.000 -0.004 -0.013 -0.046  -0.008  [-0.029, +0.013]           0.996
+ppp     -0.054 -0.049 -0.031  0.047  -0.039  [-0.102, +0.019]           0.966
+sog      0.000  0.000  0.000  0.000   0.000  [+0.000, +0.000]           1.013
+points by projected tier:
+            act/proj base  act/proj new  dev change %
+pts_hat                                              
+bottom 40%          0.999         1.004        -0.023
+40-70               1.000         0.998         0.002
+70-90               1.001         0.996        -0.010
+90-97               0.998         0.992        -0.004
+top 3%              0.988         0.985         0.041
+1+ assists log loss change: -0.014%
+1+ points log loss change: -0.003%
+
+== xg_gf100 vs xg_base: held-out deviance change % (negative = better)
+          2023   2024   2025   2026  pooled            95% CI  level act/proj
+stat                                                                         
+goals    0.000  0.000  0.000  0.000   0.000  [+0.000, +0.000]           0.997
+assists  0.112  0.077  0.046 -0.092   0.068  [+0.008, +0.126]           0.992
+points   0.062  0.046  0.032 -0.044   0.041  [-0.002, +0.086]           0.994
+ppp      0.051 -0.017  0.071  0.177   0.045  [-0.092, +0.172]           0.948
+sog      0.000  0.000  0.000  0.000   0.000  [+0.000, +0.000]           1.013
+points by projected tier:
+            act/proj base  act/proj new  dev change %
+pts_hat                                              
+bottom 40%          0.999         1.004         0.011
+40-70               1.000         0.994         0.056
+70-90               1.001         0.992         0.036
+90-97               0.998         0.989         0.062
+top 3%              0.988         0.986         0.156
+1+ assists log loss change: +0.037%
+1+ points log loss change: +0.029%
+
+== xg_ga50 vs xg_base: held-out deviance change % (negative = better)
+          2023   2024   2025   2026  pooled            95% CI  level act/proj
+stat                                                                         
+goals    0.000  0.000  0.000  0.000   0.000  [+0.000, +0.000]           0.997
+assists -0.024 -0.065 -0.031 -0.063  -0.041  [-0.066, -0.013]           0.996
+points  -0.018 -0.054 -0.028 -0.058  -0.035  [-0.055, -0.017]           0.997
+ppp      0.000  0.000  0.000  0.000   0.000  [+0.000, +0.000]           0.985
+sog      0.000  0.000  0.000  0.000   0.000  [+0.000, +0.000]           1.013
+points by projected tier:
+            act/proj base  act/proj new  dev change %
+pts_hat                                              
+bottom 40%          0.999         0.998        -0.026
+40-70               1.000         0.998        -0.034
+70-90               1.001         0.999        -0.027
+90-97               0.998         0.995        -0.053
+top 3%              0.988         0.984        -0.133
+1+ assists log loss change: -0.029%
+1+ points log loss change: -0.023%
+
+== xg_ga100 vs xg_base: held-out deviance change % (negative = better)
+          2023   2024   2025   2026  pooled            95% CI  level act/proj
+stat                                                                         
+goals    0.000  0.000  0.000  0.000   0.000  [+0.000, +0.000]           0.997
+assists -0.011 -0.102 -0.043 -0.118  -0.056  [-0.115, -0.000]           0.987
+points   0.012 -0.082 -0.047 -0.105  -0.043  [-0.082, +0.001]           0.991
+ppp      0.000  0.000  0.000  0.000   0.000  [+0.000, +0.000]           0.985
+sog      0.000  0.000  0.000  0.000   0.000  [+0.000, +0.000]           1.013
+points by projected tier:
+            act/proj base  act/proj new  dev change %
+pts_hat                                              
+bottom 40%          0.999         0.990        -0.033
+40-70               1.000         0.991        -0.034
+70-90               1.001         0.993        -0.023
+90-97               0.998         0.991        -0.080
+top 3%              0.988         0.981        -0.254
+1+ assists log loss change: -0.043%
+1+ points log loss change: -0.028%
+
+== xg_both50 vs xg_base: held-out deviance change % (negative = better)
+          2023   2024   2025   2026  pooled            95% CI  level act/proj
+stat                                                                         
+goals    0.000  0.000  0.000  0.000   0.000  [+0.000, +0.000]           0.997
+assists -0.024 -0.075 -0.052 -0.150  -0.056  [-0.091, -0.019]           0.993
+points  -0.017 -0.058 -0.039 -0.103  -0.042  [-0.070, -0.014]           0.994
+ppp     -0.054 -0.049 -0.031  0.047  -0.039  [-0.117, +0.031]           0.966
+sog      0.000  0.000  0.000  0.000   0.000  [+0.000, +0.000]           1.013
+points by projected tier:
+            act/proj base  act/proj new  dev change %
+pts_hat                                              
+bottom 40%          0.999         1.002        -0.049
+40-70               1.000         0.996        -0.031
+70-90               1.001         0.994        -0.035
+90-97               0.998         0.990        -0.054
+top 3%              0.988         0.981        -0.085
+1+ assists log loss change: -0.042%
+1+ points log loss change: -0.025%
+

@@ -1,0 +1,18 @@
+hits: playoffs pred/act by season 2023:0.763 2024:0.649 2025:0.689  (regular 1.000)
+   held-out 2023: playoff coef +0.445
+   held-out 2024: playoff coef +0.296
+   held-out 2025: playoff coef +0.331
+   playoff dev 1.6664 -> 1.4603; pred/act 1.004
+blk: playoffs pred/act by season 2023:0.874 2024:0.894 2025:0.923  (regular 0.999)
+   held-out 2023: playoff coef +0.108
+   held-out 2024: playoff coef +0.098
+   held-out 2025: playoff coef +0.120
+   playoff dev 1.1882 -> 1.1772; pred/act 0.999
+  team hits blend w_team=0: r 0.458 MAE 5.126 dev 1.9577
+  team hits blend w_team=0.2: r 0.455 MAE 5.133 dev 1.9609
+  team hits blend w_team=0.4: r 0.442 MAE 5.172 dev 1.9890
+  team hits NB alpha 0.045 (var/mean at mean 1.96); sum-of-players Poisson would understate spread
+  team blk blend w_team=0: r 0.342 MAE 3.730 dev 1.4575
+  team blk blend w_team=0.2: r 0.342 MAE 3.732 dev 1.4573
+  team blk blend w_team=0.4: r 0.335 MAE 3.744 dev 1.4653
+  team blk NB alpha 0.030 (var/mean at mean 1.45); sum-of-players Poisson would understate spread

@@ -81,7 +81,8 @@ def run(lines: str = "last", verbose: bool = True) -> pd.DataFrame:
         p = pd.concat([p, model.probabilities(p, co)], axis=1)
         preds.append(pd.concat([test[["game_id", "date", "season", "game_type", "team", "opp", "player", "name",
                                       "pos", "grp", "toi", "sog", "goals", "assists", "points", "ppp", "gp_16",
-                                      "line", "given_line", "pp_unit", "given_pp"]], p,
+                                      "line", "given_line", "pp_unit", "given_pp"]
+                                     + [c for c in ("hits_all", "blk_ev", "blk_pp", "blk_sh", "fo", "fo_w", "P3") if c in test]], p,
                                 base.loc[test.index]], axis=1))
         if verbose:
             print(f"{yr}: fitted on {FIRST_TRAIN}-{yr - 1} ({len(train):,} rows), scored {len(test):,}", flush=True)

@@ -14,6 +14,9 @@ Release assets read by the app:
     results_*.parquet      -> data/tracking/                 (Results tab: graded bets, aggregated)
     team_games.parquet     -> data/lake/team_games.parquet   (Trends tab: team form)
     careers.parquet        -> data/live/careers.parquet      (Trends tab: NHL career totals)
+    archive.parquet        -> data/backtest/archive.parquet  (History page)
+    hbf_review.pkl         -> data/backtest/hbf_review.pkl   (Hits/blocks/faceoffs accuracy tab)
+    hbf_lake.tar           -> unpacked into data/lake        (hit / block / faceoff tables, faceoff pairings)
 """
 from __future__ import annotations
 
@@ -38,9 +41,14 @@ ASSETS = {"state.pkl": C.DATA / "live" / "state.pkl",
           "results_backtest.parquet": C.DATA / "tracking" / "results_backtest.parquet",
           "goalie_games.parquet": C.DATA / "saves" / "goalie_games_app.parquet",
           "team_games.parquet": C.LAKE / "team_games.parquet",
-          "careers.parquet": C.DATA / "live" / "careers.parquet"}
+          "careers.parquet": C.DATA / "live" / "careers.parquet",
+          "saves_backtest.parquet": C.DATA / "saves" / "saves_backtest_app.parquet",
+          "archive.parquet": C.DATA / "backtest" / "archive.parquet",
+          "hbf_review.pkl": C.DATA / "backtest" / "hbf_review.pkl",
+          "hbf_lake.tar": C.DATA / "hbf_lake.tar"}
 OPTIONAL = {"saves.pkl", "results_live.parquet", "results_backtest.parquet", "goalie_games.parquet",
-            "team_games.parquet", "careers.parquet"}  # the goalie page is blank without it; the skater pages must not wait on it
+            "team_games.parquet", "careers.parquet", "saves_backtest.parquet",
+            "archive.parquet", "hbf_review.pkl", "hbf_lake.tar"}  # the goalie page is blank without it; the skater pages must not wait on it
 LOCAL_MANIFEST = C.DATA / "live" / "manifest.json"
 
 
@@ -72,6 +80,10 @@ def _download(name: str, dest: Path) -> None:
         with os.fdopen(fd, "wb") as fh:
             shutil.copyfileobj(r.raw, fh, length=1 << 20)
     os.replace(tmp, dest)  # atomic: a reader never sees a half-written file
+    if dest.suffix == ".tar":
+        import tarfile
+        with tarfile.open(dest) as tar:
+            tar.extractall(C.ROOT, filter="data")
 
 
 def sync() -> str | None:

@@ -87,7 +87,8 @@ def roster(team: str) -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
-def add_unlisted(rosters: dict[str, pd.DataFrame], pg: pd.DataFrame) -> dict[str, pd.DataFrame]:
+def add_unlisted(rosters: dict[str, pd.DataFrame], pg: pd.DataFrame,
+                 goalies: pd.DataFrame | None = None) -> dict[str, pd.DataFrame]:
     """Add skaters the NHL's current-roster list leaves out, mostly players on injured reserve
     (e.g. a defenceman back from injury whom Daily Faceoff dresses tonight): anyone whose last
     game, this season or last, was for a team playing, who is on none of today's rosters, and
@@ -96,6 +97,14 @@ def add_unlisted(rosters: dict[str, pd.DataFrame], pg: pd.DataFrame) -> dict[str
     on = set().union(*[set(r.player.astype(int)) for r in rosters.values() if len(r)])
     last = pg.sort_values("date").drop_duplicates("player", keep="last")
     cand = last[(last.season >= C.CURRENT_SEASON - 1) & last.team.astype(str).isin(rosters) & ~last.player.isin(on)]
+    cand = cand[["player", "team"]].assign(team=cand.team.astype(str))
+    # goalies too (ANA Brossoit, 2026-11-01: Confirmed by Daily Faceoff, off IR, not on the list,
+    # so the report could not be matched). Any goalie of the last two seasons, any last team:
+    # the NHL record below decides which team he is on now.
+    if goalies is not None and len(goalies):
+        gl = goalies[(goalies.season >= C.CURRENT_SEASON - 1) & (goalies.toi > 0) & ~goalies.goalie.isin(on)]
+        gl = gl.drop_duplicates("goalie")
+        cand = pd.concat([cand, pd.DataFrame({"player": gl.goalie.astype(int), "team": None})], ignore_index=True)
 
     def record(pid: int):
         try:
@@ -106,8 +115,14 @@ def add_unlisted(rosters: dict[str, pd.DataFrame], pg: pd.DataFrame) -> dict[str
     with ThreadPoolExecutor(6) as ex:
         recs = list(ex.map(record, cand.player))
     added = {}
-    for (pid, team), d in zip(zip(cand.player, cand.team.astype(str)), recs):
-        if not d or d.get("currentTeamAbbrev") != team or not d.get("isActive", True) or d.get("position") == "G":
+    for (pid, team), d in zip(zip(cand.player, cand.team), recs):
+        if not d or not d.get("isActive", True):
+            continue
+        if not isinstance(team, str):  # a goalie: whichever playing team the NHL record has him on
+            team = d.get("currentTeamAbbrev")
+            if d.get("position") != "G" or team not in rosters:
+                continue
+        elif d.get("currentTeamAbbrev") != team or d.get("position") == "G":
             continue
         first, lastn = d["firstName"]["default"], d["lastName"]["default"]
         added.setdefault(team, []).append({
@@ -238,26 +253,66 @@ def deployment_from_last_game(team: str, pg: pd.DataFrame, starters: pd.DataFram
             "source": f"last game ({pd.Timestamp(g.date.iloc[0]).date()})" if len(g) else "none"}
 
 
+GOALIE_ADJ = "goalie_adj|"   # key prefix of the Goalie tool's saved adjustments, in the same store
+
+
 def load_overrides() -> dict:
-    """Manual overrides keyed 'date:team' (a secret gist on Streamlit Cloud, else a local file)."""
-    return store.load()
+    """Manual lineup / goalie overrides keyed 'date:team' (a secret gist on Streamlit Cloud,
+    else a local file). The Goalie tool's adjustments share the store but are not deployments."""
+    return {k: v for k, v in store.load().items() if not k.startswith(GOALIE_ADJ)}
+
+
+def load_goalie_adjustments() -> dict:
+    """{'date:team': {shots_mult, shots_set, xg_mult, sv_pct_set, talent_add, pull, ...}}"""
+    return {k[len(GOALIE_ADJ):]: v for k, v in store.load().items() if k.startswith(GOALIE_ADJ)}
+
+
+def save_goalie_adjustment(day: str, team: str, adj: dict | None) -> None:
+    """adj=None clears it."""
+    o = store.load()
+    k = f"{GOALIE_ADJ}{day}:{team}"
+    if adj is None:
+        o.pop(k, None)
+    else:
+        o[k] = adj
+    store.save(o)
 
 
 def save_override(day: str, team: str, dep: dict | None) -> None:
     """dep=None clears the override for that team on that date."""
-    o = load_overrides()
+    o = store.load()
     k = f"{day}:{team}"
     if dep is None:
         o.pop(k, None)
     else:
         o[k] = {"skaters": {str(p): v for p, v in dep["skaters"].items()}, "goalie": dep.get("goalie"),
-                "backup": dep.get("backup"), "source": "manual override"}
+                "backup": dep.get("backup"), "source": "manual override",
+                "goalie_pinned": bool(dep.get("goalie_pinned", True)),
+                "lineup_saved": bool(dep.get("lineup_saved", True))}
     store.save(o)
 
 
 def _from_json(d: dict) -> dict:
+    """goalie_pinned: the override names the starter (100%). False = a lineup-only override:
+    who starts still follows Daily Faceoff / the starter model. Overrides saved before the flag
+    existed always pinned the goalie, so a missing flag means pinned. lineup_saved False = a
+    goalie-only pin from the Goalie tool (the skaters stored are just a snapshot)."""
     return {"skaters": {int(p): v for p, v in d["skaters"].items()}, "goalie": d.get("goalie"),
-            "backup": d.get("backup"), "source": d.get("source", "manual override")}
+            "backup": d.get("backup"), "source": d.get("source", "manual override"),
+            "goalie_pinned": bool(d.get("goalie_pinned", True)),
+            "lineup_saved": bool(d.get("lineup_saved", True))}
+
+
+def apply_override(base: dict, ov: dict) -> dict:
+    """Layer a saved override on the deployment Daily Faceoff / last game gave: its lineup
+    wins unless it is a goalie-only pin (lineup_saved False: lines keep following Daily Faceoff);
+    its goalie only when pinned, else the base goalie and report are kept."""
+    out = {**ov}
+    if not ov.get("lineup_saved", True):
+        out["skaters"] = base.get("skaters", ov["skaters"])
+    if not ov.get("goalie_pinned", True):
+        out.update({k: base.get(k) for k in ("goalie", "backup", "goalie_status")})
+    return out
 
 
 def deployments(state: dict, day: str, use_dfo: bool = True, log: bool = True,
@@ -314,7 +369,7 @@ def deployments(state: dict, day: str, use_dfo: bool = True, log: bool = True,
     for k, v in (load_overrides() if overrides else {}).items():
         d, t = k.split(":")
         if d == day and t in out:
-            out[t] = _from_json(v)
+            out[t] = apply_override(out[t], _from_json(v))
     for t in out:
         out[t]["dfo"] = meta.get(t)
     return out
@@ -428,6 +483,11 @@ def refresh_lake(verbose: bool = True) -> None:
     fetch.fetch_toi(C.CURRENT_SEASON)
     parse.build_season(C.CURRENT_SEASON)
     tables.build(daily=True)
+    try:
+        import hbf
+        hbf.build_season(C.CURRENT_SEASON)   # hits / blocks / faceoff events for this season
+    except Exception as e:
+        print(f"hits/blocks/faceoff events not rebuilt: {e!r}")
     fetch.fetch_bio()  # ages for anyone new
 
 
@@ -456,6 +516,15 @@ def _starters(shots: pd.DataFrame) -> pd.DataFrame:
     return n[["game_id", "team", "goalie"]]
 
 
+def _goalie_games() -> pd.DataFrame | None:
+    """Goalie-games from the saves lake (for add_unlisted); None if it is not built yet."""
+    p = C.DATA / "saves" / "lake" / "goalies.parquet"
+    try:
+        return pd.read_parquet(p, columns=["season", "goalie", "toi"]) if p.exists() else None
+    except Exception:
+        return None
+
+
 def build_state(fetch_new: bool = True, verbose: bool = True) -> dict:
     if fetch_new:
         refresh_lake(verbose)
@@ -464,7 +533,9 @@ def build_state(fetch_new: bool = True, verbose: bool = True) -> dict:
                             columns=["game_id", "date", "season", "opp", "goalie", "event", "xg_on", "target_net_empty"])
     games = schedule()
     teams = sorted(set(games.home) | set(games.away)) if len(games) else []
-    rosters = add_unlisted({t: roster(t) for t in teams}, pg)
+    nhl_list = {t: roster(t) for t in teams}
+    listed = {t: set(r.player.astype(int)) for t, r in nhl_list.items() if len(r)}
+    rosters = add_unlisted(nhl_list, pg, _goalie_games())
     ppend, tpend = _pending(games, rosters, pg) if len(games) else (pd.DataFrame(), pd.DataFrame())
     f = features.build(pd.concat([pg, ppend], ignore_index=True), pd.concat([tg, tpend], ignore_index=True), shots)
     hist = f[~f.pending]
@@ -487,7 +558,12 @@ def build_state(fetch_new: bool = True, verbose: bool = True) -> dict:
     try:  # goalie saves for the same games; the skater slate never waits on it
         if fetch_new:
             saves_live.refresh_lake(verbose)
-        saves_live.build_state(games, verbose, skaters=_skater_shots(state, pg))
+        # "unlisted": not on the NHL's list (IR, or an AHL goalie under contract); a candidate
+        # only when Daily Faceoff or an override names him (saves.live.starter_probs)
+        goalie_rosters = {t: [{"goalie": int(p.player), "full": p.name, "name": f"{p.name[0]}. {p.last}",
+                               "unlisted": int(p.player) not in listed.get(t, set())}
+                              for p in r[r.pos == "G"].itertuples()] for t, r in rosters.items()}
+        saves_live.build_state(games, verbose, skaters=_skater_shots(state, pg), rosters=goalie_rosters)
     except Exception as e:
         print(f"saves state not rebuilt: {e!r}")
     if fetch_new:
@@ -510,7 +586,23 @@ def _skater_shots(state: dict, pg: pd.DataFrame) -> dict:
     hist = pg[pg.season >= C.CURRENT_SEASON - 2].groupby(["game_id", "team"]).sog.sum().rename("sk").reset_index()
     hist["team"] = hist.team.astype(str)
     return {"slate": pd.concat(rows, ignore_index=True) if rows else pd.DataFrame(columns=["game_id", "team", "sk"]),
-            "history": hist}
+            "history": hist, "history_proj": _projected_skater_history()}
+
+
+def _projected_skater_history(days: int = 120) -> pd.DataFrame:
+    """Pregame projected skater SOG per team-game as published (tracking snapshots, last
+    `days`), so the saves blend converts projected shots to shots faced with the ratio of
+    PROJECTED shots, not actual ones. The skater projections ran ~2% under actual shots on goal
+    in 2024-26; converting them with the actual-shots ratio left shots faced ~1% low."""
+    import tracking
+    cut = (date.today() - timedelta(days=days)).isoformat()
+    fs = [f for f in sorted(tracking.TRACK.glob("snap_*_skaters.parquet")) if f.name[5:15] >= cut]
+    if not fs:
+        return pd.DataFrame(columns=["game_id", "team", "sk"])
+    sk = pd.concat([pd.read_parquet(f, columns=["game_id", "team", "sog_hat"]) for f in fs], ignore_index=True)
+    out = sk.groupby(["game_id", "team"]).sog_hat.sum().rename("sk").reset_index()
+    out["team"] = out.team.astype(str)
+    return out
 
 
 def load_state() -> dict | None:

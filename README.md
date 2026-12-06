@@ -1,9 +1,10 @@
 # NHL Skater Game Projections
 
-Projects every dressed skater's TOI, shots on goal, goals, assists, points and power-play points
-for a specific upcoming game, plus fair team lines (moneyline, puck line, total), with P(1+ point), P(goal), P(N+ SOG) etc. Lines, PP / PK units and starting
+Projects every dressed skater's TOI, shots on goal, goals, assists, points, power-play points, hits,
+blocked shots and faceoffs for a specific upcoming game, plus goalie saves and fair team lines
+(moneyline, puck line, total), with over-line chances (points o0.5, shots o2.5 ...). Lines, PP / PK units and starting
 goalies come from Daily Faceoff (falling back to the team's last game) and can be overridden.
-Separate from the goalie saves tool; built only from the public NHL API + Daily Faceoff.
+Built only from the public NHL API + Daily Faceoff; no betting lines go into any projection.
 
 ## How it works
 
@@ -79,7 +80,11 @@ next click (on Streamlit Cloud, until the container restarts).
 | `capture.py` | Daily Faceoff charts and starters at puck drop (capture workflow, every 15 min in game hours) for backtests on the lineup that actually stood at the start |
 | `trends.py` | streaks, slumps, hot / cold form, matchups, milestones (NHL career totals, fetched by `live.py`), hit rates and team form (Trends tab; context only, never a model input) |
 | `saves/` | the goalie saves model (shots faced, save %, pull risk, starter model), merged from NHL_Goalie_Saves; its own tables in `data/saves`, rebuilt at the end of `live.py` |
-| `app.py` | Slate · Game · Lines & goalies · Player · Trends · Edges · Results · How it works |
+| `hbf.py` | hits, blocked shots, faceoffs taken / won / FO% (event tables `hbf_*`, faceoff pairs `fo_pairs_*`) |
+| `archive.py` | walk-forward projected vs actual for every skater-game since 2023-24 (History page) |
+| `app.py` | Slate · Game · Lines & goalies · Player · Hits, blocks & faceoffs · Goalies · History · Trends · How it works · Edges · Results |
+| `goalie_app.py`, `goalie_engine.py` | the Goalies pages (shown inside `app.py`; also runs alone on port 8675) |
+| `ui.py` | shared page header, tables views and styling |
 | `cloud.py`, `store.py`, `publish.py` | Streamlit Cloud: download the latest data release; overrides in a gist; pack / unpack data for the workflow |
 | `research/` | the experiments behind every modelling choice (bake-off, ablation, bias checks, tuning) |
 

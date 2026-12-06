@@ -16,6 +16,9 @@ Candidates are the goalies who dressed for the team in any of its last CANDIDATE
     talent             his current save talent vs expectation (goalie_model)
     is_top, top_x_gap  the team's #1 (highest share_l), and by how far he leads the #2
     top_x_*            the #1 x home / opponent strength / playoff / 3-in-4
+    top_x_rest         the #1 x log team rest days (vs 2): after a long break the #1 starts more
+                       (added Dec 2026, research/starter_features.py: log loss better in all of
+                       2023-26, z 11; look-ahead b2b / next opponent / season share were flat)
     prev_x_playoff     in the playoffs the last starter usually keeps the net
     starts_7d          his starts in the last 7 days (workload)
     new_team           his last game was for another team (reported, not a model input yet)
@@ -33,13 +36,13 @@ from statsmodels.discrete.conditional_models import ConditionalLogit
 from . import config as C
 from . import features as F
 
-CANDIDATE_WINDOW = 5
+CANDIDATE_WINDOW = 10   # games; 10 beat 5 in 2024-26 (coverage 98.6 -> 99.0%, log loss -0.004..-0.010); 20 mixed
 SHARE_HALFLIVES = {"share_s": 4.0, "share_l": 20.0}
 REPEAT_HALFLIFE = 40.0
 FEATURES = ["share_s", "share_l", "prev", "prev2", "prev_x_rep", "prev_x_b2b", "prev2_x_b2b",
             "days_off", "never_started", "dressed_prev", "streak", "pulled_last", "talent",
             "top_x_home", "top_x_opp", "top_x_playoff", "top_x_3in4", "is_top", "top_x_gap",
-            "starts_7d", "prev_x_playoff"]
+            "starts_7d", "prev_x_playoff", "top_x_rest"]
 
 
 def _decay(hl: float) -> float:
@@ -115,6 +118,7 @@ def candidate_rows(schedule: pd.DataFrame, goalies: pd.DataFrame,
                     "top_x_opp": is_top * r.opp_strength,
                     "top_x_playoff": is_top * int(r.game_type == 3),
                     "top_x_3in4": is_top * r.three_in_four,
+                    "top_x_rest": is_top * (np.log1p(r.rest) - np.log1p(2)),
                     "is_top": is_top, "top_x_gap": is_top * gap,
                     "starts_7d": sum(1 for x in recent.get(g, ()) if (date - x).days <= 7),
                     "new_team": int(team_of.get(g, team) != team),
@@ -155,8 +159,8 @@ def candidate_rows(schedule: pd.DataFrame, goalies: pd.DataFrame,
 def schedule_from(M: pd.DataFrame) -> pd.DataFrame:
     """The team-game schedule with the context the starter model uses, from the feature matrix."""
     s = M[["game_id", "season", "game_type", "date", "team", "opp", "is_home",
-           "ctx_own_b2b", "ctx_own_3in4", "q_opp_xg_share_l"]].copy()
-    return s.rename(columns={"ctx_own_b2b": "b2b", "ctx_own_3in4": "three_in_four",
+           "ctx_own_b2b", "ctx_own_3in4", "q_opp_xg_share_l", "ctx_own_rest"]].copy()
+    return s.rename(columns={"ctx_own_b2b": "b2b", "ctx_own_3in4": "three_in_four", "ctx_own_rest": "rest",
                              "q_opp_xg_share_l": "opp_strength"}).assign(
         opp_strength=lambda d: 10 * (d.opp_strength - 0.5))
 

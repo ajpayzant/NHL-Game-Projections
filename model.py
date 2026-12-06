@@ -264,6 +264,12 @@ def fit(d: pd.DataFrame) -> dict:
     co["alpha"] = {"sog": _nb_alpha(d.sog, mu_sog), "g": _nb_alpha(d.goals, mu_g),
                    "a": _nb_alpha(d.assists, mu_a), "pts": _nb_alpha(d.points, mu_g + mu_a),
                    "ppp": _nb_alpha(d.ppp, mu_ppp)}
+    try:
+        import hbf
+        co["hbf"] = hbf.fit(d, t)
+    except Exception as e:
+        print(f"hits/blocks/faceoff model not fitted: {e!r}")
+        co["hbf"] = None
     resid = d.toi / 60 - t.toi_hat
     co["toi_sd"] = {grp: float(resid[d.grp == grp].std()) for grp in ("F", "D")}
     recent = (d.season >= d.season.max() - 1).to_numpy()
@@ -339,6 +345,8 @@ def predict(d: pd.DataFrame, co: dict) -> pd.DataFrame:
     out["a_hat"] = _mu(_X(X, b.base_a, "a"), b.base_a, co["a"])
     out["pts_hat"] = out.g_hat + out.a_hat
     out["ppp_hat"] = _mu(_X(X, b.base_ppp, "ppp"), b.base_ppp, co["ppp"]) if "ppp" in co else np.nan
+    import hbf
+    out = pd.concat([out, hbf.predict(d, t, co.get("hbf"))], axis=1)
     return out
 
 
@@ -382,6 +390,9 @@ def probabilities(pred: pd.DataFrame, co: dict) -> pd.DataFrame:
     if "ppp" in co["alpha"]:
         for k in (1, 2):
             out[f"p_ppp_{k}"] = prop_prob("ppp", pred.ppp_hat, k, co)
+    if co.get("hbf") and "hits_hat" in pred:
+        import hbf
+        out = pd.concat([out, hbf.probabilities(pred, co["hbf"])], axis=1)
     return out
 
 

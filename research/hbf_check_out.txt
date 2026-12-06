@@ -1,0 +1,103 @@
+
+=== regular season: 141,346 skater-games ===
+stat          games         method      n  mean pred  mean actual  deviance    MAE      r
+Hits regular season          model 141346     1.1880        1.197    1.2162 0.8952 0.5499
+Hits regular season season-to-date 141346     1.2127        1.197    1.3531 0.9099 0.5280
+Hits regular season        last 10 141346     1.2216        1.197    1.4922 0.9272 0.5073
+         stat          games         method      n  mean pred  mean actual  deviance    MAE      r
+Blocked shots regular season          model 141346     0.8463       0.8373    1.0992 0.7386 0.4817
+Blocked shots regular season season-to-date 141346     0.8510       0.8373    1.2730 0.7465 0.4538
+Blocked shots regular season        last 10 141346     0.8444       0.8373    1.4278 0.7566 0.4214
+                    stat          games         method     n  mean pred  mean actual  deviance    MAE      r
+Faceoffs taken (centres) regular season          model 45345     8.5118        8.473    1.6922 2.5796 0.8599
+Faceoffs taken (centres) regular season season-to-date 45345     8.4988        8.473    2.3651 2.9543 0.8153
+Faceoffs taken (centres) regular season        last 10 45345     8.4909        8.473    2.2102 2.7773 0.8342
+                  stat          games         method     n  mean pred  mean actual  deviance    MAE      r
+Faceoffs won (centres) regular season          model 45345     4.2919       4.2926    1.3685 1.7137 0.8025
+Faceoffs won (centres) regular season season-to-date 45345     4.2931       4.2926    1.7593 1.8627 0.7666
+Faceoffs won (centres) regular season        last 10 45345     4.2966       4.2926    1.7743 1.8114 0.7753
+
+=== playoffs: 9,213 skater-games ===
+stat    games         method    n  mean pred  mean actual  deviance    MAE      r
+Hits playoffs          model 9213     1.9846        2.052    1.4432 1.2638 0.5016
+Hits playoffs season-to-date 9213     1.2914        2.052    1.8665 1.3153 0.4893
+Hits playoffs        last 10 9213     1.6527        2.052    1.7366 1.2767 0.4827
+         stat    games         method    n  mean pred  mean actual  deviance    MAE      r
+Blocked shots playoffs          model 9213     0.9671       0.9481    1.1777 0.8073 0.4893
+Blocked shots playoffs season-to-date 9213     0.8414       0.9481    1.2306 0.7996 0.4784
+Blocked shots playoffs        last 10 9213     0.8767       0.9481    1.4291 0.8132 0.4382
+                    stat    games         method    n  mean pred  mean actual  deviance    MAE      r
+Faceoffs taken (centres) playoffs          model 3149     8.6981       8.7904    1.8544 2.7740 0.8522
+Faceoffs taken (centres) playoffs season-to-date 3149     8.8866       8.7904    2.6420 3.2925 0.7984
+Faceoffs taken (centres) playoffs        last 10 3149     8.6980       8.7904    2.2955 2.9830 0.8290
+                  stat    games         method    n  mean pred  mean actual  deviance    MAE      r
+Faceoffs won (centres) playoffs          model 3149     4.3764       4.4328    1.4616 1.7983 0.7974
+Faceoffs won (centres) playoffs season-to-date 3149     4.5620       4.4328    1.8119 2.0111 0.7613
+Faceoffs won (centres) playoffs        last 10 3149     4.4463       4.4328    1.7715 1.8966 0.7741
+
+OVER-LINE CALIBRATION (regular season): predicted vs actual, log loss vs a flat rate
+  Hits            o0.5  pred 0.601 act 0.592  skill +14.8%  top decile 0.908/0.920  bottom 0.251/0.237
+  Hits            o1.5  pred 0.307 act 0.312  skill +18.7%  top decile 0.722/0.745  bottom 0.040/0.044
+  Hits            o2.5  pred 0.148 act 0.156  skill +21.6%  top decile 0.508/0.530  bottom 0.005/0.007
+  Hits            o3.5  pred 0.070 act 0.075  skill +23.5%  top decile 0.323/0.336  bottom 0.001/0.001
+  Hits            o4.5  pred 0.033 act 0.035  skill +24.5%  top decile 0.190/0.188  bottom 0.000/0.000
+  Hits            o5.5  pred 0.016 act 0.015  skill +25.1%  top decile 0.105/0.097  bottom 0.000/0.000
+  Blocked shots   o0.5  pred 0.507 act 0.503  skill +10.8%  top decile 0.837/0.841  bottom 0.256/0.261
+  Blocked shots   o1.5  pred 0.209 act 0.208  skill +16.5%  top decile 0.568/0.572  bottom 0.040/0.041
+  Blocked shots   o2.5  pred 0.082 act 0.081  skill +20.2%  top decile 0.323/0.319  bottom 0.005/0.005
+  Blocked shots   o3.5  pred 0.031 act 0.030  skill +21.6%  top decile 0.160/0.151  bottom 0.000/0.001
+  Blocked shots   o4.5  pred 0.012 act 0.010  skill +22.0%  top decile 0.071/0.062  bottom 0.000/0.000
+  Faceoffs taken  o5.5  pred 0.612 act 0.604  skill +58.4%  top decile 0.997/0.996  bottom 0.002/0.010
+  Faceoffs taken  o9.5  pred 0.429 act 0.427  skill +51.3%  top decile 0.937/0.975  bottom 0.000/0.001
+  Faceoffs taken  o12.5 pred 0.294 act 0.289  skill +46.8%  top decile 0.876/0.903  bottom 0.000/0.000
+  Faceoffs taken  o15.5 pred 0.175 act 0.171  skill +42.9%  top decile 0.729/0.736  bottom 0.000/0.000
+  Faceoffs taken  o18.5 pred 0.091 act 0.090  skill +40.1%  top decile 0.497/0.501  bottom 0.000/0.000
+  Faceoffs won    o2.5  pred 0.596 act 0.587  skill +52.2%  top decile 0.994/0.993  bottom 0.007/0.006
+  Faceoffs won    o3.5  pred 0.507 act 0.505  skill +48.2%  top decile 0.978/0.982  bottom 0.001/0.005
+  Faceoffs won    o4.5  pred 0.424 act 0.424  skill +45.0%  top decile 0.934/0.958  bottom 0.000/0.004
+  Faceoffs won    o5.5  pred 0.347 act 0.345  skill +42.5%  top decile 0.867/0.915  bottom 0.000/0.001
+  Faceoffs won    o6.5  pred 0.276 act 0.272  skill +40.1%  top decile 0.815/0.847  bottom 0.000/0.001
+  Faceoffs won    o7.5  pred 0.214 act 0.210  skill +38.5%  top decile 0.745/0.762  bottom 0.000/0.000
+  Faceoffs won    o8.5  pred 0.161 act 0.157  skill +37.3%  top decile 0.651/0.658  bottom 0.000/0.000
+  Faceoffs won    o9.5  pred 0.119 act 0.115  skill +36.2%  top decile 0.552/0.551  bottom 0.000/0.000
+  Faceoffs won    o10.5 pred 0.084 act 0.081  skill +34.9%  top decile 0.439/0.435  bottom 0.000/0.000
+  Faceoffs won    o11.5 pred 0.057 act 0.055  skill +34.3%  top decile 0.331/0.324  bottom 0.000/0.000
+  Faceoffs won    o12.5 pred 0.039 act 0.037  skill +33.5%  top decile 0.248/0.235  bottom 0.000/0.000
+  Faceoffs won    o13.5 pred 0.026 act 0.024  skill +32.6%  top decile 0.179/0.166  bottom 0.000/0.000
+  Faceoffs won    o14.5 pred 0.017 act 0.015  skill +31.2%  top decile 0.121/0.112  bottom 0.000/0.000
+
+PRED / ACTUAL BY ROLE (regular season)
+  Hits            C1:1.017  C2:1.013  C3:0.987  C4:1.003  D1:0.992  D2:0.987  D3:0.971  D4:0.918  W1:1.008  W2:1.007  W3:0.981  W4:0.976
+  Blocked shots   C1:1.035  C2:1.020  C3:1.001  C4:0.997  D1:1.000  D2:1.009  D3:1.025  D4:1.180  W1:1.024  W2:1.025  W3:0.985  W4:0.995
+  Faceoffs taken  C1:1.006  C2:1.000  C3:1.005  C4:1.009  W1:1.005  W2:1.005  W3:1.004  W4:1.006
+  Faceoffs won    C1:1.002  C2:0.993  C3:1.000  C4:1.007  W1:1.029  W2:1.042  W3:1.013  W4:1.030
+
+PRED / ACTUAL BY SEASON
+  Hits            2023:0.965  2024:1.005  2025:1.010
+  Blocked shots   2023:0.996  2024:1.024  2025:1.012
+  Faceoffs taken  2023:1.007  2024:1.004  2025:1.008
+  Faceoffs won    2023:1.005  2024:1.003  2025:1.007
+
+PRED / ACTUAL BY PREDICTION DECILE
+  Hits            1.03 1.06 1.04 1.03 1.00 0.99 0.98 0.97 0.97 0.99
+  Blocked shots   0.98 1.01 1.02 1.02 1.03 1.01 1.01 1.00 1.01 1.01
+  Faceoffs taken  1.15 1.10 1.01 0.97 0.99 0.99 1.00 1.00 1.01 1.02
+  Faceoffs won    1.30 1.16 1.01 0.96 0.98 0.99 0.99 0.99 1.01 1.01
+
+HISTORY LENGTH (prior games, gp_16 proxy) pred/actual
+  Hits            <3:0.986  3-8:0.991  8-12:0.977  12+:0.993
+  Blocked shots   <3:1.015  3-8:0.958  8-12:1.008  12+:1.012
+  Faceoffs taken  <3:1.112  3-8:1.047  8-12:1.047  12+:1.005
+  Faceoffs won    <3:1.269  3-8:1.109  8-12:1.075  12+:1.002
+
+INDIVIDUAL PLAYERS: player-season totals (>= 40 GP)
+  Hits            r(pred, act) 0.981  sd log(act/pred) 0.188 (pure luck would be ~0.133); within 10%: 50%
+  Blocked shots   r(pred, act) 0.978  sd log(act/pred) 0.161 (pure luck would be ~0.152); within 10%: 52%
+  Faceoffs taken  r(pred, act) 0.997  sd log(act/pred) 0.222 (pure luck would be ~0.077); within 10%: 76%
+  Faceoffs won    r(pred, act) 0.995  sd log(act/pred) 0.293 (pure luck would be ~0.111); within 10%: 66%
+
+TEAM TOTALS (sum of projected skaters)
+  team Hits            model MAE 5.07 r 0.469 | season-to-date sum MAE 5.36 r 0.382 | constant MAE 5.78
+  team Blocked shots   model MAE 3.73 r 0.351 | season-to-date sum MAE 3.91 r 0.236 | constant MAE 3.97
+  team Faceoffs won    model MAE 4.19 r 0.369 | season-to-date sum MAE 5.16 r 0.219 | constant MAE 4.49
+  team FO%: r 0.436; projected >52%: won more draws 69.7% (n 2190)

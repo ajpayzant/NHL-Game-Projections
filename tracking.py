@@ -99,13 +99,17 @@ def snapshot(state: dict | None = None, day: str | None = None, verbose: bool = 
     rows = []
     S = saves_live.load_state()
     if S is not None:
+        opp_sog = p.groupby(["game_id", "team"]).sog_hat.sum() if len(p) else pd.Series(dtype=float)
         for g in games.itertuples():
-            for team in (g.away, g.home):
+            for team, opp in ((g.away, g.home), (g.home, g.away)):
                 d = deps.get(team, {})
                 cand = S["cand"][(S["cand"].game_id == g.game_id) & (S["cand"].team == team)]
                 pr = saves_live.starter_probs(cand, {team: {"goalie": d.get("goalie"), "source": d.get("source", ""),
-                                                            "goalie_status": d.get("goalie_status", "")}})
-                for q in saves_live.project_team(S, int(g.game_id), team, pr, seed=int(g.game_id) % 100000):
+                                                            "goalie_status": d.get("goalie_status", ""),
+                                                            "goalie_pinned": d.get("goalie_pinned", True)}})
+                sog = opp_sog.get((g.game_id, opp))
+                for q in saves_live.project_team(S, int(g.game_id), team, pr, seed=int(g.game_id) % 100000,
+                                                 opp_sog=float(sog) if sog else None):
                     rows.append({"game_id": int(g.game_id), "team": team, "goalie_id": q["goalie"],
                                  "goalie": names.get(q["goalie"], q["name"]), "mean": q["mean"],
                                  "p_over": json.dumps({c[7:]: v for c, v in q.items() if c.startswith("p_over_")})})

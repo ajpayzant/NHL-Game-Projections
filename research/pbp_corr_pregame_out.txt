@@ -1,0 +1,7 @@
+teammate lifts with PREGAME lines (previous game's deployment) vs tonight's actual lines
+                          group  pairs  1+pt both  1+A both  1+G both  1+PPP both
+same F line (last game's lines) 104010       1.34      1.30      1.01        2.05
+ same F line (tonight's actual)  94255       1.43      1.36      1.00        2.05
+      same D pair (last game's)  28475       1.26      1.24      0.89        1.29
+     same PP unit (last game's) 148925       1.20      1.19      0.99        2.32
+same PP unit (tonight's actual) 148316       1.22      1.21      1.01        2.50

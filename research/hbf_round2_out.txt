@@ -1,0 +1,75 @@
+league per-60 EV hits by season (D): {2018: 4.59, 2019: 4.363, 2020: 4.294, 2021: 4.512, 2022: 4.657, 2023: 4.383, 2024: 3.784, 2025: 3.294, 2026: 3.333}
+rows 150,891
+
+==========================================================================================
+HITS
+  round 1 (absolute rate)    dev 1.22682  pred/act by season 2023:0.943 2024:1.026 2025:1.035
+  league-relative (hl 20, K 1 events) dev 1.22467  pred/act by season 2023:0.968 2024:1.011 2025:1.022
+    coefs {2023: {'rink': -0.135, 'opp_hits_tkn': 0.553, 'own_poss': 0.067, 'home': 0.04, 'const': -0.043}, 2024: {'rink': 0.394, 'opp_hits_tkn': 0.713, 'own_poss': 0.088, 'home': 0.04, 'const': -0.024}, 2025: {'rink': 0.29, 'opp_hits_tkn': 0.679, 'own_poss': 0.064, 'home': 0.039, 'const': -0.021}}
+  multi-horizon              dev 1.22074  pred/act by season 2023:0.971 2024:1.011 2025:1.019
+    coefs {'lrel5': 0.298, 'lrel20': 0.401, 'lrel80': 0.247, 'lrel160': 0.09, 'rink': 0.309, 'opp_hits_tkn': 0.665, 'own_poss': 0.051, 'home': 0.04, 'const': -0.023}
+    round1 decile pred/act: 0.91 0.98 0.99 1.01 1.00 0.99 1.00 1.00 1.00 1.02
+    relative decile pred/act: 0.98 1.01 1.02 1.03 1.00 0.99 0.99 0.98 0.99 1.01
+    multi decile pred/act: 0.95 1.00 1.01 1.01 0.98 0.99 0.98 0.99 1.00 1.02
+
+==========================================================================================
+BLK
+  round 1 (absolute rate)    dev 1.10438  pred/act by season 2023:0.909 2024:1.014 2025:1.086
+  league-relative (hl 80, K 8 events) dev 1.09968  pred/act by season 2023:0.973 2024:1.019 2025:1.008
+    coefs {2023: {'rink': 0.357, 'opp_att': 0.858, 'opp_blocked_share': 0.334, 'own_att_ag': 0.195, 'home': -0.027, 'const': -0.004}, 2024: {'rink': 0.25, 'opp_att': 0.869, 'opp_blocked_share': 0.338, 'own_att_ag': 0.232, 'home': -0.025, 'const': 0.011}, 2025: {'rink': 0.256, 'opp_att': 0.808, 'opp_blocked_share': 0.161, 'own_att_ag': 0.204, 'home': -0.033, 'const': 0.011}}
+  multi-horizon              dev 1.10096  pred/act by season 2023:0.973 2024:1.016 2025:1.010
+    coefs {'lrel5': 0.067, 'lrel20': 0.022, 'lrel80': 0.421, 'lrel160': 0.32, 'rink': 0.247, 'opp_att': 0.807, 'opp_blocked_share': 0.162, 'own_att_ag': 0.239, 'home': -0.032, 'const': 0.019}
+    round1 decile pred/act: 0.91 0.97 0.98 1.00 1.02 1.01 1.00 1.00 1.01 1.00
+    relative decile pred/act: 0.97 1.00 1.01 1.01 1.02 1.00 0.99 1.00 1.00 1.00
+    multi decile pred/act: 0.93 1.01 1.01 1.01 1.02 1.00 1.00 1.01 1.00 0.99
+
+==========================================================================================
+RINK FACTOR MEMORY (hits / blocks)
+  hits rink hl 20 home games, K 5: dev 1.22721 rink coef [-0.069, 0.625, 0.497]
+  hits rink hl 20 home games, K 15: dev 1.22726 rink coef [-0.1, 0.83, 0.665]
+  hits rink hl 20 home games, K 40: dev 1.22730 rink coef [-0.174, 1.34, 1.082]
+  hits rink hl 41 home games, K 5: dev 1.22745 rink coef [-0.108, 0.47, 0.359]
+  hits rink hl 41 home games, K 15: dev 1.22752 rink coef [-0.136, 0.564, 0.432]
+  hits rink hl 41 home games, K 40: dev 1.22759 rink coef [-0.2, 0.795, 0.61]
+  hits rink hl 82 home games, K 5: dev 1.22728 rink coef [-0.112, 0.357, 0.263]
+  hits rink hl 82 home games, K 15: dev 1.22733 rink coef [-0.131, 0.404, 0.298]
+  hits rink hl 82 home games, K 40: dev 1.22739 rink coef [-0.173, 0.521, 0.383]
+  hits rink hl 164 home games, K 5: dev 1.22703 rink coef [-0.102, 0.292, 0.211]
+  hits rink hl 164 home games, K 15: dev 1.22707 rink coef [-0.115, 0.321, 0.231]
+  hits rink hl 164 home games, K 40: dev 1.22711 rink coef [-0.144, 0.392, 0.282]
+  hits NO rink: dev 1.22549
+  blk rink hl 20 home games, K 5: dev 1.10116 rink coef [0.305, 0.21, 0.367]
+  blk rink hl 20 home games, K 15: dev 1.10116 rink coef [0.4, 0.279, 0.484]
+  blk rink hl 20 home games, K 40: dev 1.10116 rink coef [0.638, 0.451, 0.779]
+  blk rink hl 41 home games, K 5: dev 1.10115 rink coef [0.346, 0.227, 0.323]
+  blk rink hl 41 home games, K 15: dev 1.10115 rink coef [0.41, 0.273, 0.382]
+  blk rink hl 41 home games, K 40: dev 1.10115 rink coef [0.569, 0.384, 0.532]
+  blk rink hl 82 home games, K 5: dev 1.10119 rink coef [0.299, 0.191, 0.215]
+  blk rink hl 82 home games, K 15: dev 1.10119 rink coef [0.332, 0.217, 0.237]
+  blk rink hl 82 home games, K 40: dev 1.10119 rink coef [0.416, 0.281, 0.298]
+  blk rink hl 164 home games, K 5: dev 1.10123 rink coef [0.223, 0.149, 0.135]
+  blk rink hl 164 home games, K 15: dev 1.10123 rink coef [0.237, 0.165, 0.143]
+  blk rink hl 164 home games, K 40: dev 1.10123 rink coef [0.276, 0.203, 0.167]
+  blk NO rink: dev 1.10126
+
+==========================================================================================
+FACEOFFS TAKEN
+  round 1: dev all 1.01562  C 1.90148
+  share blend (5,): dev all nan  C nan
+  share blend (5, 20): dev all nan  C nan
+  share blend (5, 20, 80): dev all nan  C nan
+  share blend (5, 20, 160): dev all nan  C nan
+  share GLM: dev all nan  C nan; team-normalised all nan C nan
+    coefs {'ls5': 1.105, 'ls20': -0.301, 'ls80': 0.251, 'ls160': 0.027, 'ltoi': 0.049, 'const': 0.112}
+    round1 C decile pred/act: 1.85 1.32 1.07 1.03 1.00 1.00 0.98 0.98 0.98 0.99  alpha 0.047
+  round1: NB alpha 0.047; over-line calibration (pred vs actual) / log loss vs flat rate
+    o9.5: pred 0.390 act 0.426 | ll 0.3548 vs 0.6821 (skill +48.0%) | bottom decile 0.000/0.005 top decile 0.947/0.976
+    o12.5: pred 0.256 act 0.289 | ll 0.3374 vs 0.6008 (skill +43.8%) | bottom decile 0.000/0.006 top decile 0.836/0.905
+    o15.5: pred 0.154 act 0.171 | ll 0.2693 vs 0.4571 (skill +41.1%) | bottom decile 0.000/0.002 top decile 0.658/0.726
+    o18.5: pred 0.086 act 0.090 | ll 0.1829 vs 0.3016 (skill +39.3%) | bottom decile 0.000/0.001 top decile 0.458/0.496
+    share GLM normalised C decile pred/act: 0.59 0.91 0.93 0.94 0.96 0.97 0.98 1.00 1.02 1.07  alpha 0.000
+  share GLM normalised: NB alpha 0.000; over-line calibration (pred vs actual) / log loss vs flat rate
+    o9.5: pred nan act 0.426 | ll nan vs 0.6821 (skill +nan%) | bottom decile nan/nan top decile nan/nan
+    o12.5: pred nan act 0.289 | ll nan vs 0.6008 (skill +nan%) | bottom decile nan/nan top decile nan/nan
+    o15.5: pred nan act 0.171 | ll nan vs 0.4571 (skill +nan%) | bottom decile nan/nan top decile nan/nan
+    o18.5: pred nan act 0.090 | ll nan vs 0.3016 (skill +nan%) | bottom decile nan/nan top decile nan/nan

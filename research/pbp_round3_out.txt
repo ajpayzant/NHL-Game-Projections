@@ -1,0 +1,55 @@
+league multipliers by score state (rate in state / overall, 2017-22):
+         sog      g
+state              
+lead   0.921  1.075
+tied   1.006  0.940
+trail  1.073  0.989 
+
+Held-out change from adding each term (deviance %, TOI = MAE %). Negative = better.
+Accepted Nov 2026 changes for scale: -0.03% to -0.20%.
+
+        idea  target     rows  change %            by season                           coefs      n every season?
+state_player     sog      all    -0.003 -0.004 -0.001 -0.002                   st_sog=-0.591 141675           YES
+state_player   goals      all     0.002 -0.000 +0.000 +0.006                     st_g=+1.445 141675            no
+state_player  points      all     0.002 +0.004 +0.001 -0.000                     st_g=-0.287 141675            no
+  state_team     sog      all    -0.008 +0.005 -0.014 -0.015    st_gen=-0.162 st_supp=-1.077 141675            no
+      blocks     sog      all    -0.021 -0.024 -0.028 -0.013 blk_rel=+0.079 blk_x_own=+2.538 141675           YES
+      blocks     sog      all    -0.024 -0.043 -0.034 +0.005                  own_blk=+0.244 141675            no
+      opp_ca     sog      all    -0.005 -0.002 -0.010 -0.004                    ca_sa=+0.208 141675           YES
+     opp_xga   goals      all     0.000 +0.005 -0.000 -0.004                xga_vs_ga=+0.134 141675            no
+     opp_xga assists      all    -0.042 -0.065 -0.019 -0.042                xga_vs_ga=+0.536 141675           YES
+     opp_xga  points      all    -0.029 -0.036 -0.012 -0.038                xga_vs_ga=+0.382 141675           YES
+      on_xgf assists      all    -0.021 -0.012 -0.024 -0.027                   on_xgf=+0.276 141675           YES
+      on_xgf  points      all    -0.016 -0.022 -0.014 -0.011                   on_xgf=+0.205 141675           YES
+     pen_own     ppp PP units    -0.025 -0.006 -0.029 -0.042                  pen_own=+0.563  74476           YES
+     pen_opp     ppp PP units     0.038 +0.009 +0.046 +0.059                  pen_opp=+0.205  74476            no
+    pen_both     ppp PP units     0.012 +0.001 +0.017 +0.018   pen_own=+0.553 pen_opp=+0.182  74476            no
+  pen_lineup     ppp PP units    -0.061 -0.061 -0.067 -0.055               pen_lineup=+0.673  74476           YES
+  pen_lineup  points PP units    -0.002 +0.009 -0.005 -0.010               pen_lineup=+0.145  74476            no
+  pen_lineup     toi PP units    -0.070 -0.086 -0.021 -0.101               pen_lineup=-0.027  74476           YES 
+
+game-clustered bootstrap (1,000 draws) of the pooled held-out change, for the every-season terms:
+  state_player         sog      -0.003%  95% CI [-0.008, +0.003]  P(no gain) 0.188
+  blocks               sog      -0.021%  95% CI [-0.035, -0.008]  P(no gain) 0.002
+  opp_ca               sog      -0.005%  95% CI [-0.018, +0.007]  P(no gain) 0.209
+  opp_xga              assists  -0.042%  95% CI [-0.078, -0.006]  P(no gain) 0.014
+  opp_xga              points   -0.029%  95% CI [-0.060, +0.006]  P(no gain) 0.045
+  on_xgf               assists  -0.021%  95% CI [-0.041, +0.000]  P(no gain) 0.027
+  on_xgf               points   -0.016%  95% CI [-0.034, +0.002]  P(no gain) 0.043
+  pen_own              ppp      -0.025%  95% CI [-0.070, +0.018]  P(no gain) 0.125
+  pen_lineup           ppp      -0.061%  95% CI [-0.136, +0.012]  P(no gain) 0.054
+  pen_lineup           toi      -0.070%  95% CI [-0.100, -0.040]  P(no gain) 0.000
+  survivors: sog       sog      -0.023%  95% CI [-0.042, -0.004]  P(no gain) 0.008
+  survivors: assists   assists  -0.062%  95% CI [-0.106, -0.023]  P(no gain) 0.002
+  survivors: points    points   -0.044%  95% CI [-0.083, -0.007]  P(no gain) 0.015
+
+pen_lineup on 1+ PPP log loss (PP-unit players, held out): 2023: -0.016%  2024: -0.012%  2025: -0.051%
+
+PP-unit players by pen_lineup quintile (actual PPP / model):
+                n  lineup     ppp       hat  ratio
+pen_lineup                                        
+0           14902  -0.095  2341.0  2501.481  0.936
+1           14896  -0.043  2597.0  2561.625  1.014
+2           14893  -0.011  2527.0  2617.378  0.965
+3           14890   0.023  2605.0  2662.448  0.978
+4           14895   0.084  3019.0  2839.059  1.063

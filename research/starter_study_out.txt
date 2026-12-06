@@ -1,0 +1,70 @@
+== overall (regular season / playoffs)
+                 n    acc  covered  logloss  mean_p_pick
+season gtype                                            
+2023   po      176  0.864    1.000    0.336        0.867
+       reg    2624  0.710    0.989    0.666        0.711
+2024   po      172  0.924    0.994    0.285        0.892
+       reg    2623  0.738    0.987    0.620        0.717
+2025   po      164  0.915    1.000    0.305        0.885
+       reg    2624  0.712    0.986    0.673        0.727
+2026   reg     926  0.698    0.984    0.695        0.716
+
+== calibration of the pick's probability (regular season, all seasons)
+                n      p    acc
+bin                            
+(0.0, 0.5]    234  0.458  0.440
+(0.5, 0.6]   1820  0.550  0.540
+(0.6, 0.7]   2060  0.650  0.668
+(0.7, 0.8]   1979  0.749  0.740
+(0.8, 0.9]   1678  0.848  0.851
+(0.9, 0.95]   641  0.923  0.927
+(0.95, 1.0]   385  0.970  0.948
+
+== by situation (regular season)
+                          situation    n  share   acc  misses  miss_share
+#1 played last night (b2b 2nd half)  795  0.090 0.882      94       0.038
+       b2b, #1 did not play night 1  511  0.058 0.859      72       0.029
+                    no back-to-back 7491  0.852 0.691    2317       0.933
+         #1 did not dress last game  545  0.062 0.585     226       0.091
+            close tandem (gap < .2) 2774  0.315 0.681     885       0.356
+               clear #1 (gap >= .5) 1588  0.181 0.765     373       0.150
+            starter not a candidate  113  0.013 0.000     113       0.046
+
+== starter not a candidate: who (regular season)
+         n  debut
+season           
+2023    28      0
+2024    33      2
+2025    37      2
+2026    15      0
+
+== accuracy by team, 2026 (regular season)
+team     BUF     NJD     VAN     CBJ  ...   EDM   MTL     FLA     CGY
+n     29.000  28.000  31.000  27.000  ...  30.0  30.0  30.000  30.000
+acc    0.448   0.536   0.548   0.556  ...   0.6   0.6   0.633   0.633
+
+[2 rows x 10 columns]
+
+== coefficients (fitted on < 2026)
+                 coef     se       z
+share_s         2.067  0.158  13.090
+share_l         0.962  0.305   3.154
+prev           -0.150  0.081  -1.840
+prev2           0.024  0.036   0.666
+prev_x_rep      0.935  0.128   7.293
+prev_x_b2b     -2.587  0.091 -28.541
+prev2_x_b2b    -0.206  0.083  -2.485
+days_off       -0.059  0.041  -1.447
+never_started  -1.119  0.172  -6.492
+dressed_prev    2.093  0.067  31.330
+streak         -0.718  0.084  -8.527
+pulled_last    -0.805  0.055 -14.529
+talent          0.089  0.005  16.796
+top_x_home      0.114  0.021   5.466
+top_x_opp       0.280  0.063   4.417
+top_x_playoff   0.285  0.128   2.222
+top_x_3in4      0.039  0.065   0.601
+is_top          0.021  0.041   0.518
+top_x_gap      -0.553  0.300  -1.841
+starts_7d       0.026  0.027   0.940
+prev_x_playoff  1.824  0.126  14.450

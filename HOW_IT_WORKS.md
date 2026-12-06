@@ -1,8 +1,8 @@
 # How the projections work
 
 This tool projects, for one specific upcoming game, every dressed skater's **ice time, shots on
-goal, goals, assists and points**, and the chance of hitting common lines (1+ point, a goal,
-2+/3+/4+ shots...). This page explains what it is built from, how a projection is put
+goal, goals, assists, points, hits, blocked shots and faceoffs (taken, won, FO%)**, and the chance
+of going over common lines (points o0.5, shots o2.5, hits o1.5, faceoffs won o9.5 ...). This page explains what it is built from, how a projection is put
 together, what was tested, and how far to trust it.
 
 ---
@@ -186,6 +186,43 @@ home win 54.6% projected vs 54.2% actual; favourite -1.5 37.5% vs 36.0%; over 5.
 55.7%; over 6.5 43.9% vs 44.6%. A plain Poisson model got the puck line badly wrong (32% vs 36%).
 The total shown is the x.5 line closest to 50%, with its fair over / under price.
 
+### Step 7: Hits, blocked shots and faceoffs
+
+Same principle: projected ice time by strength × the player's own rate, compared with the league
+at the time (hits per 60 fell ~25% from 2023 to 2025, so history is judged against the league in
+the games he played, and the projection uses today's league rate). Inputs are play-by-play (each
+hit, block and faceoff with the players and strength) and shift charts (who was on the ice for every
+attempt and draw). **No betting lines or odds are used.**
+
+| Stat | Player rate | What moves it tonight (fitted, checked out of sample) |
+|---|---|---|
+| Hits | four memories (5 / 20 / 80 / 160 games), weighted by the fit | opponent gets hit a lot (strongest), own team without the puck, home (+4%: home scorers count more), PP1 −8%, line slot, size / age, playoffs +35-55% |
+| Blocked shots | ~80-game memory | opponent's shot attempts (strongest), share of their attempts that get blocked, own shots against, line slot, defensive-zone starts, playoffs +11% |
+| Faceoffs taken | share of team draws + share of on-ice draws (last game counts, so a centre moved to wing shows up) + per-minute rate | expected draws in the game; each team's skaters are rescaled to add up, with very high shares trimmed a little (they are partly luck and don't fully repeat) |
+| Faceoff % | own FO%, heavily regressed (160-game memory, 25 draws of prior) | opposing dressed centres weighted by their projected draws, home +1-1.6 pts |
+
+Probabilities are negative binomial around each projection; team totals get their own, wider spread.
+Faceoffs taken and won chances get one extra correction per line, learned from past seasons, because the
+busiest centres' totals vary less than a single spread assumes. **Head-to-head faceoff records**
+(every draw's winner and loser since 2018-19) are shown on the Faceoffs tab as context only: a
+matchup's history adds about one point of FO% beyond each player's own FO%, too little to use.
+
+**Walk-forward accuracy 2023-26** (each season projected by a model fitted on earlier seasons only,
+regular season, per skater-game; error = Poisson deviance, lower is better):
+
+| Stat | r | Error, model | Error, season-to-date average |
+|---|---|---|---|
+| Hits | 0.55 | 1.216 | 1.353 |
+| Blocked shots | 0.48 | 1.099 | 1.273 |
+| Faceoffs taken (centres) | 0.86 | 1.692 | 2.365 |
+| Faceoffs won (centres) | 0.80 | 1.369 | 1.759 |
+
+Over-line probabilities land within ~1-3 points of the actual rate; projected ÷ actual is within
+±3% by role, season and projection decile. Tested and left out: rink scorer bias (real, but it does
+not carry over between seasons), back-to-backs, favourite / underdog, centre handedness, player-
+specific volatility. A single game is mostly luck for hits and blocks; for faceoffs the biggest
+error is who actually takes the draws, so late lineup news matters.
+
 ---
 
 ## 4. What was tested to get here
@@ -267,15 +304,19 @@ expectations and probabilities right; no pregame model can call single games.
 
 ## 6. Using it
 
-- **Probabilities / Fair odds** (sidebar on Slate and Game): shows the same columns as % or as fair odds.
-- **Slate**: every skater on the date, sortable; download as CSV.
-- **Game**: both teams' projected goals, assists, shots, points, PP and PK minutes; a fair game-lines
-  board (moneyline, puck line, total); then each team's players in line order.
-- **Slate**: also has a "Game lines" panel with every game's fair moneyline, puck line and total.
+- **Probabilities / Fair odds** (sidebar): every over-line (o0.5, o1.5 ...) as a % bar or as the fair no-vig price.
+- **Slate**: a card per game, then every skater with a **View** switch (Overview, Scoring, Shots,
+  Physical & faceoffs) for the stats and lines shown; goalies, game lines and lineup sources in tabs; CSV download.
+- **Game**: a fair game-lines board (moneyline, puck line, total), each team's projected totals, then
+  the players (All skaters, Forwards, Defence, Goalies), a chart and recent head-to-head games.
+- **Hits, blocks & faceoffs**: tonight's leaders and lines for each stat, what drives a player's
+  projection, faceoff takers (with head-to-head matchups at the bottom), team totals and the track record.
+- **History**: every game since 2023-24, what the model projected that morning next to what happened,
+  by date, player or team.
 - **Lines & goalies**: the depth chart (LW-C-RW, LD-RD plus a 7th-D row for 11 + 7 lineups, starter/backup) and PP / PK units, editable;
   or a table with a dressed box and a TOI override. Saving updates every projection at once.
-- **Player**: tonight's projection vs his last 10 / season / career; a prop-line table (SOG o1.5-o4.5,
-  points o0.5-o2.5, goals o0.5, assists o0.5-o1.5, PP points o0.5-o1.5) with the model's %, fair over / under odds and
+- **Player**: tonight's projection vs his last 10 / season / career; a prop-line table (shots, points,
+  goals, assists, PP points, hits, blocks, and faceoffs won / taken for regular centres) with the model's %, fair over / under odds and
   his hit rates over different windows and against tonight's opponent; his game log, season
   history and splits.
 
@@ -285,7 +326,8 @@ weeks of the season.
 
 ## 7. Goalies
 
-The Slate (switch **Players** to Goalies) and the Game page (under Defence) also show goalie saves, from
+The **Goalies** section (Tonight's goalies, Matchup, Goalie profile, Team profile, League, Pins &
+scenarios; method in "How saves work"), the Slate's Goalies tab and the Game page show goalie saves, from
 the saves model merged in from the Goalie Saves tool. It projects the shots a team faces (blended
 half and half with the opposing skaters' projected shots on goal from this tool, which brought the
 saves miss from 5.375 to 5.365 and the over/under log loss from 0.5987 to 0.5978 in 2023-26),

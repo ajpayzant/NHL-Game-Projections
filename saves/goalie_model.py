@@ -135,8 +135,27 @@ def pull_events(shots: pd.DataFrame, gg: pd.DataFrame) -> pd.DataFrame:
     return ev
 
 
+def post_pull_rate(goalies: pd.DataFrame) -> float:
+    """Shots per second at the team's net after a starter is pulled / before it, regular
+    season. Teams trailing by several goals press and the leader sits back, so shots slow down
+    (about 0.78 in 2022-26, steady by season)."""
+    g = F._plain(goalies)
+    g = g[g.game_type == 2]
+    used = g[g.toi > 0].groupby(["game_id", "team"]).goalie.nunique().rename("n_used")
+    tot = g.groupby(["game_id", "team"]).shots_against.sum().rename("tsa")
+    st = g[g.starter].join(used, on=["game_id", "team"]).join(tot, on=["game_id", "team"])
+    p = st[(st.n_used > 1) & (st.toi > 0.05 * st.game_secs) & (st.toi < 0.95 * st.game_secs)]
+    if len(p) < 100:
+        return 1.0
+    before = p.shots_against.sum() / p.toi.sum()
+    after = (p.tsa - p.shots_against).sum() / (p.game_secs - p.toi).sum()
+    return float(np.clip(after / before, 0.5, 1.0))
+
+
 class PullModel:
     K_MAX = 10
+    post_pull_rate = 1.0   # set by SavesModel.fit (post_pull_rate); 1.0 = shots uniform over the game
+
     def fit(self, ev: pd.DataFrame) -> "PullModel":
         self.exit_rate = float(ev.attrs.get("exit_rate", 0.011))
         self.intermission_share = float(ev.attrs.get("intermission_share", 0.27))
@@ -154,8 +173,10 @@ class PullModel:
         return np.column_stack([np.ones_like(k), np.minimum(k, 7), np.minimum(k, 7) ** 2,
                                 period == 2, period >= 3, (k >= 3) * (period == 1)])
 
+    scale = 1.0            # pull-frequency calibration (SavesModel.calibrate_pulls)
+
     def hazard(self, k: np.ndarray, period: np.ndarray) -> np.ndarray:
-        return self.table[np.minimum(k, self.K_MAX), np.clip(period, 1, 3)]
+        return np.minimum(self.table[np.minimum(k, self.K_MAX), np.clip(period, 1, 3)] * self.scale, 0.95)
 
 
 def current_talent(gg: pd.DataFrame, history: pd.DataFrame | None = None,

@@ -4,7 +4,10 @@
     each shot                      goal with p_starter       (goalie_model.SavePct), lower in games
                                    with more shots than expected (score effects, script_slope)
     after each goal he allows      pulled with hazard(k, period); a small goal-free exit rate
-    after a pull                   the rest of the shots go to the backup (p_backup)
+    after a pull                   the rest of the shots go to the backup (p_backup). Shots come
+                                   slower after a pull (the team is well behind, score effects):
+                                   pull_model.post_pull_rate (~0.78) of the pre-pull rate, so of a
+                                   game's N shots the starter keeps more than his share of the clock
 
 Shot times are uniform over regulation, which is all the hazard needs (it keys on period).
 Returns the full distribution of the starter's saves; the backup's saves come along so a
@@ -63,6 +66,19 @@ def simulate(mu: float, alpha: float, p_starter: float, p_backup: float, pull_mo
     in_net = live & (idx <= last_in[:, None])
     starter_sa = in_net.sum(axis=1)
     starter_ga = (goal_s & in_net).sum(axis=1)
+    # after a pull shots arrive at r x the earlier rate: of the shots left after time tau the
+    # backup keeps q = r / (tau + r (1 - tau)); the rest came before the pull (the starter's).
+    # N is unchanged, so team shots stay as projected.
+    r = float(getattr(pull_model, "post_pull_rate", 1.0))
+    left = N - starter_sa
+    moved_rows = np.nonzero((left > 0) & (r < 1.0))[0]
+    if len(moved_rows):
+        tau = t[moved_rows, np.clip(last_in[moved_rows], 0, width - 1)].clip(0.0, 1.0)
+        q = np.clip(r / (tau + r * (1 - tau)), 0.0, 1.0)
+        moved = left[moved_rows] - rng.binomial(left[moved_rows], q)
+        extra_ga = rng.binomial(moved, p_starter[moved_rows])
+        starter_sa[moved_rows] += moved
+        starter_ga[moved_rows] += extra_ga
     backup_sa = N - starter_sa
     backup_ga = rng.binomial(backup_sa, p_backup)
     return {

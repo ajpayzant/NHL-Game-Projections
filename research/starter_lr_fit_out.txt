@@ -1,0 +1,20 @@
+
+last report before puck drop: 184 team-games (25 named goalie not a model candidate)
+   Confirmed    n  132  named started 100.0%  mean p_model 0.58  fitted LR 162754.2  (current 200)  logloss at fitted 0.000 vs current 0.006
+   Likely       n   31  named started 100.0%  mean p_model 0.57  fitted LR 162754.2  (current 8)  logloss at fitted 0.000 vs current 0.129
+   Unconfirmed  n   21  named started 81.0%  mean p_model 0.65  fitted LR      2.5  (current 2)  logloss at fitted 0.469 vs current 0.472
+      LR   2: named goalie becomes the pick in 90%, pick correct 71.4%
+      LR   4: named goalie becomes the pick in 100%, pick correct 81.0%
+      LR   6: named goalie becomes the pick in 100%, pick correct 81.0%
+      LR  10: named goalie becomes the pick in 100%, pick correct 81.0%
+      LR  20: named goalie becomes the pick in 100%, pick correct 81.0%
+
+first report of the day: 185 team-games (24 named goalie not a model candidate)
+   Confirmed    n   63  named started 100.0%  mean p_model 0.56  fitted LR 162754.2  (current 200)  logloss at fitted 0.000 vs current 0.008
+   Likely       n   24  named started 100.0%  mean p_model 0.53  fitted LR 162754.2  (current 8)  logloss at fitted 0.000 vs current 0.156
+   Unconfirmed  n   98  named started 78.6%  mean p_model 0.60  fitted LR      3.2  (current 2)  logloss at fitted 0.442 vs current 0.457
+      LR   2: named goalie becomes the pick in 85%, pick correct 79.6%
+      LR   4: named goalie becomes the pick in 94%, pick correct 82.7%
+      LR   6: named goalie becomes the pick in 95%, pick correct 83.7%
+      LR  10: named goalie becomes the pick in 97%, pick correct 81.6%
+      LR  20: named goalie becomes the pick in 99%, pick correct 79.6%

@@ -1,0 +1,111 @@
+rows 150,891 (skater-games 2023-26 incl. playoffs)
+
+[hits] tune (hl, K minutes*60 as seconds, dev, scale):
+  20/8m:1.2321  20/15m:1.23222  20/3m:1.23411  20/30m:1.23658  40/15m:1.23826  10/8m:1.23833
+
+[blk] tune (hl, K minutes*60 as seconds, dev, scale):
+  80/120m:1.10564  80/240m:1.10607  40/120m:1.10614  80/60m:1.10637  160/240m:1.10672  40/60m:1.10674
+
+[fo] tune (hl, K minutes*60 as seconds, dev, scale):
+  5/3m:1.01561  10/3m:1.04366  10/8m:1.07125  5/8m:1.07868  20/3m:1.10773  20/8m:1.11838
+
+====================================================================================================
+HITS
+coefs by held-out season: {2023: {'rink': -0.14, 'opp_hits_tkn': 0.542, 'own_poss': 0.074, 'opp_poss': -0.046, 'home': 0.04, 'const': -0.063}, 2024: {'rink': 0.395, 'opp_hits_tkn': 0.72, 'own_poss': 0.083, 'opp_poss': -0.055, 'home': 0.04, 'const': -0.03}, 2025: {'rink': 0.292, 'opp_hits_tkn': 0.683, 'own_poss': 0.066, 'opp_poss': -0.065, 'home': 0.039, 'const': -0.028}}
+
+=== HITS (regular season 2023-26, common n=138,891)
+            model      n  mean_pred  mean_act    dev    mae      r  dev_common  r_common  mae_common
+            model 141675     1.1963    1.1971 1.2268 0.8990 0.5438      1.2245    0.5455      0.8975
+ base(no context) 141675     1.2315    1.1971 1.2331 0.9066 0.5402      1.2313    0.5415      0.9053
+    tonight lines 141675     1.1948    1.1971 1.2253 0.8982 0.5451      1.2229    0.5467      0.8967
+ORACLE actual TOI 141675     1.1935    1.1971 1.2125 0.8915 0.5545      1.2098    0.5562      0.8899
+   season-to-date 138891     1.1971    1.1939 1.5072 0.9107 0.5189      1.5072    0.5189      0.9107
+          last 10 141346     1.2252    1.1970 1.4188 0.9251 0.5112      1.4152    0.5123      0.9229
+  hits: NB alpha 0.119; over-line calibration (pred vs actual) / log loss vs flat rate
+    o0.5: pred 0.598 act 0.592 | ll 0.5781 vs 0.6760 (skill +14.5%) | bottom decile 0.229/0.240 top decile 0.913/0.918
+    o1.5: pred 0.308 act 0.312 | ll 0.5078 vs 0.6207 (skill +18.2%) | bottom decile 0.034/0.045 top decile 0.732/0.742
+    o2.5: pred 0.151 act 0.156 | ll 0.3419 vs 0.4329 (skill +21.0%) | bottom decile 0.004/0.008 top decile 0.520/0.526
+    o3.5: pred 0.073 act 0.075 | ll 0.2058 vs 0.2670 (skill +22.9%) | bottom decile 0.000/0.001 top decile 0.335/0.333
+
+====================================================================================================
+BLOCKED SHOTS
+decomposed base best: hl 80 K_ca 240m K_share 150 attempts, dev 1.10538 vs plain rate 1.10564
+coefs (plain rate base): {2023: {'rink': 0.336, 'opp_att': 0.852, 'opp_blocked_share': 0.263, 'own_att_ag': 0.195, 'home': -0.027, 'const': -0.013}, 2024: {'rink': 0.225, 'opp_att': 0.87, 'opp_blocked_share': 0.206, 'own_att_ag': 0.208, 'home': -0.025, 'const': 0.023}, 2025: {'rink': 0.247, 'opp_att': 0.804, 'opp_blocked_share': 0.114, 'own_att_ag': 0.183, 'home': -0.033, 'const': 0.049}}
+coefs (decomposed base): {2023: {'rink': 0.341, 'opp_att': 0.851, 'opp_blocked_share': 0.263, 'own_att_ag': 0.254, 'home': -0.027, 'const': -0.012}, 2024: {'rink': 0.229, 'opp_att': 0.869, 'opp_blocked_share': 0.205, 'own_att_ag': 0.274, 'home': -0.026, 'const': 0.024}, 2025: {'rink': 0.251, 'opp_att': 0.805, 'opp_blocked_share': 0.115, 'own_att_ag': 0.251, 'home': -0.033, 'const': 0.05}}
+
+=== BLOCKS (regular season 2023-26, common n=138,891)
+            model      n  mean_pred  mean_act    dev    mae      r  dev_common  r_common  mae_common
+      model(rate) 141675     0.8366    0.8367 1.1044 0.7383 0.4760      1.1042    0.4763      0.7385
+model(decomposed) 141675     0.8366    0.8367 1.1040 0.7387 0.4761      1.1039    0.4764      0.7390
+ base(no context) 141675     0.8330    0.8367 1.1057 0.7390 0.4754      1.1055    0.4756      0.7393
+ORACLE actual TOI 141675     0.8365    0.8367 1.0794 0.7261 0.4991      1.0795    0.4993      0.7265
+   season-to-date 138891     0.8493    0.8371 1.4678 0.7515 0.4370      1.4678    0.4370      0.7515
+          last 10 141346     0.8436    0.8373 1.3361 0.7546 0.4260      1.3330    0.4263      0.7543
+  blocks: NB alpha 0.085; over-line calibration (pred vs actual) / log loss vs flat rate
+    o0.5: pred 0.503 act 0.503 | ll 0.6196 vs 0.6931 (skill +10.6%) | bottom decile 0.243/0.261 top decile 0.834/0.837
+    o1.5: pred 0.207 act 0.208 | ll 0.4280 vs 0.5108 (skill +16.2%) | bottom decile 0.035/0.042 top decile 0.561/0.568
+    o2.5: pred 0.080 act 0.081 | ll 0.2253 vs 0.2807 (skill +19.7%) | bottom decile 0.004/0.006 top decile 0.314/0.316
+    o3.5: pred 0.030 act 0.030 | ll 0.1059 vs 0.1341 (skill +21.0%) | bottom decile 0.000/0.001 top decile 0.153/0.149
+
+====================================================================================================
+FACEOFFS TAKEN
+coefs: {2023: {'game_fo': 0.069, 'home': -0.001, 'pp_env': -0.01, 'const': -0.0}, 2024: {'game_fo': 0.125, 'home': -0.001, 'pp_env': 0.001, 'const': -0.001}, 2025: {'game_fo': 0.007, 'home': 0.001, 'pp_env': -0.013, 'const': 0.001}}
+
+=== FACEOFFS TAKEN (all skaters) (regular season 2023-26, common n=138,891)
+            model      n  mean_pred  mean_act    dev    mae      r  dev_common  r_common  mae_common
+            model 141675     3.1332    3.1337 1.0156 1.1550 0.9169      0.9980    0.9182      1.1468
+             base 141675     3.1381    3.1337 1.0156 1.1552 0.9169      0.9979    0.9182      1.1469
+ORACLE actual TOI 141675     3.1427    3.1337 0.9577 1.0941 0.9265      0.9407    0.9278      1.0857
+   season-to-date 138891     3.1526    3.1447 1.3152 1.2169 0.9035      1.3152    0.9035      1.2169
+          last 10 141346     3.1380    3.1372 1.2750 1.1667 0.9099      1.2477    0.9109      1.1630
+
+=== FACEOFFS TAKEN (centres only) (regular season 2023-26, common n=44,586)
+            model     n  mean_pred  mean_act    dev    mae      r  dev_common  r_common  mae_common
+            model 45459     8.4676    8.4618 1.9015 2.7259 0.8478      1.8595    0.8498      2.7041
+ORACLE actual TOI 45459     8.4994    8.4618 1.7432 2.5570 0.8676      1.7041    0.8696      2.5359
+   season-to-date 44586     8.5441    8.4879 2.3597 2.8912 0.8224      2.3597    0.8224      2.8912
+          last 10 45345     8.4755    8.4730 2.1846 2.7734 0.8346      2.1137    0.8363      2.7616
+  faceoffs taken (C): NB alpha 0.047; over-line calibration (pred vs actual) / log loss vs flat rate
+    o9.5: pred 0.390 act 0.426 | ll 0.3548 vs 0.6821 (skill +48.0%) | bottom decile 0.000/0.005 top decile 0.947/0.976
+    o12.5: pred 0.256 act 0.289 | ll 0.3374 vs 0.6008 (skill +43.8%) | bottom decile 0.000/0.006 top decile 0.836/0.904
+    o15.5: pred 0.154 act 0.171 | ll 0.2694 vs 0.4571 (skill +41.1%) | bottom decile 0.000/0.002 top decile 0.658/0.726
+    o18.5: pred 0.086 act 0.090 | ll 0.1829 vs 0.3016 (skill +39.3%) | bottom decile 0.000/0.001 top decile 0.458/0.496
+
+====================================================================================================
+FACEOFF WINS / FO%
+prior FO% by position: {'C': np.float64(0.507), 'W': np.float64(0.458), 'D': 0.5}
+per-draw log loss: coin flip 0.69315, position prior 0.69260, season-to-date FO% 0.69640, best EW (hl 160, K 25 draws, log5 vs opp team) 0.68785
+home skaters' FO% 0.5066; predicted 0.5118
+  held-out 2023: home logit +0.045 (≈+1.1 pts FO%), const -0.071
+  held-out 2024: home logit +0.055 (≈+1.4 pts FO%), const -0.076
+  held-out 2025: home logit +0.064 (≈+1.6 pts FO%), const -0.079
+
+=== FACEOFF WINS (centres) (regular season 2023-26, common n=44,586)
+                        model     n  mean_pred  mean_act    dev    mae      r  dev_common  r_common  mae_common
+                        model 45459     4.2642    4.2861 1.4704 1.7750 0.7935      1.4507    0.7947      1.7674
+model with ORACLE draws taken 45459     4.2729    4.2861 0.5047 1.0302 0.9278      0.5045    0.9277      1.0322
+               season-to-date 44586     4.3231    4.3011 1.8293 1.8471 0.7691      1.8293    0.7691      1.8471
+                      last 10 45345     4.2856    4.2926 1.7263 1.8039 0.7771      1.6974    0.7781      1.8003
+  faceoff wins (C): NB alpha 0.056; over-line calibration (pred vs actual) / log loss vs flat rate
+    o4.5: pred 0.397 act 0.423 | ll 0.3863 vs 0.6812 (skill +43.3%) | bottom decile 0.000/0.003 top decile 0.929/0.958
+    o6.5: pred 0.246 act 0.272 | ll 0.3596 vs 0.5849 (skill +38.5%) | bottom decile 0.000/0.002 top decile 0.795/0.839
+    o8.5: pred 0.141 act 0.157 | ll 0.2777 vs 0.4348 (skill +36.1%) | bottom decile 0.000/0.001 top decile 0.604/0.651
+    o10.5: pred 0.076 act 0.081 | ll 0.1850 vs 0.2808 (skill +34.1%) | bottom decile 0.000/0.001 top decile 0.406/0.433
+
+====================================================================================================
+TEAM TOTALS (sum of projected skaters vs team EW baseline)
+  team hits: model MAE 5.235 r 0.426 mean 21.53/21.54 | team EW(20) MAE 5.573 r 0.332 | constant MAE 5.787
+  team blk: model MAE 3.826 r 0.275 mean 15.06/15.06 | team EW(20) MAE 3.863 r 0.263 | constant MAE 3.975
+  team fow: model MAE 4.598 r 0.275 mean 28.10/28.20 | team EW(20) MAE 4.386 r 0.249 | constant MAE 4.493
+  game total hits: r 0.360 MAE 8.36 vs const 8.88
+  game total blocks: r 0.141 MAE 5.03 vs const 4.97
+  team FO% r 0.415; P(team wins more draws) AUC-ish check below
+
+====================================================================================================
+CALIBRATION BY PREDICTION DECILE (pred/actual ratio)
+  hits: 0.91 0.97 1.00 1.01 1.00 0.99 0.99 1.00 1.00 1.02
+  blocks: 0.91 0.97 0.98 1.00 1.02 1.01 1.00 1.00 1.01 1.00
+  fo taken C: 1.85 1.32 1.07 1.03 1.00 1.00 0.98 0.98 0.98 0.99
+  fo wins C: 1.97 1.38 1.08 1.03 1.00 0.98 0.97 0.96 0.97 0.99
+  hits by position x season pred/act: C2023:0.940, C2024:1.013, C2025:1.024, D2023:0.940, D2024:1.075, D2025:1.049, W2023:0.948, W2024:0.996, W2025:1.034
+  blocks by position x season pred/act: C2023:0.918, C2024:0.968, C2025:1.089, D2023:0.901, D2024:1.041, D2025:1.092, W2023:0.922, W2024:0.985, W2025:1.065

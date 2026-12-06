@@ -1,0 +1,330 @@
+  WOWY-out triggers on 0.0% of rows
+[last mates] feature sd: chem_xgf 0.083 chem_sf 0.065 chem_gf 0.085 wowy_sog 0.115 wowy_pts 0.148 out_sog 0.000 out_pts 0.000
+  WOWY-out triggers on 23.6% of rows
+[actual mates] feature sd: chem_xgf 0.080 chem_sf 0.063 chem_gf 0.083 wowy_sog 0.109 wowy_pts 0.141 out_sog 0.024 out_pts 0.040
+
+PER SEASON (change % in test deviance vs the current model; negative = better)
+    lines    stat                          features  season     n  base dev    dev  change %                                                                                     coefs
+     last     sog                           chem_sf    2023 47111    1.2146 1.2146   -0.0008                                                                     chem_sf +0.009(0.041)
+     last     sog                           chem_sf    2024 47117    1.2188 1.2188    0.0017                                                                     chem_sf +0.064(0.040)
+     last     sog                           chem_sf    2025 47118    1.2227 1.2227    0.0063                                                                     chem_sf +0.098(0.039)
+     last     sog                           chem_sf    2026  7100    1.2038 1.2037   -0.0068                                                                     chem_sf +0.068(0.041)
+     last     sog                          chem_xgf    2023 47111    1.2146 1.2146   -0.0012                                                                    chem_xgf +0.020(0.031)
+     last     sog                          chem_xgf    2024 47117    1.2188 1.2188    0.0001                                                                    chem_xgf +0.024(0.029)
+     last     sog                          chem_xgf    2025 47118    1.2227 1.2226   -0.0074                                                                    chem_xgf +0.089(0.032)
+     last     sog                          chem_xgf    2026  7100    1.2038 1.2035   -0.0187                                                                    chem_xgf +0.091(0.032)
+     last     sog                          wowy_sog    2023 47111    1.2146 1.2145   -0.0080                                                                    wowy_sog +0.023(0.024)
+     last     sog                          wowy_sog    2024 47117    1.2188 1.2188   -0.0005                                                                    wowy_sog +0.082(0.024)
+     last     sog                          wowy_sog    2025 47118    1.2227 1.2225   -0.0139                                                                    wowy_sog +0.089(0.023)
+     last     sog                          wowy_sog    2026  7100    1.2038 1.2043    0.0442                                                                    wowy_sog +0.079(0.023)
+     last     sog                           out_sog    2023 47111    1.2146 1.2146    0.0000                                                                     out_sog +0.000(0.000)
+     last     sog                           out_sog    2024 47117    1.2188 1.2188    0.0000                                                                     out_sog +0.000(0.000)
+     last     sog                           out_sog    2025 47118    1.2227 1.2227    0.0000                                                                     out_sog +0.000(0.000)
+     last     sog                           out_sog    2026  7100    1.2038 1.2038    0.0000                                                                     out_sog +0.000(0.000)
+     last     sog          chem_sf+wowy_sog+out_sog    2023 47111    1.2146 1.2145   -0.0078                        chem_sf -0.003(0.043) wowy_sog +0.023(0.025) out_sog +0.000(0.000)
+     last     sog          chem_sf+wowy_sog+out_sog    2024 47117    1.2188 1.2188    0.0004                        chem_sf +0.030(0.041) wowy_sog +0.078(0.025) out_sog +0.000(0.000)
+     last     sog          chem_sf+wowy_sog+out_sog    2025 47118    1.2227 1.2226   -0.0083                        chem_sf +0.061(0.041) wowy_sog +0.080(0.024) out_sog +0.000(0.000)
+     last     sog          chem_sf+wowy_sog+out_sog    2026  7100    1.2038 1.2042    0.0386                        chem_sf +0.030(0.043) wowy_sog +0.074(0.024) out_sog +0.000(0.000)
+     last   goals                          chem_xgf    2023 47111    0.5840 0.5839   -0.0066                                                                    chem_xgf +0.084(0.100)
+     last   goals                          chem_xgf    2024 47117    0.5708 0.5707   -0.0067                                                                    chem_xgf +0.113(0.091)
+     last   goals                          chem_xgf    2025 47118    0.5830 0.5831    0.0153                                                                    chem_xgf +0.201(0.100)
+     last   goals                          chem_xgf    2026  7100    0.5866 0.5866    0.0082                                                                    chem_xgf +0.091(0.100)
+     last   goals                           chem_gf    2023 47111    0.5840 0.5840   -0.0033                                                                     chem_gf +0.100(0.094)
+     last   goals                           chem_gf    2024 47117    0.5708 0.5707   -0.0067                                                                     chem_gf +0.087(0.094)
+     last   goals                           chem_gf    2025 47118    0.5830 0.5830   -0.0008                                                                     chem_gf +0.161(0.098)
+     last   goals                           chem_gf    2026  7100    0.5866 0.5868    0.0284                                                                     chem_gf +0.172(0.098)
+     last   goals                          wowy_pts    2023 47111    0.5840 0.5840   -0.0002                                                                    wowy_pts +0.065(0.064)
+     last   goals                          wowy_pts    2024 47117    0.5708 0.5708   -0.0016                                                                    wowy_pts +0.019(0.065)
+     last   goals                          wowy_pts    2025 47118    0.5830 0.5829   -0.0168                                                                    wowy_pts +0.074(0.066)
+     last   goals                          wowy_pts    2026  7100    0.5866 0.5866    0.0029                                                                    wowy_pts +0.202(0.065)
+     last   goals         chem_xgf+chem_gf+wowy_pts    2023 47111    0.5840 0.5839   -0.0056                       chem_xgf +0.052(0.116) chem_gf +0.044(0.122) wowy_pts +0.047(0.073)
+     last   goals         chem_xgf+chem_gf+wowy_pts    2024 47117    0.5708 0.5707   -0.0082                       chem_xgf +0.094(0.108) chem_gf +0.036(0.126) wowy_pts -0.002(0.075)
+     last   goals         chem_xgf+chem_gf+wowy_pts    2025 47118    0.5830 0.5830    0.0017                       chem_xgf +0.172(0.121) chem_gf +0.036(0.132) wowy_pts +0.051(0.074)
+     last   goals         chem_xgf+chem_gf+wowy_pts    2026  7100    0.5866 0.5866    0.0083                       chem_xgf +0.041(0.121) chem_gf +0.017(0.132) wowy_pts +0.194(0.073)
+     last assists                          chem_xgf    2023 47111    0.7673 0.7673   -0.0018                                                                    chem_xgf +0.050(0.076)
+     last assists                          chem_xgf    2024 47117    0.7620 0.7620    0.0021                                                                    chem_xgf +0.061(0.070)
+     last assists                          chem_xgf    2025 47118    0.7702 0.7702   -0.0010                                                                    chem_xgf +0.062(0.076)
+     last assists                          chem_xgf    2026  7100    0.7632 0.7631   -0.0058                                                                    chem_xgf +0.059(0.075)
+     last assists                           chem_gf    2023 47111    0.7673 0.7673    0.0006                                                                     chem_gf -0.015(0.071)
+     last assists                           chem_gf    2024 47117    0.7620 0.7620    0.0039                                                                     chem_gf +0.102(0.071)
+     last assists                           chem_gf    2025 47118    0.7702 0.7702    0.0005                                                                     chem_gf +0.028(0.074)
+     last assists                           chem_gf    2026  7100    0.7632 0.7632   -0.0001                                                                     chem_gf -0.012(0.073)
+     last assists                          wowy_pts    2023 47111    0.7673 0.7672   -0.0028                                                                    wowy_pts +0.088(0.043)
+     last assists                          wowy_pts    2024 47117    0.7620 0.7620    0.0071                                                                    wowy_pts +0.071(0.044)
+     last assists                          wowy_pts    2025 47118    0.7702 0.7702   -0.0011                                                                    wowy_pts +0.020(0.045)
+     last assists                          wowy_pts    2026  7100    0.7632 0.7632    0.0038                                                                    wowy_pts +0.008(0.044)
+     last assists                           out_pts    2023 47111    0.7673 0.7673    0.0000                                                                     out_pts +0.000(0.000)
+     last assists                           out_pts    2024 47117    0.7620 0.7620    0.0000                                                                     out_pts +0.000(0.000)
+     last assists                           out_pts    2025 47118    0.7702 0.7702    0.0000                                                                     out_pts +0.000(0.000)
+     last assists                           out_pts    2026  7100    0.7632 0.7632    0.0000                                                                     out_pts +0.000(0.000)
+     last assists chem_xgf+chem_gf+wowy_pts+out_pts    2023 47111    0.7673 0.7673   -0.0022 chem_xgf +0.100(0.088) chem_gf -0.153(0.091) wowy_pts +0.123(0.049) out_pts +0.000(0.000)
+     last assists chem_xgf+chem_gf+wowy_pts+out_pts    2024 47117    0.7620 0.7620    0.0080 chem_xgf +0.026(0.082) chem_gf +0.046(0.094) wowy_pts +0.055(0.051) out_pts +0.000(0.000)
+     last assists chem_xgf+chem_gf+wowy_pts+out_pts    2025 47118    0.7702 0.7702   -0.0027 chem_xgf +0.072(0.091) chem_gf -0.025(0.097) wowy_pts +0.022(0.050) out_pts +0.000(0.000)
+     last assists chem_xgf+chem_gf+wowy_pts+out_pts    2026  7100    0.7632 0.7632   -0.0004 chem_xgf +0.100(0.091) chem_gf -0.080(0.097) wowy_pts +0.021(0.050) out_pts +0.000(0.000)
+     last  points                          chem_xgf    2023 47111    0.9096 0.9095   -0.0051                                                                    chem_xgf +0.062(0.061)
+     last  points                          chem_xgf    2024 47117    0.8944 0.8944   -0.0006                                                                    chem_xgf +0.080(0.055)
+     last  points                          chem_xgf    2025 47118    0.9064 0.9065    0.0040                                                                    chem_xgf +0.113(0.061)
+     last  points                          chem_xgf    2026  7100    0.9024 0.9024   -0.0017                                                                    chem_xgf +0.071(0.060)
+     last  points                           chem_gf    2023 47111    0.9096 0.9096   -0.0015                                                                     chem_gf +0.027(0.057)
+     last  points                           chem_gf    2024 47117    0.8944 0.8944   -0.0016                                                                     chem_gf +0.096(0.057)
+     last  points                           chem_gf    2025 47118    0.9064 0.9064    0.0009                                                                     chem_gf +0.076(0.059)
+     last  points                           chem_gf    2026  7100    0.9024 0.9025    0.0063                                                                     chem_gf +0.054(0.059)
+     last  points                          wowy_pts    2023 47111    0.9096 0.9095   -0.0023                                                                    wowy_pts +0.081(0.036)
+     last  points                          wowy_pts    2024 47117    0.8944 0.8944    0.0018                                                                    wowy_pts +0.054(0.037)
+     last  points                          wowy_pts    2025 47118    0.9064 0.9064   -0.0072                                                                    wowy_pts +0.037(0.037)
+     last  points                          wowy_pts    2026  7100    0.9024 0.9027    0.0290                                                                    wowy_pts +0.071(0.037)
+     last  points                           out_pts    2023 47111    0.9096 0.9096    0.0000                                                                     out_pts +0.000(0.000)
+     last  points                           out_pts    2024 47117    0.8944 0.8944    0.0000                                                                     out_pts +0.000(0.000)
+     last  points                           out_pts    2025 47118    0.9064 0.9064    0.0000                                                                     out_pts +0.000(0.000)
+     last  points                           out_pts    2026  7100    0.9024 0.9024    0.0000                                                                     out_pts +0.000(0.000)
+     last  points chem_xgf+chem_gf+wowy_pts+out_pts    2023 47111    0.9096 0.9095   -0.0055 chem_xgf +0.083(0.070) chem_gf -0.083(0.073) wowy_pts +0.098(0.041) out_pts +0.000(0.000)
+     last  points chem_xgf+chem_gf+wowy_pts+out_pts    2024 47117    0.8944 0.8944    0.0001 chem_xgf +0.052(0.065) chem_gf +0.041(0.076) wowy_pts +0.037(0.042) out_pts +0.000(0.000)
+     last  points chem_xgf+chem_gf+wowy_pts+out_pts    2025 47118    0.9064 0.9064   -0.0018 chem_xgf +0.108(0.073) chem_gf -0.002(0.078) wowy_pts +0.030(0.042) out_pts +0.000(0.000)
+     last  points chem_xgf+chem_gf+wowy_pts+out_pts    2026  7100    0.9024 0.9027    0.0245 chem_xgf +0.077(0.073) chem_gf -0.039(0.078) wowy_pts +0.075(0.041) out_pts +0.000(0.000)
+   actual     sog                           chem_sf    2023 47111    1.2146 1.2146   -0.0004                                                                     chem_sf +0.052(0.042)
+   actual     sog                           chem_sf    2024 47117    1.2188 1.2189    0.0071                                                                     chem_sf +0.075(0.040)
+   actual     sog                           chem_sf    2025 47118    1.2227 1.2227    0.0008                                                                     chem_sf +0.040(0.040)
+   actual     sog                           chem_sf    2026  7100    1.2038 1.2037   -0.0042                                                                     chem_sf +0.043(0.042)
+   actual     sog                          chem_xgf    2023 47111    1.2146 1.2146    0.0010                                                                    chem_xgf +0.051(0.032)
+   actual     sog                          chem_xgf    2024 47117    1.2188 1.2188    0.0028                                                                    chem_xgf +0.043(0.030)
+   actual     sog                          chem_xgf    2025 47118    1.2227 1.2226   -0.0041                                                                    chem_xgf +0.062(0.033)
+   actual     sog                          chem_xgf    2026  7100    1.2038 1.2036   -0.0114                                                                    chem_xgf +0.065(0.033)
+   actual     sog                          wowy_sog    2023 47111    1.2146 1.2145   -0.0097                                                                    wowy_sog +0.047(0.025)
+   actual     sog                          wowy_sog    2024 47117    1.2188 1.2188    0.0052                                                                    wowy_sog +0.096(0.025)
+   actual     sog                          wowy_sog    2025 47118    1.2227 1.2225   -0.0126                                                                    wowy_sog +0.074(0.025)
+   actual     sog                          wowy_sog    2026  7100    1.2038 1.2035   -0.0195                                                                    wowy_sog +0.079(0.025)
+   actual     sog                           out_sog    2023 47111    1.2146 1.2146    0.0010                                                                     out_sog +0.058(0.111)
+   actual     sog                           out_sog    2024 47117    1.2188 1.2188    0.0024                                                                     out_sog +0.096(0.114)
+   actual     sog                           out_sog    2025 47118    1.2227 1.2227    0.0012                                                                     out_sog -0.135(0.118)
+   actual     sog                           out_sog    2026  7100    1.2038 1.2039    0.0123                                                                     out_sog -0.086(0.109)
+   actual     sog          chem_sf+wowy_sog+out_sog    2023 47111    1.2146 1.2145   -0.0080                        chem_sf +0.031(0.044) wowy_sog +0.041(0.026) out_sog +0.048(0.111)
+   actual     sog          chem_sf+wowy_sog+out_sog    2024 47117    1.2188 1.2189    0.0102                        chem_sf +0.036(0.042) wowy_sog +0.089(0.026) out_sog +0.076(0.115)
+   actual     sog          chem_sf+wowy_sog+out_sog    2025 47118    1.2227 1.2225   -0.0110                        chem_sf +0.010(0.042) wowy_sog +0.073(0.026) out_sog -0.148(0.118)
+   actual     sog          chem_sf+wowy_sog+out_sog    2026  7100    1.2038 1.2037   -0.0059                        chem_sf +0.006(0.044) wowy_sog +0.079(0.026) out_sog -0.099(0.109)
+   actual   goals                          chem_xgf    2023 47111    0.5840 0.5840   -0.0018                                                                    chem_xgf +0.123(0.103)
+   actual   goals                          chem_xgf    2024 47117    0.5708 0.5708    0.0005                                                                    chem_xgf +0.096(0.094)
+   actual   goals                          chem_xgf    2025 47118    0.5830 0.5830    0.0008                                                                    chem_xgf +0.034(0.102)
+   actual   goals                          chem_xgf    2026  7100    0.5866 0.5866    0.0040                                                                    chem_xgf +0.022(0.103)
+   actual   goals                           chem_gf    2023 47111    0.5840 0.5840   -0.0022                                                                     chem_gf +0.064(0.096)
+   actual   goals                           chem_gf    2024 47117    0.5708 0.5708   -0.0021                                                                     chem_gf +0.099(0.096)
+   actual   goals                           chem_gf    2025 47118    0.5830 0.5830    0.0009                                                                     chem_gf +0.087(0.101)
+   actual   goals                           chem_gf    2026  7100    0.5866 0.5867    0.0122                                                                     chem_gf +0.065(0.100)
+   actual   goals                          wowy_pts    2023 47111    0.5840 0.5840   -0.0010                                                                    wowy_pts +0.077(0.066)
+   actual   goals                          wowy_pts    2024 47117    0.5708 0.5707   -0.0066                                                                    wowy_pts +0.053(0.067)
+   actual   goals                          wowy_pts    2025 47118    0.5830 0.5829   -0.0202                                                                    wowy_pts +0.125(0.070)
+   actual   goals                          wowy_pts    2026  7100    0.5866 0.5866    0.0054                                                                    wowy_pts +0.229(0.068)
+   actual   goals         chem_xgf+chem_gf+wowy_pts    2023 47111    0.5840 0.5840   -0.0013                       chem_xgf +0.136(0.120) chem_gf -0.056(0.125) wowy_pts +0.083(0.075)
+   actual   goals         chem_xgf+chem_gf+wowy_pts    2024 47117    0.5708 0.5708   -0.0046                       chem_xgf +0.070(0.112) chem_gf +0.038(0.129) wowy_pts +0.034(0.077)
+   actual   goals         chem_xgf+chem_gf+wowy_pts    2025 47118    0.5830 0.5829   -0.0197                       chem_xgf +0.013(0.125) chem_gf -0.002(0.137) wowy_pts +0.124(0.080)
+   actual   goals         chem_xgf+chem_gf+wowy_pts    2026  7100    0.5866 0.5865   -0.0112                       chem_xgf +0.047(0.125) chem_gf -0.145(0.137) wowy_pts +0.270(0.078)
+   actual assists                          chem_xgf    2023 47111    0.7673 0.7673    0.0007                                                                    chem_xgf +0.034(0.078)
+   actual assists                          chem_xgf    2024 47117    0.7620 0.7620    0.0001                                                                    chem_xgf +0.039(0.071)
+   actual assists                          chem_xgf    2025 47118    0.7702 0.7702   -0.0000                                                                    chem_xgf +0.021(0.078)
+   actual assists                          chem_xgf    2026  7100    0.7632 0.7632    0.0042                                                                    chem_xgf +0.057(0.077)
+   actual assists                           chem_gf    2023 47111    0.7673 0.7673    0.0011                                                                     chem_gf -0.070(0.073)
+   actual assists                           chem_gf    2024 47117    0.7620 0.7620    0.0046                                                                     chem_gf +0.089(0.073)
+   actual assists                           chem_gf    2025 47118    0.7702 0.7702   -0.0003                                                                     chem_gf -0.029(0.075)
+   actual assists                           chem_gf    2026  7100    0.7632 0.7632   -0.0008                                                                     chem_gf -0.038(0.075)
+   actual assists                          wowy_pts    2023 47111    0.7673 0.7672   -0.0087                                                                    wowy_pts +0.110(0.044)
+   actual assists                          wowy_pts    2024 47117    0.7620 0.7619   -0.0091                                                                    wowy_pts +0.132(0.045)
+   actual assists                          wowy_pts    2025 47118    0.7702 0.7703    0.0064                                                                    wowy_pts +0.123(0.048)
+   actual assists                          wowy_pts    2026  7100    0.7632 0.7632    0.0074                                                                    wowy_pts +0.070(0.047)
+   actual assists                           out_pts    2023 47111    0.7673 0.7673    0.0000                                                                     out_pts -0.001(0.160)
+   actual assists                           out_pts    2024 47117    0.7620 0.7620    0.0010                                                                     out_pts -0.054(0.165)
+   actual assists                           out_pts    2025 47118    0.7702 0.7702   -0.0019                                                                     out_pts +0.132(0.177)
+   actual assists                           out_pts    2026  7100    0.7632 0.7632    0.0069                                                                     out_pts +0.202(0.176)
+   actual assists chem_xgf+chem_gf+wowy_pts+out_pts    2023 47111    0.7673 0.7672   -0.0082 chem_xgf +0.127(0.090) chem_gf -0.255(0.094) wowy_pts +0.171(0.050) out_pts -0.024(0.161)
+   actual assists chem_xgf+chem_gf+wowy_pts+out_pts    2024 47117    0.7620 0.7619   -0.0093 chem_xgf +0.023(0.084) chem_gf -0.028(0.097) wowy_pts +0.140(0.052) out_pts -0.089(0.166)
+   actual assists chem_xgf+chem_gf+wowy_pts+out_pts    2025 47118    0.7702 0.7702    0.0052 chem_xgf +0.102(0.094) chem_gf -0.203(0.100) wowy_pts +0.171(0.054) out_pts +0.101(0.178)
+   actual assists chem_xgf+chem_gf+wowy_pts+out_pts    2026  7100    0.7632 0.7634    0.0244 chem_xgf +0.145(0.094) chem_gf -0.194(0.100) wowy_pts +0.110(0.053) out_pts +0.188(0.176)
+   actual  points                          chem_xgf    2023 47111    0.9096 0.9096    0.0006                                                                    chem_xgf +0.066(0.062)
+   actual  points                          chem_xgf    2024 47117    0.8944 0.8944    0.0004                                                                    chem_xgf +0.060(0.057)
+   actual  points                          chem_xgf    2025 47118    0.9064 0.9064    0.0004                                                                    chem_xgf +0.026(0.062)
+   actual  points                          chem_xgf    2026  7100    0.9024 0.9025    0.0082                                                                    chem_xgf +0.045(0.062)
+   actual  points                           chem_gf    2023 47111    0.9096 0.9096    0.0007                                                                     chem_gf -0.021(0.058)
+   actual  points                           chem_gf    2024 47117    0.8944 0.8944    0.0028                                                                     chem_gf +0.092(0.058)
+   actual  points                           chem_gf    2025 47118    0.9064 0.9064    0.0002                                                                     chem_gf +0.013(0.060)
+   actual  points                           chem_gf    2026  7100    0.9024 0.9024   -0.0002                                                                     chem_gf -0.002(0.060)
+   actual  points                          wowy_pts    2023 47111    0.9096 0.9095   -0.0074                                                                    wowy_pts +0.099(0.037)
+   actual  points                          wowy_pts    2024 47117    0.8944 0.8943   -0.0147                                                                    wowy_pts +0.107(0.038)
+   actual  points                          wowy_pts    2025 47118    0.9064 0.9064   -0.0074                                                                    wowy_pts +0.123(0.039)
+   actual  points                          wowy_pts    2026  7100    0.9024 0.9025    0.0128                                                                    wowy_pts +0.121(0.039)
+   actual  points                           out_pts    2023 47111    0.9096 0.9096   -0.0015                                                                     out_pts +0.075(0.129)
+   actual  points                           out_pts    2024 47117    0.8944 0.8944   -0.0022                                                                     out_pts +0.081(0.134)
+   actual  points                           out_pts    2025 47118    0.9064 0.9064    0.0006                                                                     out_pts +0.237(0.143)
+   actual  points                           out_pts    2026  7100    0.9024 0.9025    0.0056                                                                     out_pts +0.183(0.140)
+   actual  points chem_xgf+chem_gf+wowy_pts+out_pts    2023 47111    0.9096 0.9095   -0.0053 chem_xgf +0.130(0.072) chem_gf -0.184(0.075) wowy_pts +0.142(0.042) out_pts +0.054(0.129)
+   actual  points chem_xgf+chem_gf+wowy_pts+out_pts    2024 47117    0.8944 0.8943   -0.0158 chem_xgf +0.040(0.067) chem_gf -0.006(0.077) wowy_pts +0.104(0.043) out_pts +0.055(0.135)
+   actual  points chem_xgf+chem_gf+wowy_pts+out_pts    2025 47118    0.9064 0.9063   -0.0097 chem_xgf +0.071(0.075) chem_gf -0.132(0.081) wowy_pts +0.153(0.045) out_pts +0.208(0.144)
+   actual  points chem_xgf+chem_gf+wowy_pts+out_pts    2026  7100    0.9024 0.9026    0.0177 chem_xgf +0.108(0.075) chem_gf -0.172(0.081) wowy_pts +0.159(0.044) out_pts +0.160(0.140)
+last_k0.5     sog                           chem_sf    2023 47111    1.2146 1.2146   -0.0022                                                                     chem_sf +0.016(0.033)
+last_k0.5     sog                           chem_sf    2024 47117    1.2188 1.2188    0.0026                                                                     chem_sf +0.065(0.032)
+last_k0.5     sog                           chem_sf    2025 47118    1.2227 1.2228    0.0077                                                                     chem_sf +0.089(0.032)
+last_k0.5     sog                           chem_sf    2026  7100    1.2038 1.2037   -0.0080                                                                     chem_sf +0.059(0.033)
+last_k0.5     sog                          chem_xgf    2023 47111    1.2146 1.2146   -0.0016                                                                    chem_xgf +0.020(0.025)
+last_k0.5     sog                          chem_xgf    2024 47117    1.2188 1.2188   -0.0001                                                                    chem_xgf +0.024(0.023)
+last_k0.5     sog                          chem_xgf    2025 47118    1.2227 1.2226   -0.0076                                                                    chem_xgf +0.076(0.026)
+last_k0.5     sog                          chem_xgf    2026  7100    1.2038 1.2035   -0.0242                                                                    chem_xgf +0.076(0.026)
+last_k0.5     sog                          wowy_sog    2023 47111    1.2146 1.2145   -0.0071                                                                    wowy_sog +0.015(0.018)
+last_k0.5     sog                          wowy_sog    2024 47117    1.2188 1.2187   -0.0030                                                                    wowy_sog +0.062(0.018)
+last_k0.5     sog                          wowy_sog    2025 47118    1.2227 1.2225   -0.0118                                                                    wowy_sog +0.073(0.017)
+last_k0.5     sog                          wowy_sog    2026  7100    1.2038 1.2042    0.0371                                                                    wowy_sog +0.061(0.018)
+last_k0.5   goals                          chem_xgf    2023 47111    0.5840 0.5839   -0.0073                                                                    chem_xgf +0.068(0.080)
+last_k0.5   goals                          chem_xgf    2024 47117    0.5708 0.5707   -0.0097                                                                    chem_xgf +0.109(0.074)
+last_k0.5   goals                          chem_xgf    2025 47118    0.5830 0.5831    0.0177                                                                    chem_xgf +0.194(0.081)
+last_k0.5   goals                          chem_xgf    2026  7100    0.5866 0.5866    0.0080                                                                    chem_xgf +0.104(0.081)
+last_k0.5   goals                           chem_gf    2023 47111    0.5840 0.5840   -0.0028                                                                     chem_gf +0.072(0.066)
+last_k0.5   goals                           chem_gf    2024 47117    0.5708 0.5707   -0.0075                                                                     chem_gf +0.061(0.066)
+last_k0.5   goals                           chem_gf    2025 47118    0.5830 0.5830   -0.0045                                                                     chem_gf +0.122(0.070)
+last_k0.5   goals                           chem_gf    2026  7100    0.5866 0.5868    0.0344                                                                     chem_gf +0.153(0.069)
+last_k0.5   goals                          wowy_pts    2023 47111    0.5840 0.5840   -0.0002                                                                    wowy_pts +0.043(0.044)
+last_k0.5   goals                          wowy_pts    2024 47117    0.5708 0.5708   -0.0025                                                                    wowy_pts +0.021(0.045)
+last_k0.5   goals                          wowy_pts    2025 47118    0.5830 0.5829   -0.0169                                                                    wowy_pts +0.052(0.045)
+last_k0.5   goals                          wowy_pts    2026  7100    0.5866 0.5866    0.0005                                                                    wowy_pts +0.140(0.045)
+last_k0.5   goals         chem_xgf+chem_gf+wowy_pts    2023 47111    0.5840 0.5839   -0.0059                       chem_xgf +0.041(0.090) chem_gf +0.035(0.086) wowy_pts +0.027(0.052)
+last_k0.5   goals         chem_xgf+chem_gf+wowy_pts    2024 47117    0.5708 0.5707   -0.0113                       chem_xgf +0.102(0.085) chem_gf +0.010(0.090) wowy_pts +0.008(0.053)
+last_k0.5   goals         chem_xgf+chem_gf+wowy_pts    2025 47118    0.5830 0.5831    0.0050                       chem_xgf +0.172(0.094) chem_gf +0.025(0.093) wowy_pts +0.031(0.053)
+last_k0.5   goals         chem_xgf+chem_gf+wowy_pts    2026  7100    0.5866 0.5867    0.0099                       chem_xgf +0.052(0.094) chem_gf +0.030(0.093) wowy_pts +0.126(0.053)
+last_k0.5 assists                          chem_xgf    2023 47111    0.7673 0.7672   -0.0029                                                                    chem_xgf +0.035(0.061)
+last_k0.5 assists                          chem_xgf    2024 47117    0.7620 0.7620    0.0023                                                                    chem_xgf +0.066(0.057)
+last_k0.5 assists                          chem_xgf    2025 47118    0.7702 0.7702   -0.0027                                                                    chem_xgf +0.087(0.062)
+last_k0.5 assists                          chem_xgf    2026  7100    0.7632 0.7631   -0.0061                                                                    chem_xgf +0.076(0.061)
+last_k0.5 assists                           chem_gf    2023 47111    0.7673 0.7673    0.0013                                                                     chem_gf -0.017(0.050)
+last_k0.5 assists                           chem_gf    2024 47117    0.7620 0.7620    0.0036                                                                     chem_gf +0.071(0.050)
+last_k0.5 assists                           chem_gf    2025 47118    0.7702 0.7702    0.0006                                                                     chem_gf +0.027(0.052)
+last_k0.5 assists                           chem_gf    2026  7100    0.7632 0.7632   -0.0005                                                                     chem_gf -0.005(0.052)
+last_k0.5 assists                          wowy_pts    2023 47111    0.7673 0.7673   -0.0027                                                                    wowy_pts +0.050(0.030)
+last_k0.5 assists                          wowy_pts    2024 47117    0.7620 0.7620    0.0052                                                                    wowy_pts +0.042(0.031)
+last_k0.5 assists                          wowy_pts    2025 47118    0.7702 0.7702   -0.0008                                                                    wowy_pts +0.014(0.031)
+last_k0.5 assists                          wowy_pts    2026  7100    0.7632 0.7632    0.0018                                                                    wowy_pts +0.003(0.031)
+last_k0.5  points                          chem_xgf    2023 47111    0.9096 0.9095   -0.0066                                                                    chem_xgf +0.047(0.048)
+last_k0.5  points                          chem_xgf    2024 47117    0.8944 0.8944   -0.0022                                                                    chem_xgf +0.082(0.045)
+last_k0.5  points                          chem_xgf    2025 47118    0.9064 0.9065    0.0040                                                                    chem_xgf +0.126(0.049)
+last_k0.5  points                          chem_xgf    2026  7100    0.9024 0.9024   -0.0016                                                                    chem_xgf +0.086(0.049)
+last_k0.5  points                           chem_gf    2023 47111    0.9096 0.9096   -0.0013                                                                     chem_gf +0.015(0.040)
+last_k0.5  points                           chem_gf    2024 47117    0.8944 0.8944   -0.0024                                                                     chem_gf +0.067(0.040)
+last_k0.5  points                           chem_gf    2025 47118    0.9064 0.9064   -0.0002                                                                     chem_gf +0.061(0.042)
+last_k0.5  points                           chem_gf    2026  7100    0.9024 0.9025    0.0119                                                                     chem_gf +0.052(0.041)
+last_k0.5  points                          wowy_pts    2023 47111    0.9096 0.9095   -0.0023                                                                    wowy_pts +0.048(0.025)
+last_k0.5  points                          wowy_pts    2024 47117    0.8944 0.8944    0.0011                                                                    wowy_pts +0.035(0.025)
+last_k0.5  points                          wowy_pts    2025 47118    0.9064 0.9064   -0.0067                                                                    wowy_pts +0.026(0.026)
+last_k0.5  points                          wowy_pts    2026  7100    0.9024 0.9027    0.0259                                                                    wowy_pts +0.048(0.025)
+last_k2.0     sog                           chem_sf    2023 47111    1.2146 1.2146    0.0001                                                                     chem_sf -0.001(0.054)
+last_k2.0     sog                           chem_sf    2024 47117    1.2188 1.2188    0.0009                                                                     chem_sf +0.066(0.051)
+last_k2.0     sog                           chem_sf    2025 47118    1.2227 1.2227    0.0048                                                                     chem_sf +0.110(0.050)
+last_k2.0     sog                           chem_sf    2026  7100    1.2038 1.2037   -0.0061                                                                     chem_sf +0.083(0.052)
+last_k2.0     sog                          chem_xgf    2023 47111    1.2146 1.2146   -0.0010                                                                    chem_xgf +0.021(0.041)
+last_k2.0     sog                          chem_xgf    2024 47117    1.2188 1.2188    0.0001                                                                    chem_xgf +0.026(0.038)
+last_k2.0     sog                          chem_xgf    2025 47118    1.2227 1.2226   -0.0074                                                                    chem_xgf +0.108(0.041)
+last_k2.0     sog                          chem_xgf    2026  7100    1.2038 1.2036   -0.0136                                                                    chem_xgf +0.113(0.042)
+last_k2.0     sog                          wowy_sog    2023 47111    1.2146 1.2145   -0.0086                                                                    wowy_sog +0.035(0.034)
+last_k2.0     sog                          wowy_sog    2024 47117    1.2188 1.2188    0.0024                                                                    wowy_sog +0.115(0.034)
+last_k2.0     sog                          wowy_sog    2025 47118    1.2227 1.2225   -0.0151                                                                    wowy_sog +0.114(0.032)
+last_k2.0     sog                          wowy_sog    2026  7100    1.2038 1.2044    0.0526                                                                    wowy_sog +0.105(0.032)
+last_k2.0   goals                          chem_xgf    2023 47111    0.5840 0.5839   -0.0057                                                                    chem_xgf +0.105(0.131)
+last_k2.0   goals                          chem_xgf    2024 47117    0.5708 0.5708   -0.0045                                                                    chem_xgf +0.115(0.117)
+last_k2.0   goals                          chem_xgf    2025 47118    0.5830 0.5831    0.0126                                                                    chem_xgf +0.211(0.128)
+last_k2.0   goals                          chem_xgf    2026  7100    0.5866 0.5866    0.0073                                                                    chem_xgf +0.076(0.129)
+last_k2.0   goals                           chem_gf    2023 47111    0.5840 0.5840   -0.0034                                                                     chem_gf +0.147(0.141)
+last_k2.0   goals                           chem_gf    2024 47117    0.5708 0.5707   -0.0059                                                                     chem_gf +0.128(0.141)
+last_k2.0   goals                           chem_gf    2025 47118    0.5830 0.5830    0.0020                                                                     chem_gf +0.222(0.146)
+last_k2.0   goals                           chem_gf    2026  7100    0.5866 0.5867    0.0235                                                                     chem_gf +0.201(0.146)
+last_k2.0   goals                          wowy_pts    2023 47111    0.5840 0.5840   -0.0001                                                                    wowy_pts +0.107(0.097)
+last_k2.0   goals                          wowy_pts    2024 47117    0.5708 0.5708   -0.0010                                                                    wowy_pts +0.018(0.099)
+last_k2.0   goals                          wowy_pts    2025 47118    0.5830 0.5829   -0.0166                                                                    wowy_pts +0.112(0.101)
+last_k2.0   goals                          wowy_pts    2026  7100    0.5866 0.5866    0.0061                                                                    wowy_pts +0.307(0.099)
+last_k2.0   goals         chem_xgf+chem_gf+wowy_pts    2023 47111    0.5840 0.5839   -0.0049                       chem_xgf +0.062(0.155) chem_gf +0.062(0.182) wowy_pts +0.084(0.108)
+last_k2.0   goals         chem_xgf+chem_gf+wowy_pts    2024 47117    0.5708 0.5707   -0.0061                       chem_xgf +0.078(0.144) chem_gf +0.082(0.189) wowy_pts -0.013(0.110)
+last_k2.0   goals         chem_xgf+chem_gf+wowy_pts    2025 47118    0.5830 0.5830   -0.0017                       chem_xgf +0.171(0.163) chem_gf +0.059(0.199) wowy_pts +0.086(0.110)
+last_k2.0   goals         chem_xgf+chem_gf+wowy_pts    2026  7100    0.5866 0.5867    0.0094                       chem_xgf +0.025(0.164) chem_gf +0.013(0.199) wowy_pts +0.301(0.108)
+last_k2.0 assists                          chem_xgf    2023 47111    0.7673 0.7673   -0.0002                                                                    chem_xgf +0.067(0.100)
+last_k2.0 assists                          chem_xgf    2024 47117    0.7620 0.7620    0.0015                                                                    chem_xgf +0.051(0.090)
+last_k2.0 assists                          chem_xgf    2025 47118    0.7702 0.7702   -0.0001                                                                    chem_xgf +0.027(0.097)
+last_k2.0 assists                          chem_xgf    2026  7100    0.7632 0.7632   -0.0035                                                                    chem_xgf +0.038(0.096)
+last_k2.0 assists                           chem_gf    2023 47111    0.7673 0.7673    0.0001                                                                     chem_gf -0.008(0.108)
+last_k2.0 assists                           chem_gf    2024 47117    0.7620 0.7620    0.0040                                                                     chem_gf +0.153(0.107)
+last_k2.0 assists                           chem_gf    2025 47118    0.7702 0.7702    0.0004                                                                     chem_gf +0.026(0.109)
+last_k2.0 assists                           chem_gf    2026  7100    0.7632 0.7632    0.0006                                                                     chem_gf -0.024(0.108)
+last_k2.0 assists                          wowy_pts    2023 47111    0.7673 0.7672   -0.0031                                                                    wowy_pts +0.154(0.066)
+last_k2.0 assists                          wowy_pts    2024 47117    0.7620 0.7620    0.0090                                                                    wowy_pts +0.124(0.067)
+last_k2.0 assists                          wowy_pts    2025 47118    0.7702 0.7702   -0.0014                                                                    wowy_pts +0.034(0.068)
+last_k2.0 assists                          wowy_pts    2026  7100    0.7632 0.7632    0.0062                                                                    wowy_pts +0.018(0.067)
+last_k2.0  points                          chem_xgf    2023 47111    0.9096 0.9095   -0.0031                                                                    chem_xgf +0.081(0.079)
+last_k2.0  points                          chem_xgf    2024 47117    0.8944 0.8944   -0.0000                                                                    chem_xgf +0.075(0.071)
+last_k2.0  points                          chem_xgf    2025 47118    0.9064 0.9064    0.0032                                                                    chem_xgf +0.093(0.077)
+last_k2.0  points                          chem_xgf    2026  7100    0.9024 0.9024   -0.0008                                                                    chem_xgf +0.051(0.077)
+last_k2.0  points                           chem_gf    2023 47111    0.9096 0.9096   -0.0015                                                                     chem_gf +0.050(0.086)
+last_k2.0  points                           chem_gf    2024 47117    0.8944 0.8944   -0.0010                                                                     chem_gf +0.144(0.085)
+last_k2.0  points                           chem_gf    2025 47118    0.9064 0.9064    0.0017                                                                     chem_gf +0.096(0.087)
+last_k2.0  points                           chem_gf    2026  7100    0.9024 0.9025    0.0031                                                                     chem_gf +0.055(0.087)
+last_k2.0  points                          wowy_pts    2023 47111    0.9096 0.9095   -0.0023                                                                    wowy_pts +0.139(0.055)
+last_k2.0  points                          wowy_pts    2024 47117    0.8944 0.8944    0.0024                                                                    wowy_pts +0.091(0.056)
+last_k2.0  points                          wowy_pts    2025 47118    0.9064 0.9063   -0.0077                                                                    wowy_pts +0.058(0.057)
+last_k2.0  points                          wowy_pts    2026  7100    0.9024 0.9027    0.0331                                                                    wowy_pts +0.110(0.056)
+
+POOLED 2023-27
+    lines    stat                          features  pooled change %  seasons better  worst season %
+   actual assists                           chem_gf           0.0016             2.0          0.0046
+   actual assists                          chem_xgf           0.0005             1.0          0.0042
+   actual assists chem_xgf+chem_gf+wowy_pts+out_pts          -0.0027             2.0          0.0244
+   actual assists                           out_pts           0.0000             1.0          0.0069
+   actual assists                          wowy_pts          -0.0032             2.0          0.0074
+   actual   goals                           chem_gf          -0.0005             2.0          0.0122
+   actual   goals                          chem_xgf           0.0001             1.0          0.0040
+   actual   goals         chem_xgf+chem_gf+wowy_pts          -0.0087             4.0         -0.0013
+   actual   goals                          wowy_pts          -0.0085             3.0          0.0054
+   actual  points                           chem_gf           0.0012             1.0          0.0028
+   actual  points                          chem_xgf           0.0008             0.0          0.0082
+   actual  points chem_xgf+chem_gf+wowy_pts+out_pts          -0.0089             3.0          0.0177
+   actual  points                           out_pts          -0.0007             2.0          0.0056
+   actual  points                          wowy_pts          -0.0087             3.0          0.0128
+   actual     sog                           chem_sf           0.0022             2.0          0.0071
+   actual     sog          chem_sf+wowy_sog+out_sog          -0.0031             3.0          0.0102
+   actual     sog                          chem_xgf          -0.0006             2.0          0.0028
+   actual     sog                           out_sog           0.0020             0.0          0.0123
+   actual     sog                          wowy_sog          -0.0064             3.0          0.0052
+     last assists                           chem_gf           0.0016             1.0          0.0039
+     last assists                          chem_xgf          -0.0005             3.0          0.0021
+     last assists chem_xgf+chem_gf+wowy_pts+out_pts           0.0009             3.0          0.0080
+     last assists                           out_pts           0.0000             0.0          0.0000
+     last assists                          wowy_pts           0.0012             2.0          0.0071
+     last   goals                           chem_gf          -0.0020             3.0          0.0284
+     last   goals                          chem_xgf           0.0011             2.0          0.0153
+     last   goals         chem_xgf+chem_gf+wowy_pts          -0.0034             2.0          0.0083
+     last   goals                          wowy_pts          -0.0058             3.0          0.0029
+     last  points                           chem_gf          -0.0004             2.0          0.0063
+     last  points                          chem_xgf          -0.0006             3.0          0.0040
+     last  points chem_xgf+chem_gf+wowy_pts+out_pts          -0.0011             2.0          0.0245
+     last  points                           out_pts           0.0000             0.0          0.0000
+     last  points                          wowy_pts          -0.0011             2.0          0.0290
+     last     sog                           chem_sf           0.0020             2.0          0.0063
+     last     sog          chem_sf+wowy_sog+out_sog          -0.0031             2.0          0.0386
+     last     sog                          chem_xgf          -0.0036             3.0          0.0001
+     last     sog                           out_sog           0.0000             0.0          0.0000
+     last     sog                          wowy_sog          -0.0050             3.0          0.0442
+last_k0.5 assists                           chem_gf           0.0017             1.0          0.0036
+last_k0.5 assists                          chem_xgf          -0.0014             3.0          0.0023
+last_k0.5 assists                          wowy_pts           0.0006             2.0          0.0052
+last_k0.5   goals                           chem_gf          -0.0030             3.0          0.0344
+last_k0.5   goals                          chem_xgf           0.0007             2.0          0.0177
+last_k0.5   goals         chem_xgf+chem_gf+wowy_pts          -0.0033             2.0          0.0099
+last_k0.5   goals                          wowy_pts          -0.0062             3.0          0.0005
+last_k0.5  points                           chem_gf          -0.0007             3.0          0.0119
+last_k0.5  points                          chem_xgf          -0.0016             3.0          0.0040
+last_k0.5  points                          wowy_pts          -0.0013             2.0          0.0259
+last_k0.5     sog                           chem_sf           0.0022             2.0          0.0077
+last_k0.5     sog                          chem_xgf          -0.0041             4.0         -0.0001
+last_k0.5     sog                          wowy_sog          -0.0052             3.0          0.0371
+last_k2.0 assists                           chem_gf           0.0015             0.0          0.0040
+last_k2.0 assists                          chem_xgf           0.0002             3.0          0.0015
+last_k2.0 assists                          wowy_pts           0.0017             2.0          0.0090
+last_k2.0   goals                           chem_gf          -0.0012             2.0          0.0235
+last_k2.0   goals                          chem_xgf           0.0012             2.0          0.0126
+last_k2.0   goals         chem_xgf+chem_gf+wowy_pts          -0.0035             3.0          0.0094
+last_k2.0   goals                          wowy_pts          -0.0053             3.0          0.0061
+last_k2.0  points                           chem_gf          -0.0001             2.0          0.0031
+last_k2.0  points                          chem_xgf          -0.0000             3.0          0.0032
+last_k2.0  points                          wowy_pts          -0.0008             2.0          0.0331
+last_k2.0     sog                           chem_sf           0.0015             1.0          0.0048
+last_k2.0     sog                          chem_xgf          -0.0033             3.0          0.0001
+last_k2.0     sog                          wowy_sog          -0.0043             2.0          0.0526

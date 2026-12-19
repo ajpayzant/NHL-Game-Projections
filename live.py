@@ -480,7 +480,10 @@ def project(slate: pd.DataFrame, deps: dict[str, dict], state: dict) -> pd.DataF
 
 def refresh_lake(verbose: bool = True) -> None:
     fetch.fetch_season(C.CURRENT_SEASON, verbose)
-    fetch.fetch_toi(C.CURRENT_SEASON)
+    try:
+        fetch.fetch_toi(C.CURRENT_SEASON)
+    except Exception as e:   # the shift charts' EV/PP/SH split stands in until the report is back
+        print(f"official TOI report not refreshed (shift-chart TOI used instead): {e!r}", flush=True)
     parse.build_season(C.CURRENT_SEASON)
     tables.build(daily=True)
     try:

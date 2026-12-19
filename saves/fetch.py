@@ -121,8 +121,10 @@ def fetch_goalie_history() -> None:
         start = 0
         while True:
             d = get_json(f"{C.NHL_STATS}/goalie/summary",
-                         {"limit": 100, "start": start,
-                          "cayenneExp": f"seasonId={C.season_id(yr)} and gameTypeId=2"})
+                         {"isAggregate": "false", "isGame": "false",
+                          "sort": '[{"property":"wins","direction":"DESC"},{"property":"playerId","direction":"ASC"}]',
+                          "start": start, "limit": 100,   # the API's required query shape since Dec 2026
+                          "cayenneExp": f"gameTypeId=2 and seasonId<={C.season_id(yr)} and seasonId>={C.season_id(yr)}"})
             for r in d["data"]:
                 rows.append({"season": yr, "goalie": r["playerId"], "name": r["goalieFullName"],
                              "gp": r["gamesPlayed"], "gs": r["gamesStarted"],

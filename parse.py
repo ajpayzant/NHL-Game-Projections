@@ -319,7 +319,7 @@ def build_season(year: int) -> None:
     del acc
     toi_file = C.LAKE / f"toi_{year}.parquet"
     if toi_file.exists():
-        toi = pd.read_parquet(toi_file).drop(columns="toi_ot")
+        toi = pd.read_parquet(toi_file).drop(columns=["toi_ot", "game_date"], errors="ignore")
         out["skater_games"] = out["skater_games"].merge(toi, on=["game_id", "player"], how="left")
     C.LAKE.mkdir(parents=True, exist_ok=True)
     for name, df in out.items():
